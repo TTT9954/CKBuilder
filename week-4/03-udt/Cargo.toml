@@ -1,0 +1,7 @@
+[package]
+name = "ckb-udt-tests"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ckb-testtool = "1.1.1"
