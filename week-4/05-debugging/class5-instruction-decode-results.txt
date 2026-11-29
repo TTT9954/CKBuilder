@@ -1,0 +1,8 @@
+﻿       Assembly = auipc ra,0
+         Binary = 00000000000000000000000010010111
+    Hexadecimal = 00000097
+Instruction set = I
+       Assembly = jalr_version1 ra,240(ra)
+         Binary = 00001111000000001000000011100111
+    Hexadecimal = 0f0080e7
+Instruction set = I

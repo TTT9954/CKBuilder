@@ -1,0 +1,119 @@
+The target architecture is set to "riscv:rv64".
+Reading symbols from /mnt/e/CKB/CKBuilder/week-4/05-debugging/ckb-hello-script...
+(No debugging symbols found in /mnt/e/CKB/CKBuilder/week-4/05-debugging/ckb-hello-script)
+Remote debugging using 172.30.0.1:9999
+0x0000000000012020 in _start ()
+❌️ Undefined command: "Remote".  Try "help".
+logging debugredirect:  off: Debug output will go to both the screen and the log file.
+logging enabled:  on: Logging is enabled.
+logging file:  The current logfile is "/mnt/e/CKB/CKBuilder/week-4/05-debugging/class5-gdb-session.log".
+logging overwrite:  on: Logging overwrites the log file.
+logging redirect:  off: Output will go to both the screen and the log file.
+ra             0x0	0x0
+sp             0x3ffff0	0x3ffff0
+gp             0x0	0x0
+tp             0x0	0x0
+t0             0x0	0
+t1             0x0	0
+t2             0x0	0
+fp             0x0	0x0
+s1             0x0	0
+a0             0x0	0
+a1             0x0	0
+a2             0x0	0
+a3             0x0	0
+a4             0x0	0
+a5             0x0	0
+a6             0x0	0
+a7             0x0	0
+s2             0x0	0
+s3             0x0	0
+s4             0x0	0
+s5             0x0	0
+s6             0x0	0
+s7             0x0	0
+s8             0x0	0
+s9             0x0	0
+s10            0x0	0
+s11            0x0	0
+t3             0x0	0
+t4             0x0	0
+t5             0x0	0
+t6             0x0	0
+pc             0x12020	0x12020 <_start>
+=> 0x12020 <_start>:	lw	a0,0(sp)
+   0x12022 <_start+2>:	addi	a1,sp,8
+   0x12024 <_start+4>:	li	a2,0
+   0x12026 <_start+6>:	auipc	ra,0x0
+   0x1202a <_start+10>:	jalr	240(ra)
+   0x1202e <_start+14>:	li	a7,93
+   0x12032 <_start+18>:	ecall
+   0x12036 <_RNvCs5WqGp7zLRnA_7___rustc12___rust_alloc>:	auipc	a2,0x4
+   0x1203a <_RNvCs5WqGp7zLRnA_7___rustc12___rust_alloc+4>:	addi	a2,a2,1442
+   0x1203e <_RNvCs5WqGp7zLRnA_7___rustc12___rust_alloc+8>:	mv	a3,a0
+0x0000000000012022 in _start ()
+a0             0x0	0
+a1             0x0	0
+sp             0x3ffff0	0x3ffff0
+pc             0x12022	0x12022 <_start+2>
+a0             0x0	0
+a1             0x0	0
+sp             0x3ffff0	0x3ffff0
+pc             0x12022	0x12022 <_start+2>
+0x0000000000012024 in _start ()
+a0             0x0	0
+a1             0x3ffff8	4194296
+sp             0x3ffff0	0x3ffff0
+pc             0x12024	0x12024 <_start+4>
+0x0000000000012026 in _start ()
+a0             0x0	0
+a1             0x3ffff8	4194296
+a2             0x0	0
+pc             0x12026	0x12026 <_start+6>
+[Inferior 1 (process 1) exited normally]
+❌️ The program has no registers now.
+The target architecture is set to "riscv:rv64".
+Reading symbols from /mnt/e/CKB/CKBuilder/week-4/05-debugging/ckb-hello-script...
+(No debugging symbols found in /mnt/e/CKB/CKBuilder/week-4/05-debugging/ckb-hello-script)
+Remote debugging using 172.30.0.1:9999
+0x0000000000012020 in _start ()
+Breakpoint 1 at 0x1202a
+Num     Type           Disp Enb Address            What
+1       breakpoint     keep y   0x000000000001202a <_start+10>
+Continuing.
+[Inferior 1 (process 1) exited normally]
+❌️ The program has no registers now.
+Symbols from "/mnt/e/CKB/CKBuilder/week-4/05-debugging/ckb-hello-script".
+Local exec file:
+	`/mnt/e/CKB/CKBuilder/week-4/05-debugging/ckb-hello-script', file type elf64-littleriscv.
+	Entry point: 0x12020
+	0x0000000000010190 - 0x0000000000010c13 is .rodata
+	0x0000000000010c18 - 0x0000000000011020 is .eh_frame
+	0x0000000000012020 - 0x00000000000155d6 is .text
+	0x00000000000165d8 - 0x0000000000016691 is .data
+	0x00000000000166c0 - 0x00000000000986c0 is .bss
+Num     Type           Disp Enb Address            What
+1       breakpoint     keep y   0x000000000001202a <_start+10>
+The target architecture is set to "riscv:rv64".
+The maximum number of target hardware breakpoints is unlimited.
+The maximum number of target hardware watchpoints is unlimited.
+Remote debugging using 172.30.0.1:9999
+0x0000000000012020 in _start ()
+Note: breakpoint 1 also set at pc 0x1202a.
+Hardware assisted breakpoint 2 at 0x1202a
+Num     Type           Disp Enb Address            What
+1       breakpoint     keep y   0x000000000001202a <_start+10>
+2       hw breakpoint  keep y   0x000000000001202a <_start+10>
+Num     Type           Disp Enb Address            What
+2       hw breakpoint  keep y   0x000000000001202a <_start+10>
+Continuing.
+❌️ Warning:
+Cannot insert hardware breakpoint 2.
+Could not insert hardware breakpoints:
+You may have requested too many hardware breakpoints/watchpoints.
+
+❌️ Command aborted.
+No breakpoints, watchpoints, tracepoints, or catchpoints.
+Detaching from program: /mnt/e/CKB/CKBuilder/week-4/05-debugging/ckb-hello-script, process 1
+Ending remote debugging.
+[Inferior 1 (process 1) detached]
