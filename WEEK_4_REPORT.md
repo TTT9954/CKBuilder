@@ -207,36 +207,7 @@ referenced transaction was not present on the local devnet.
 This exercise is recorded as blocked by the fixture/devnet data, not as
 successfully completed.
 
-## 4. Evidence and Deliverables
-
-  ------------------------------------------------------------------------
-  Class                               Evidence
-  ----------------------------------- ------------------------------------
-  Class 1                             Five passing test cases and
-                                      screenshots in
-                                      `01-validation-model`.
-
-  Class 2                             Five passing test cases and
-                                      screenshots in `02-script-basics`.
-
-  Class 3                             Two passing UDT tests, RISC-V
-                                      contract, and test sources in
-                                      `03-udt`.
-
-  Class 4                             `ckb-js-vm` runtime binary, built
-                                      workspace/examples, and execution
-                                      evidence in
-                                      `04-program-languages-for-script`.
-                                      
-  Class 5                             Transaction fixtures, copied script
-                                      binary, step log, GDB session log,
-                                      instruction-decoding results,
-                                      flamegraph output, failed-execution
-                                      log, and screenshots in
-                                      `05-debugging`.
-  ------------------------------------------------------------------------
-
-## 5. Overall Outcome
+## 4. Overall Outcome
 
 The five Week 4 learning topics were covered.
 
