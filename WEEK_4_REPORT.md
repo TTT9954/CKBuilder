@@ -227,7 +227,7 @@ successfully completed.
                                       workspace/examples, and execution
                                       evidence in
                                       `04-program-languages-for-script`.
-
+                                      
   Class 5                             Transaction fixtures, copied script
                                       binary, step log, GDB session log,
                                       instruction-decoding results,
