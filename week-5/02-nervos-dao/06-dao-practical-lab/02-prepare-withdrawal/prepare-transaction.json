@@ -1,0 +1,84 @@
+﻿{
+  "cycles": 1653614,
+  "fee": null,
+  "min_replace_fee": null,
+  "time_added_to_pool": null,
+  "transaction": {
+    "cell_deps": [
+      {
+        "dep_type": "code",
+        "out_point": {
+          "index": 2,
+          "tx_hash": "0x1bb87da347a776a927ab6593e1e10304ca195f8e24279f039008d5e3115b1bf7"
+        }
+      },
+      {
+        "dep_type": "dep_group",
+        "out_point": {
+          "index": 0,
+          "tx_hash": "0x4d804f1495612631da202fe9902fa9899118554b08138cfe5dfb50e1ede76293"
+        }
+      }
+    ],
+    "hash": "0x6e91c58c2c52daa0723639ae062ff51077db5673c4b3285abca5fecf370af74e",
+    "header_deps": [
+      "0xef11bbe81e23dc113e53e944a16974ccc06487a68320050fe670861962154d12"
+    ],
+    "inputs": [
+      {
+        "previous_output": {
+          "index": 0,
+          "tx_hash": "0x30c370b169d5fe6599bcbda390ce64b13f3314a633b9393a86e9bb6197923472"
+        },
+        "since": "0x0 (absolute block(0))"
+      },
+      {
+        "previous_output": {
+          "index": 1,
+          "tx_hash": "0x30c370b169d5fe6599bcbda390ce64b13f3314a633b9393a86e9bb6197923472"
+        },
+        "since": "0x0 (absolute block(0))"
+      }
+    ],
+    "outputs": [
+      {
+        "capacity": "900.0",
+        "lock": {
+          "args": "0xf5a94240047920078981192e980225b2520e656a",
+          "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8 (sighash)",
+          "hash_type": "type"
+        },
+        "type": {
+          "args": "0x",
+          "code_hash": "0x82d76d1b75fe2fd9a27dfbaa65a039221a380d76c926f378d3f81cf3e7e13f2e (dao)",
+          "hash_type": "type"
+        }
+      },
+      {
+        "capacity": "99.99998792",
+        "lock": {
+          "args": "0xf5a94240047920078981192e980225b2520e656a",
+          "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8 (sighash)",
+          "hash_type": "type"
+        },
+        "type": null
+      }
+    ],
+    "outputs_data": [
+      "0xbf48000000000000",
+      "0x"
+    ],
+    "version": 0,
+    "witnesses": [
+      "0x5500000010000000550000005500000041000000b827729840e22a6160a6341cdd364dd25b0dd5457a38b27e6b03dedb047c894e3c66dd17cf892086e0231bdacfdaa3193305f5705a78ce3617a7fb2f4f53827900",
+      "0x"
+    ]
+  },
+  "tx_status": {
+    "block_hash": "0x959d7a544e880d3dc22847a9c5fe88b6abec52657de7f7979da0391b2fc79d26",
+    "block_number": "0x4b57",
+    "reason": null,
+    "status": "committed",
+    "tx_index": "0x1"
+  }
+}

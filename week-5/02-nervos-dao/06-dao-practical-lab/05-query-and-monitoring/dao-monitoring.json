@@ -1,0 +1,18 @@
+﻿{
+  "monitoring_target": "DAO prepared cell",
+  "prepared_out_point": {
+    "tx_hash": "0x6e91c58c2c52daa0723639ae062ff51077db5673c4b3285abca5fecf370af74e",
+    "index": 0
+  },
+  "rpc_method": "get_live_cell",
+  "last_status": "live",
+  "capacity_ckb": 900,
+  "dao_data": "0xbf48000000000000",
+  "deposit_block_number": 18623,
+  "last_checked_tip_block": 20489,
+  "last_checked_tip_epoch": 11,
+  "last_checked_tip_index": 1489,
+  "required_maturity_epoch": 190,
+  "required_maturity_index": 1423,
+  "next_action": "Recheck tip header and prepared cell status before final withdrawal"
+}

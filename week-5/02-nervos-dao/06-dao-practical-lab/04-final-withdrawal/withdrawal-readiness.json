@@ -1,0 +1,15 @@
+﻿{
+    "prepared_tx_hash":  "0x6e91c58c2c52daa0723639ae062ff51077db5673c4b3285abca5fecf370af74e",
+    "prepared_cell_index":  0,
+    "prepared_capacity_ckb":  900,
+    "dao_type_hash":  "0x82d76d1b75fe2fd9a27dfbaa65a039221a380d76c926f378d3f81cf3e7e13f2e",
+    "required_maturity_epoch":  190,
+    "required_maturity_index":  1423,
+    "last_checked_tip_epoch":  11,
+    "last_checked_tip_index":  1489,
+    "maturity_confirmed":  false,
+    "prepared_cell_live_confirmed":  true,
+    "withdrawal_transaction_created":  false,
+    "withdrawal_transaction_committed":  false,
+    "safety_note":  "Do not create or submit the final withdrawal transaction until the prepared cell is confirmed live and the current tip satisfies the DAO maturity condition."
+}

@@ -1,0 +1,51 @@
+﻿{
+    "project":  "CKB Nervos DAO Practical Lab",
+    "network":  "ckb_dev",
+    "workflow":  {
+                     "deposit":  {
+                                     "status":  "committed",
+                                     "tx_hash":  "0x30c370b169d5fe6599bcbda390ce64b13f3314a633b9393a86e9bb6197923472",
+                                     "block_number":  18623,
+                                     "capacity_ckb":  900,
+                                     "dao_data":  "0x0000000000000000"
+                                 },
+                     "prepare_withdrawal":  {
+                                                "status":  "committed",
+                                                "tx_hash":  "0x6e91c58c2c52daa0723639ae062ff51077db5673c4b3285abca5fecf370af74e",
+                                                "block_number":  19287,
+                                                "prepared_cell_index":  0,
+                                                "capacity_ckb":  900,
+                                                "dao_data":  "0xbf48000000000000",
+                                                "deposit_block_number_encoded":  18623
+                                            },
+                     "maturity":  {
+                                      "status":  "not_mature",
+                                      "required_epoch":  190,
+                                      "required_index":  1423,
+                                      "last_checked_tip_block":  20489,
+                                      "last_checked_tip_epoch":  11,
+                                      "last_checked_tip_index":  1489
+                                  },
+                     "prepared_cell":  {
+                                           "rpc_status":  "live",
+                                           "capacity_ckb":  900,
+                                           "verified":  true
+                                       },
+                     "final_withdrawal":  {
+                                              "status":  "not_executed",
+                                              "transaction_created":  false,
+                                              "transaction_committed":  false,
+                                              "reason":  "DAO maturity condition has not been reached"
+                                          }
+                 },
+    "validation_result":  {
+                              "deposit_verified":  true,
+                              "prepare_verified":  true,
+                              "prepared_cell_live_verified":  true,
+                              "final_withdrawal_verified":  false,
+                              "workflow_status":  "PARTIALLY_COMPLETED_PENDING_MATURITY",
+                              "maturity_condition_checked":  true,
+                              "maturity_reached":  false
+                          },
+    "safety_note":  "Recheck the current tip epoch and prepared cell liveness before attempting final withdrawal. Do not spend the prepared cell before DAO maturity."
+}

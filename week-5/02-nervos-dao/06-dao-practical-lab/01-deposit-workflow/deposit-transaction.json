@@ -1,0 +1,74 @@
+﻿{
+  "cycles": 1646979,
+  "fee": null,
+  "min_replace_fee": null,
+  "time_added_to_pool": null,
+  "transaction": {
+    "cell_deps": [
+      {
+        "dep_type": "code",
+        "out_point": {
+          "index": 2,
+          "tx_hash": "0x1bb87da347a776a927ab6593e1e10304ca195f8e24279f039008d5e3115b1bf7"
+        }
+      },
+      {
+        "dep_type": "dep_group",
+        "out_point": {
+          "index": 0,
+          "tx_hash": "0x4d804f1495612631da202fe9902fa9899118554b08138cfe5dfb50e1ede76293"
+        }
+      }
+    ],
+    "hash": "0x30c370b169d5fe6599bcbda390ce64b13f3314a633b9393a86e9bb6197923472",
+    "header_deps": [],
+    "inputs": [
+      {
+        "previous_output": {
+          "index": 0,
+          "tx_hash": "0x8cb20b74decf092134f5afd5072cb6aa6439d9fe89ad411f1f7bb60428be67af"
+        },
+        "since": "0x0 (absolute block(0))"
+      }
+    ],
+    "outputs": [
+      {
+        "capacity": "900.0",
+        "lock": {
+          "args": "0xf5a94240047920078981192e980225b2520e656a",
+          "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8 (sighash)",
+          "hash_type": "type"
+        },
+        "type": {
+          "args": "0x",
+          "code_hash": "0x82d76d1b75fe2fd9a27dfbaa65a039221a380d76c926f378d3f81cf3e7e13f2e (dao)",
+          "hash_type": "type"
+        }
+      },
+      {
+        "capacity": "99.99999438",
+        "lock": {
+          "args": "0xf5a94240047920078981192e980225b2520e656a",
+          "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8 (sighash)",
+          "hash_type": "type"
+        },
+        "type": null
+      }
+    ],
+    "outputs_data": [
+      "0x0000000000000000",
+      "0x"
+    ],
+    "version": 0,
+    "witnesses": [
+      "0x5500000010000000550000005500000041000000264a092c1e4de6e383670e5dbb54f41158f1302232bfd004e7cca0a15847f9c35df233dcde85eb5ce61a675bc5446af8881a3e9737ca383de9d1f82d2c8adde300"
+    ]
+  },
+  "tx_status": {
+    "block_hash": "0xef11bbe81e23dc113e53e944a16974ccc06487a68320050fe670861962154d12",
+    "block_number": "0x48bf",
+    "reason": null,
+    "status": "committed",
+    "tx_index": "0x1"
+  }
+}

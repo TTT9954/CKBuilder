@@ -1,0 +1,17 @@
+﻿{
+  "prepared_tx_hash": "0x6e91c58c2c52daa0723639ae062ff51077db5673c4b3285abca5fecf370af74e",
+  "prepared_cell_index": 0,
+  "deposit_block_number": 18623,
+  "deposit_epoch": 10,
+  "deposit_epoch_index": 1423,
+  "deposit_epoch_length": 1800,
+  "required_maturity_epoch": 190,
+  "required_maturity_index": 1423,
+  "current_tip_block": 20489,
+  "current_tip_epoch": 11,
+  "current_tip_index": 1489,
+  "current_tip_epoch_length": 1800,
+  "current_tip_hash": "0x817df18405a67ce688cbc31b019240020f1dc23e1c98178320c5aa33b78865bf",
+  "is_mature": false,
+  "final_withdrawal_executed": false
+}
