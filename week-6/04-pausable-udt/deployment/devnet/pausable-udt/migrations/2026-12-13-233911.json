@@ -1,0 +1,13 @@
+{
+  "cell_recipes": [
+    {
+      "name": "pausable-udt",
+      "tx_hash": "0xa5e26e085440f77e39731715733e31195283678c76da90ffe2199a8b0c13a408",
+      "index": 0,
+      "occupied_capacity": 19644800000000,
+      "data_hash": "0x5ee0acf26b09649272841bfb229a612ca536caec2f270c6383c975db138f900f",
+      "type_id": "0x54c6835ebf6fecf6a5f88c0adcae5bee201adacd71abee3c5c4b4ce2c00aa0de"
+    }
+  ],
+  "dep_group_recipes": []
+}
