@@ -1,0 +1,45 @@
+make: /mnt/e/CKB/CKBuilder/week-6/04-pausable-udt/source-code/pausable-udt/contracts/pausable-udt//scripts/find_clang: No such file or directory
+RUSTFLAGS="-C target-feature=+zba,+zbb,+zbc,+zbs,-a --cfg debug_assertions" TARGET_CC="/usr/bin/clang" TARGET_AR="/usr/bin/llvm-ar" \
+	cargo build --target=riscv64imac-unknown-none-elf --release 
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /mnt/e/CKB/CKBuilder/week-6/04-pausable-udt/source-code/pausable-udt/contracts/pausable-udt/Cargo.toml
+workspace: /mnt/e/CKB/CKBuilder/week-6/04-pausable-udt/source-code/pausable-udt/Cargo.toml
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded ckb-gen-types v0.119.0
+  Downloaded cfg-if v1.0.0
+  Downloaded ckb-hash v0.116.1
+  Downloaded ckb-hash v0.119.0
+  Downloaded serde_molecule v1.1.1
+  Downloaded quote v1.0.37
+  Downloaded serde_derive v1.0.215
+  Downloaded unicode-ident v1.0.14
+  Downloaded proc-macro2 v1.0.92
+  Downloaded bytes v1.9.0
+  Downloaded serde v1.0.215
+  Downloaded cc v1.2.3
+  Downloaded ckb-std v0.16.4
+  Downloaded syn v2.0.90
+  Downloaded ckb-hash v0.120.0
+  Downloaded ckb-ssri-std-proc-macro v0.0.1
+  Downloaded ckb-ssri-std v0.0.1
+   Compiling shlex v1.3.0
+   Compiling proc-macro2 v1.0.92
+   Compiling unicode-ident v1.0.14
+   Compiling blake2b-ref v0.3.1
+   Compiling cty v0.2.2
+   Compiling serde v1.0.215
+   Compiling bytes v1.9.0
+   Compiling cfg-if v1.0.0
+   Compiling cc v1.2.3
+   Compiling buddy-alloc v0.6.0
+rustc-LLVM ERROR: Cannot select: 0x7f40574844d0: i64,ch = AtomicLoadAdd<(load store release (s64) on %ir.177)> 0x7f4057487000, 0x7f4057484e70, Constant:i64<-1>
+  0x7f4057484e70: i64 = add nuw 0x7f4057484000, Constant:i64<32>
+    0x7f4057484000: i64,ch = CopyFromReg 0x7f4057558d20, Register:i64 %1
+In function: _RNvMNtCs7V84Cbo2gaJ_5bytes9bytes_mutNtB2_8BytesMut13reserve_inner
+error: could not compile `bytes` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/tutran/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name bytes --edition=2018 /home/tutran/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.9.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C embed-bitcode=no -C codegen-units=1 -C overflow-checks=on --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde", "std"))' -C metadata=4a2d160601cae226 -C extra-filename=-ddafb38c78d0d833 --out-dir /mnt/e/CKB/CKBuilder/week-6/04-pausable-udt/source-code/pausable-udt/target/riscv64imac-unknown-none-elf/release/build/bytes/ddafb38c78d0d833/out --target riscv64imac-unknown-none-elf -C strip=symbols -L dependency=/mnt/e/CKB/CKBuilder/week-6/04-pausable-udt/source-code/pausable-udt/target/release/build/bytes/ddafb38c78d0d833/out --cap-lints allow -C target-feature=+zba,+zbb,+zbc,+zbs,-a --cfg debug_assertions --force-warn=unused_crate_dependencies` (exit status: 101)
+warning: build failed, waiting for other jobs to finish...
+make: *** [Makefile:37: build] Error 101

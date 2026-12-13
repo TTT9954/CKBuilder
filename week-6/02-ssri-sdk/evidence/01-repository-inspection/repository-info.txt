@@ -1,0 +1,27 @@
+=== REPOSITORY INFORMATION ===
+Date: 2026-12-13 15:11:08
+
+=== GIT BRANCH ===
+main
+
+=== LATEST COMMIT ===
+93f3a77 chore: rename ckb_ssri_sdk to ckb-ssri-std
+
+=== WORKING TREE STATUS ===
+
+=== WORKSPACE CONFIGURATION ===
+[workspace]
+resolver = "2"
+
+members = [
+  "ckb-ssri-std",
+  "ckb-ssri-std-proc-macro",
+  # Please don't remove the following line, we use it to automatically
+  # detect insertion point for newly generated crates.
+  # @@INSERTION_POINT@@
+]
+
+[profile.release]
+overflow-checks = true
+strip = true
+codegen-units = 1
