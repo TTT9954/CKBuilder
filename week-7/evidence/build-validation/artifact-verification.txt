@@ -1,0 +1,10 @@
+
+Path                                      Exists
+----                                      ------
+.\packages\rgbpp\dist\index.js              True
+.\packages\rgbpp\dist\index.d.ts            True
+.\packages\rgbpp\dist.commonjs\index.js     True
+.\packages\rgbpp\dist.commonjs\index.d.ts   True
+
+
+

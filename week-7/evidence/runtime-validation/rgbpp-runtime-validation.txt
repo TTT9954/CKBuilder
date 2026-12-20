@@ -1,0 +1,15 @@
+RGB++ SDK Runtime Validation
+Date: 2026-12-20
+
+ESM:
+Command: node --input-type=module -e "import('./dist/index.js')..."
+Result: PASS
+Exports: 84
+
+CommonJS:
+Command: node -e "require('./dist.commonjs/index.js')"
+Result: PASS
+Exports: 84
+
+Conclusion:
+Both generated runtime entry points load successfully.
