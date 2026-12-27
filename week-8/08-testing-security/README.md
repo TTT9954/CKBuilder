@@ -1,6 +1,10 @@
-﻿# Class 09 - Testing and Security
+﻿# Week 8 — Class 08: Testing and Security
 
-Objective:
-Verify Testnet operations, inspect transaction outcomes and document security considerations.
+Objective: Review security-sensitive SDK behavior and execute regression tests.
 
-Status: Not Started
+Deliverables:
+- `SECURITY-TESTING-REVIEW.md`
+- `evidence-security-tests.log`
+- `evidence/test-summary.md`
+
+Status: SDK regression suite PASS — 68 test files, 299 tests.
