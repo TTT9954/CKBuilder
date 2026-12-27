@@ -1,0 +1,72 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261228010150
+Username: ADMIN-PC\Admin
+RunAs User: ADMIN-PC\Admin
+Configuration Name: 
+Machine: ADMIN-PC (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Admin\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 19436
+PSVersion: 5.1.19041.5247
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.5247
+BuildVersion: 10.0.19041.5247
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is ..\evidence-sdk-hook-tests.log
+]633;D;0]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+]633;D]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+PS>pnpm exec vitest run `
+  interface/test/hook/actionModel.tsx `
+  interface/test/hook/appAction.tsx `
+  interface/test/hook/interfaceRuntime.tsx `
+  interface/test/hook/walletConfigGate.tsx `
+  interface/test/hook/walletGate.tsx `
+  --reporter=verbose --maxWorkers=4
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓  @ickb/interface  test/hook/walletGate.tsx > hook-based wallet gate > restores a saved connection before opening the connector 8ms
+ ✓  @ickb/interface  test/hook/walletGate.tsx > hook-based wallet gate > drops the pending open when the page unmounts or the chain changes 6ms
+ ✓  @ickb/interface  test/hook/walletGate.tsx > hook-based wallet gate > ends a restore left on another chain when connecting without a saved connection 3ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > reads the account, polls it every minute, and quotes the form at its ratio 96ms
+ ✓  @ickb/interface  test/hook/walletConfigGate.tsx > hook-based wallet config gate > shows the connect step until the read lands, then renders the app once 99ms
+ ✓  @ickb/interface  test/hook/walletConfigGate.tsx > hook-based wallet config gate > shows the read's error with a retry that reads again, and skips connect when connected 25ms
+ ✓  @ickb/interface  test/hook/walletConfigGate.tsx > hook-based wallet config gate > shows a new signer's account, never the old one, even when the old read lands last 63ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > refuses a failed refresh, though the last good read stays on screen 11ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > renders Action for missing, errored, and valid preview state 19ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > shows a preview whose build throws as unavailable, logged once, not retried 10ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > prepares a preview while the amount settles, rather than calling it unavailable 7ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > builds the preview once typing settles, and again for each account read 11ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > renders collect, invalid, and converting action alternatives 14ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > starts the session's attempt on the drafted amount, and none on an invalid one 4ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > lets no read or build in flight at the click land during the attempt 8ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > holds the draft and the account read from the click to the last step 13ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > renders the session's attempt: preparing, signing, confirming, then a failure 37ms
+ ✓  @ickb/interface  test/hook/appAction.tsx > hook-based app and action state > lays out the page from the session, the form with balances once they load 6ms
+ ✓  @ickb/interface  test/hook/actionModel.tsx > shows what the documented rules say after any sequence of user and network events 920ms
+stderr | test/hook/interfaceRuntime.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓  @ickb/interface  test/hook/interfaceRuntime.tsx > hook-based interface runtime > wraps the wallet interface with query and CCC providers 13ms
+ ✓  @ickb/interface  test/hook/interfaceRuntime.tsx > hook-based interface runtime > labels the wallet by its name and its signer's 1ms
+
+ Test Files  5 passed (5)
+      Tests  23 passed (23)
+   Start at  01:01:51
+   Duration  3.91s (import 76%, tests 16%, transform 8%)
+]633;D;0]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+]633;D]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+PS>$TestExit = $LASTEXITCODE
+]633;D;0]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261228010155
+**********************
+
+VITEST_EXIT_CODE=0

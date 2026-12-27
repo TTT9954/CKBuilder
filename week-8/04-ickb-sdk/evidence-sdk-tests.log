@@ -1,0 +1,69 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261228003738
+Username: ADMIN-PC\Admin
+RunAs User: ADMIN-PC\Admin
+Configuration Name: 
+Machine: ADMIN-PC (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Admin\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 19436
+PSVersion: 5.1.19041.5247
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.5247
+BuildVersion: 10.0.19041.5247
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\CKB\CKBuilder\week-8\04-ickb-sdk\evidence-sdk-tests.log
+]633;D;0]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+]633;D]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+PS>pnpm exec vitest run
+-   "message": "rejected promise",
++ {
++   "chain": "testnet",
++   "privateKeys": [
++     "0x1111111111111111111111111111111111111111111111111111111111111111",
++   ],
++   "rpcEndpoints": [
++     {
++       "hostname": "testnet.example",
++       "port": "",
++       "protocol": "https:",
++     },
++   ],
++   "rpcUrls": [
++     "https://testnet.example/",
++   ],
+  }
+
+ ❯ test/shared/runtime_config.ts:87:6
+     85|     await expect(
+     86|       readConfig({ BOT_PRIVATE_KEY_FILE: path.relative(process.cwd(), KEY_FILE_PATH) }),
+     87|     ).rejects.toThrow("Invalid env BOT_PRIVATE_KEY_FILE");
+       |      ^
+     88|     // Absolute but unreadable: the error names the variable, never the path.
+     89|     await expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  6 failed | 108 passed (114)
+      Tests  1 failed | 568 passed (569)
+   Start at  00:39:29
+   Duration  57.76s (import 65%, tests 28%, transform 7%, worker 1%)
+
+    Isolate  114 workers spawned · ~676ms startup each (spawn + environment, per file)
+             at least ~10.33s faster with isolate: false — reuses workers across files instead of one per file
+]633;D;1]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+PS>$TestExit = $LASTEXITCODE
+]633;D;0]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+]633;D]633;A]633;P;Cwd=E:\x5cCKB\x5cCKBuilder\x5cweek-8\x5c04-ickb-sdk\x5csource;d0ad84aa-3ddf-4205-a4b8-51f6969bd839PS E:\CKB\CKBuilder\week-8\04-ickb-sdk\source> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261228004027
+**********************
+
+SDK_TEST_EXIT_CODE=1

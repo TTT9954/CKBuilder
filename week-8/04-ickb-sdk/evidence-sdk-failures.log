@@ -1,0 +1,644 @@
+﻿
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/CKB/CKBuilder/week-8/04-ickb-sdk/source[39m
+
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/transaction.ts[2m > [22mbuildTransactionPreview failure messages[2m > [22mmaps SDK planner failures to interface copy[32m 130[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/transaction.ts[2m > [22mbuildTransactionPreview failure messages[2m > [22mnames the SDK's bound, rounded so it still holds[32m 23[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/transaction.ts[2m > [22mbuildTransactionPreview capacity failures[2m > [22mnames what ran out when completion falls short past the planner's checks[32m 3[2mms[22m[39m
+pnpm.exe : [90mstderr[2m | test/view/components.tsx
+At C:\Users\Admin\AppData\Roaming\npm\pnpm.ps1:14 char:3
++   & "$basedir/node_modules/pnpm/pnpm.exe"   $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m.../components.tsx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[22m[39mLit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact fresh preview boundary[2m > [22mfreezes, then commits only the freshly rebuilt transaction[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact fresh preview boundary[2m > [22msurfaces refresh failure and unlocks without sending[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact fresh preview boundary[2m > [22mrefuses a refreshed preview that failed, without freezing it[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mnames what stays converting after a collection, with 0n CKB converting[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mnames what stays converting after a collection, with 1n CKB converting[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mlogs a sent or pending step's cause and shows its retry as the send[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mreleases the preview on a declined signature, showing and logging its cause[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mreleases the unchanged form on inputs-pending[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mreleases the unchanged form on expired[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mreleases the unchanged form on abandoned[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mreleases the unchanged form on rejected[32m 12[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mreleases the unchanged form on rejected[32m 16[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionTransaction.ts[2m > [22mtransact commit steps[2m > [22mshows a build that throws at the click as something gone wrong[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/app/main.ts[2m > [22mmain entrypoint[2m > [22mrenders the interface directly into the wallet app mount[32m 13[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/app/main.ts[2m > [22mmain entrypoint[2m > [22mfails fast when the wallet app mount is missing[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mrenders action layout messages and progress states[32m 25[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mrenders connected and pending dashboards with network-specific links[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mswitches disconnected network tabs[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mrenders form edits, direction changes, and balance selectors[32m 29[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mlays out the form for each balance and draft state[32m 8[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mputs the caret back after the characters it followed once the box regroups[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mrenders the wallet page and the quote page around the caller's slots[32m 9[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mkeeps an invalid quote amount out of chart calculations[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/components.tsx[2m > [22mview components[2m > [22mrenders wallet gate support actions[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/app/queries.ts[2m > [22mthe quote query[2m > [22mquotes each client's tip, read again every minute[32m 22[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/chart/RateChart.tsx[2m > [22mRateChart[2m > [22mlays the unscaled labels and the tip dot over the stretched plot[32m 30[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/chart/model.ts[2m > [22mrateChartView[2m > [22mcharts the active conversion direction[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/chart/model.ts[2m > [22mrateChartView[2m > [22mkeeps the caption amount in the ticks' compact style[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/chart/model.ts[2m > [22mrateChartView[2m > [22mlabels a flat curve once[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/chart/model.ts[2m > [22mrateChartView[2m > [22mdescribes the visible direction[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/app/stateSharing.ts[2m > [22mwhat the SDK returns, held in a query[2m > [22mkeeps a state's internals through a refetch's structural sharing[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/app/stateSharing.ts[2m > [22mwhat the SDK returns, held in a query[2m > [22mkeeps a build result's send deadline through a refetch's structural sharing[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/app/stateSharing.ts[2m > [22mwhat the SDK returns, held in a query[2m > [22mkeeps any build result's send deadline through a spread or a refetch[32m 13[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/Dashboard.ts[2m > [22mthe dashboard's address link[2m > [22mleaves short addresses intact[32m 21[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/formState.ts[2m > [22mamountQuoteText[2m > [22mshows zero output for empty or zero input without waiting for a quote[32m 13[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/formState.ts[2m > [22mamountQuoteText[2m > [22mshows an invalid amount's error[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/formState.ts[2m > [22mamountQuoteText[2m > [22muses live quote state for non-zero input[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/formState.ts[2m > [22mgroupDigits[2m > [22mgroups a typed or quoted decimal[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/formState.ts[2m > [22mformAssets[2m > [22msets each Max to what one transaction can convert, below the available amount[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/formState.ts[2m > [22mformAssets[2m > [22mreturns bare asset labels until balances load[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/formState.ts[2m > [22mbalance figures[2m > [22mgroups thousands and truncates to two decimals[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/view/formState.ts[2m > [22mbalance figures[2m > [22mcompacts from the given whole units, still with two decimals[32m 5[2mms[22m[39m
+(node:19480) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mhasSavedCccConnection[2m > [22mrequires both wallet and signer names: {"walletName":"JoyID"}[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mhasSavedCccConnection[2m > [22mrequires both wallet and signer names: {"signerName":"CKB"}[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mhasSavedCccConnection[2m > [22mrequires both wallet and signer names: {"walletName":"","signerName":"CKB"}[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mhasSavedCccConnection[2m > [22mrequires both wallet and signer names: {"walletName":"JoyID","signerName":""}[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mhasSavedCccConnection[2m > [22mrequires both wallet and signer names: {"walletName":["JoyID"],"signerName":"CKB"}[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mhasSavedCccConnection[2m > [22mrequires both wallet and signer names: {"walletName":"JoyID","signerName":["CKB"]}[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mhasSavedCccConnection[2m > [22mrequires both wallet and signer names: undefined[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mhasSavedCccConnection[2m > [22mignores missing, empty, invalid, or unreadable saved values[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/wallet/cccConnection.ts[2m > [22mselected chain persistence[2m > [22mfalls back to mainnet when storage is empty, invalid, or unreadable[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionStatus.ts[2m > [22maction status[2m > [22mshows the last attempt's failure as recorded[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionStatus.ts[2m > [22maction status[2m > [22mshows frozen, pending, and preview messages[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionStatus.ts[2m > [22maction status[2m > [22mlabels action availability[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionStatus.ts[2m > [22mreadyLabel[2m > [22mcounts down to the latest date in minute, hour, and day windows[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/action/actionStatus.ts[2m > [22mreadyLabel[2m > [22mnames what is due without a date[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22mamount utilities[2m > [22mparses exact fixed-point input ""[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22mamount utilities[2m > [22mparses exact fixed-point input "0"[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22mamount utilities[2m > [22mparses exact fixed-point input ".25"[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22mamount utilities[2m > [22mparses exact fixed-point input "1."[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22mamount utilities[2m > [22mparses exact fixed-point input "1.23456789"[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22mamount utilities[2m > [22mparses exact fixed-point input "184467440737.09551615"[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22mamount utilities[2m > [22mrejects overflow[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22merrorMessageOf[2m > [22mnormalizes thrown and primitive errors for UI display[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/interface [49m[39m test/shared/utils.ts[2m > [22merrorMessageOf[2m > [22muses a plain object's message and stringifies the rest[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/runtime_config.ts[2m > [22mruntime config env[2m > [22mreads chain and RPC URL from env and the key from the named file[32m 28[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/runtime_config.ts[2m > [22mruntime config env[2m > [22muses the prefix to select the variables[32m 14[2mms[22m[39m
+ [31m├ù[39m [30m[45m @ickb/node [49m[39m test/shared/runtime_config.ts[2m > [22mruntime config env[2m > [22mrefuses a relative key path[32m 36[2mms[22m[39m
+[31m   ΓåÆ promise resolved "{ chain: 'testnet', ΓÇª(3) }" instead of rejecting[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/runtime_config.ts[2m > [22mruntime config private key file[2m > [22mreads one key per line, in file order[32m 37[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/runtime_config.ts[2m > [22mruntime config private key file[2m > [22mrejects non-canonical or out-of-range keys without exposing them[32m 82[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/runtime_config.ts[2m > [22mruntime config RPC URL[2m > [22maccepts plain HTTP and WebSocket URLs, as a local node serves them[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/runtime_config.ts[2m > [22mruntime config RPC URL[2m > [22mrejects malformed, non-HTTP, credentialed and whitespace URLs without exposing them[32m 14[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/process.ts[2m > [22mbot process[2m > [22mfails fast without config[33m 1476[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/process.ts[2m > [22mstimulus process[2m > [22mfails fast without config[33m 1351[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/process.ts[2m > [22mbot process[2m > [22mrefuses an invalid fee cap before any event[33m 1175[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/process.ts[2m > [22mstimulus process[2m > [22mlogs one failure line when the RPC is unreachable[33m 1207[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match_properties.ts[2m > [22mmatchTurn versus brute force over the contract[2m > [22mtakes only admissible gaining fills and stops only when none is left but a rounding skip[33m 2318[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/process.ts[2m > [22mbot process[2m > [22memits turn start then the turn failure when the RPC is unreachable[33m 1070[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/chain.ts[2m > [22mpublic clients and preflight identity[2m > [22mopens network-specific public clients owned by the caller[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/chain.ts[2m > [22mfinite public clients[2m > [22mlets a process exit naturally after a real HTTP client request[33m 816[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/chain.ts[2m > [22mpublic client preflight identity[2m > [22maccepts the chain's genesis[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/chain.ts[2m > [22mpublic client preflight identity[2m > [22mrejects another chain's genesis[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/chain.ts[2m > [22mpublic client preflight identity[2m > [22mrejects a missing genesis header as public identity evidence[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/process.ts[2m > [22mstimulus process[2m > [22mrefuses a node on another chain, and names its own identity past preflight[33m 2064[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/process.ts[2m > [22mbot process[2m > [22memits its identity only after the node's genesis matches the chain[33m 1904[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mwrites one failed line for a preflight failure, with the identity known by then[32m 85[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mwrites one failed line when it cannot open a client, with nothing to dispose[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/withdrawal.ts[2m > [22mbuildTransaction withdrawal[2m > [22mcounts the CKB a match brings in against stress[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/withdrawal.ts[2m > [22mbuildTransaction withdrawal[2m > [22mrequests the longest fundable prefix of the surplus chain, oldest first[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/withdrawal.ts[2m > [22mbuildTransaction withdrawal[2m > [22mstarts the chain at half the DAO output limit, a request and a marker each[32m 11[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/withdrawal.ts[2m > [22mbuildTransaction withdrawal[2m > [22mbudgets the withdrawal from one transaction's iCKB after the match[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/withdrawal.ts[2m > [22mbuildTransaction withdrawal[2m > [22mcollects the projection's ready batch; a request in the same transaction costs it no slot[32m 75[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mstops minting at the live-order cap and still collects[32m 47[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mstill converts at the live-order cap[32m 22[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mskips a max draw on an empty side as it skips an unpinned one[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mmints one order on the collection base and commits[32m 12[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mmints each direction's amount on its own side through the real mint[32m 22[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mskips amounts the order format cannot represent[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mskips what the completer cannot fund, from either builder[32m 9[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mfails with exit 1 on any other error[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mfollows a clean pending send for two minutes on a monotonic clock, then logs it unresolved[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/turn.ts[2m > [22mrunStimulus[2m > [22mfails on a step that ends the turn, keeping the hash once sent[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/move.ts[2m > [22mbuildTransaction with a second key[2m > [22mmoves a second key's iCKB-only cell, the primary key's CKB paying the fee[32m 121[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/simulation_properties.ts[2m > [22mthe bot over a simulated chain[2m > [22mkeeps every turn's promises among random buyers, sellers and pool moves[33m 6710[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/match.ts[2m > [22mbuildTransaction matching[2m > [22moffers the CKB above the reserve to a seller[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/match.ts[2m > [22mbuildTransaction matching[2m > [22mfunds a fill sized to the whole matchable CKB through the real completer[32m 86[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/match.ts[2m > [22mbuildTransaction matching[2m > [22mskips with no_actions when the book, the collections, and the rebalance are all empty[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/match.ts[2m > [22mbuildTransaction matching[2m > [22mtells a book that gains but the balances cannot pay from one that never gains[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/match.ts[2m > [22mbuildTransaction matching[2m > [22mbuilds a gaining match with its evidence[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/match.ts[2m > [22mbuildTransaction matching[2m > [22msends collections alone and counts them only when built[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/state.ts[2m > [22mreadStimulusState[2m > [22mcollects fulfilled and refused orders and keeps fillable ones live, whatever their age[32m 98[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/outputBoundary.ts[2m > [22mbot private key output boundary[2m > [22mdoes not expose the configured key or the RPC URL through events[32m 30[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/simulation_properties.ts[2m > [22mthe bot over a simulated chain[2m > [22mfills a lone buy within two turns plus one per whole deposit it asked[33m 971[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/signer.ts[2m > [22mkeyAccount[2m > [22msigns for every key and names the first key's lock as primary[32m 151[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/turn.ts[2m > [22mrecords a skipped decision with its evidence and no ring segment list[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/turn.ts[2m > [22mjournals what the turn read: the tip, the projected balances, and the counts[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/turn.ts[2m > [22mcommits explicitly and journals the commit at the step that finds it[32m 14[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/turn.ts[2m > [22mjournals an ambiguous send with its failure and follows the same hash[32m 12[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/turn.ts[2m > [22mfollows a clean pending send for two minutes on a monotonic clock, then ends unresolved[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/turn.ts[2m > [22mends the turn at once, naming the hash, on a step pending with a failed read[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/turn.ts[2m > [22mends the turn at once, naming the hash, on the node's rejection[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/turn.ts[2m > [22mends the turn at once, naming the hash, on an abandoned send[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match.ts[2m > [22mmatchTurn[2m > [22mtakes a fill only when it returns its cost in fees[32m 12[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match.ts[2m > [22mmatchTurn[2m > [22mchains fills through the inventory each one leaves[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match.ts[2m > [22mmatchTurn[2m > [22mserves a buyer with no CKB to spare, since the fill brings the fee in[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match.ts[2m > [22mmatchTurn[2m > [22mtakes an order under twice its minimum match whole or not at all[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match.ts[2m > [22mmatchTurn[2m > [22mranks fills across directions by return per unit of value paid, whatever the seed[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match.ts[2m > [22mmatchTurn[2m > [22mtakes equal fills in the seed's mulberry32 order, the first of a tie first[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match.ts[2m > [22mmatchTurn[2m > [22mfills one direction of a dual order, never both[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/match.ts[2m > [22mmatchTurn[2m > [22mstops at the partial cap[32m 14[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/config.ts[2m > [22mreadStimulusConfig[2m > [22maccepts testnet and refuses mainnet before any signer exists[32m 24[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/config.ts[2m > [22mreadStimulusOverride[2m > [22mpins each draw from its knob[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/config.ts[2m > [22mreadStimulusOverride[2m > [22mrejects values outside each knob's domain[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mplanRebalance deposit[2m > [22mrefills below the refill line when the reserve survives the deposit[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mplanRebalance deposit[2m > [22mseeds the ring only when a deposit's worth of CKB survives it, unlike a refill[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mplanRebalance deposit[2m > [22mseeds an empty or under-covered ring window[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mplanRebalance deposit[2m > [22mdoes nothing inside the band with a covered ring[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mplanRebalance withdrawal[2m > [22mnames ready surplus deposits by claim under the retention budget[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mplanRebalance withdrawal[2m > [22madmits anchors after the surplus only under stress, measured on total CKB in hand and in flight[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mplanRebalance withdrawal[2m > [22mwithdraws only above the withdrawal line[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mpolicy arithmetic[2m > [22mholds the band of node/docs/rebalancing.md: refill under 2,000, withdraw above 120,000 keeping 20,000[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/policy.ts[2m > [22mpolicy arithmetic[2m > [22mprices a cap-sized deposit and a secp256k1 receipt at the tip[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/deposit.ts[2m > [22mbuildTransaction deposit[2m > [22mdeposits one cap-sized deposit when iCKB is under the refill line[32m 13[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/transactions/deposit.ts[2m > [22mbuildTransaction deposit[2m > [22mplans the refill on the balances the match leaves, the receipt in its cost[32m 8[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/logging.ts[2m > [22mtoJsonLogRecord[2m > [22mkeeps an error's hidden fields, its enumerable ones, and its cause chain[32m 12[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/logging.ts[2m > [22mtoJsonLogRecord[2m > [22mmarks cycles instead of recursing, through errors and plain objects alike[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/shared/logging.ts[2m > [22mJSON line logging[2m > [22mserializes bigints, dates, nullish values, and functions as JSON does[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/config.ts[2m > [22mreadBotMaxFeeRate[2m > [22mleaves the sampled rate uncapped when the knob is unset or empty[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/config.ts[2m > [22mreadBotMaxFeeRate[2m > [22mreads an integer at or above the node admission floor[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/config.ts[2m > [22mreadBotMaxFeeRate[2m > [22mrejects a non-integer or a value below the floor, naming only the variable[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/events.ts[2m > [22mbot events[2m > [22mcreates process ids with timestamp and process evidence[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/draw.ts[2m > [22mdrawTurn[2m > [22mdraws nothing when neither side has budget[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/draw.ts[2m > [22mdrawTurn[2m > [22mweights the direction by the CKB value of each side and the kind three to one[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/draw.ts[2m > [22mdrawTurn[2m > [22mspreads interior amounts across the decades between one CKB and the budget[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/stimulus/draw.ts[2m > [22mdrawTurn[2m > [22muses the pinned amount verbatim, max for the budget, and the pinned fee[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/cache.ts[2m > [22mkeeps no pending marks, so a rebuild over the bot's own pending send passes the pre-sign check[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[45m @ickb/node [49m[39m test/bot/input_shares.ts[2m > [22mone transaction's inputs[2m > [22mfit the iCKB xUDT script's 2,048, the shares and a plan's own inputs together[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mckb2udt: every emitted partial satisfies the contract at any ckbMiningFee[32m 163[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mudt2ckb: every emitted partial satisfies the contract at any ckbMiningFee[32m 110[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mckb2udt: never consumes more b than the allowance[32m 113[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mudt2ckb: never consumes more b than the allowance[32m 63[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mckb2udt: b consumption is monotone in the allowance[32m 62[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mudt2ckb: b consumption is monotone in the allowance[32m 68[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mckb2udt: bMaxMatch full-fills to aMin and adjudicates ok[32m 101[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mudt2ckb: bMaxMatch full-fills to aMin and adjudicates ok[32m 96[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mckb2udt: any allowance below bMinMatch matches nothing[32m 82[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22morder matcher properties versus contract oracle[2m > [22mudt2ckb: any allowance below bMinMatch matches nothing[32m 52[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22mdual orders[2m > [22mnever gain in both directions at one exchange rate[32m 87[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/properties/limits.ts[2m > [22mconversion build limits[2m > [22mstays within the DAO and order limits and takes the first plan that fits[33m 1066[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22mminimum match pre-gate[2m > [22mckb2udt: every allowance from bMinMatch up to the whole fill matches one valid partial[32m 92[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22mminimum match pre-gate[2m > [22mudt2ckb: every allowance from bMinMatch up to the whole fill matches one valid partial[32m 94[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_properties.ts[2m > [22mminimum match pre-gate[2m > [22mrounds a seller's minimum up to the first payment whose UDT covers it[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/projection_properties.ts[2m > [22mprojectState properties[2m > [22msplits, caps, conserves and dates any account, floods past every share included[33m 2023[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/projection_properties.ts[2m > [22mprojectState properties[2m > [22mcalls a position late only once its date has passed[32m 109[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/properties/max.ts[2m > [22mconversion Max[2m > [22mbuilds the Max, or fails only for a documented reason[33m 738[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client_properties.ts[2m > [22mverifiedClient body properties[2m > [22mhands out a valid body and its first cell by hash, from the node and the cache[32m 287[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client_properties.ts[2m > [22mverifiedClient body properties[2m > [22mrefuses a body with any hashed field changed, under the real hash[32m 213[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/properties/commit.ts[2m > [22mconversion commit[2m > [22mbroadcasts at the planned fee and throws before broadcast below it[33m 2844[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client_properties.ts[2m > [22mverifiedClient body properties[2m > [22mrefuses a real body under another real object's hash[32m 241[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client_properties.ts[2m > [22mverifiedClient header properties[2m > [22mhands out a valid header from every read[32m 68[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client_properties.ts[2m > [22mverifiedClient header properties[2m > [22mrefuses a header with any hashed field or its hash changed, on every read[32m 241[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client_properties.ts[2m > [22mverifiedClient header properties[2m > [22mrefuses a valid header of another block for a number[32m 83[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/properties/balance.ts[2m > [22mconversion balance[2m > [22mbalances CKB and iCKB and pays the planned fee, within the cap[33m 2081[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history_properties.ts[2m > [22mreadHistory properties[2m > [22mlists each transaction with an output at the account once, newest first, whatever the lock order and timing[33m 1145[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/position_amount_properties.ts[2m > [22ma position across two reads[2m > [22mkeeps a position's amount as its parts are collected[33m 957[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_properties.ts[2m > [22mcommitTransaction properties[2m > [22mfollows the documented steps for any script of node answers, tips and clocks[33m 592[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/order_date_properties.ts[2m > [22man order across two reads[2m > [22mdates a pending order the same at any later tip, whoever buys meanwhile[33m 835[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/withdraw_properties.ts[2m > [22mwithdraw properties[2m > [22mnames each request's deposit header by an index the deployed script can read[33m 777[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_fundable_walk.ts[2m > [22mbuildConversionTransaction fundable walk[2m > [22mspends one transaction's share of an account with thousands of cells[33m 305[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_fundable_walk.ts[2m > [22mbuildConversionTransaction fundable walk[2m > [22mwalks down the greedy prefixes until the real completer can fund one[32m 28[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_fundable_walk.ts[2m > [22mbuildConversionTransaction fundable walk[2m > [22mcompletes the most withdrawal requests a conversion holds at the first plan[32m 107[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_fundable_walk.ts[2m > [22mcompleteFirstFundable[2m > [22mthrows with no candidate at all[32m 58[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/dao/claim_epoch_model.ts[2m > [22mcalcDaoClaimEpoch versus the deployed dao.c model[2m > [22mmatches dao.c minimal since over epoch-length, offset, and fraction combinations[32m 167[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/dao/claim_epoch_model.ts[2m > [22mcalcDaoClaimEpoch properties[2m > [22mis dao.c's claim, at or after the tip and within a cycle of it[32m 111[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_completeness.ts[2m > [22morder matcher versus brute force over the contract[2m > [22mtakes at least the contract's best for every payment, and exists when that gains[33m 410[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/dao/maturity_properties.ts[2m > [22mDAO maturity properties[2m > [22ma ready deposit's claim is past the margin, inside the window, and leaves a deadline after the tip[32m 193[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/positions.ts[2m > [22mprojectState positions[2m > [22mmakes one position of a conversion's parts, newest first, collectable as its parts are[32m 20[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/positions.ts[2m > [22mprojectState positions[2m > [22mestimates each part's progress: an order's fill, a request's time, a receipt done[32m 11[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/positions.ts[2m > [22mprojectState positions[2m > [22mmarks an order late once its date has passed and the bot has left it sitting[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/positions.ts[2m > [22mprojectState positions[2m > [22mreads a position with a late order as late only once its own date has passed[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/positions.ts[2m > [22mprojectState positions[2m > [22mcounts a collectable order past one transaction's share as converting, as the balances do[32m 116[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/positions.ts[2m > [22mprojectState positions[2m > [22mkeeps apart the two directions of a transaction built outside the SDK[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22msums an iCKB-to-CKB conversion: each request at its deposit's iCKB, the order's iCKB[32m 39[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mskips a transaction with parts of both directions, a dual-ratio order too[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mmerges the addresses newest first, a block's transactions by their index[32m 34[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22masks the index for each lock's order-master transactions, newest first[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22morders a newer block first whichever address leads[32m 35[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/read_state.ts[2m > [22mreadState, a withdrawal request held[2m > [22mreads the request's deposit header once, for the account and its position[32m 118[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/read_state.ts[2m > [22mreadState, a withdrawal request held[2m > [22mstops the CKB Max of a wallet holding more at 10M CKB, the wallet's buy limit[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mreads a transaction that spent a master and made one[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mkeeps a transaction two addresses share once, with what it made for each[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mkeeps a conversion whose first-listed lock only spent a master[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mskips, reading nothing, a transaction that only spent the account's masters[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mcounts no withdrawal or order a marker or master doesn't lead to[32m 9[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mcounts no order for a mint naming an untyped cell at the account[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mreadHistory[2m > [22mrefuses an indexed transaction the node cannot serve[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mwholePositions[2m > [22mkeeps a conversion's amount and progress once its receipt is collected[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/history/read_history.ts[2m > [22mwholePositions[2m > [22msums only the position's direction and the account's outputs[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/account_availability_actionable_pending_split.ts[2m > [22mprojectState account values[2m > [22msplits actionable and pending account value[32m 14[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/account_availability_actionable_pending_split.ts[2m > [22mprojectState account values[2m > [22mnames the cell space of what is collectable, as the build values the cells it creates[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/account_availability_actionable_pending_split.ts[2m > [22mprojectState account values[2m > [22mhas something to collect from any of its three sources, and nothing from liquid cells[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/account_availability_actionable_pending_split.ts[2m > [22mprojectState account values[2m > [22moffers one transaction its share of each kind, largest first, and counts it all[32m 125[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/account_availability_actionable_pending_split.ts[2m > [22mprojectState account values[2m > [22msets aside, from the CKB Max, the fee of each offered input and its header deps[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/account_availability_actionable_pending_split.ts[2m > [22mprojectState account values[2m > [22mstops the CKB Max, for wallet and bot alike, at the read's buy limit less own buys still filling[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/account_availability_actionable_pending_split.ts[2m > [22mprojectState account values[2m > [22mleaves the next buy what the wallet's own buys the bot would still fill have not taken[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/account_availability_actionable_pending_split.ts[2m > [22mprojectState account values[2m > [22mcollects the most valuable orders first, their iCKB valued at the ratio[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/constants.ts[2m > [22mcompleteTransaction chain[2m > [22mrefuses an unknown, forged, or missing genesis[32m 95[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/constants.ts[2m > [22mfixed scripts[2m > [22mare the mainnet deployment's, which testnet shares[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/constants.ts[2m > [22mfixed scripts[2m > [22mpins each chain's iCKB dep group[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/constants.ts[2m > [22mfixed scripts[2m > [22mnames the genesis hashes and times of CKB's mainnet and testnet specs[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction steps[2m > [22mbroadcasts once, then reads the status until it commits[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction steps[2m > [22mreads 10 s after the previous step, holding no timer between steps[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction steps[2m > [22mwaits at most the interval when the wall clock steps back between steps[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction steps[2m > [22mends rejected with the node's recorded reason, when it gives one[32m 8[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction steps[2m > [22mreports a failed or unreadable status read as pending, and reads again[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction status record[2m > [22mreads a malformed record as no status, and a reason that isn't a string as none[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22mtakes a duplicate naming this transaction as acknowledged[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22mends rejected when the node refused it with -301 and still doesn't know it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22mends rejected when the node refused it with -302 and still doesn't know it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22mends rejected when the node refused it with -1100 and still doesn't know it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22mends rejected when the node refused it with -1111 and still doesn't know it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22mends rejected when the node refused it with -1199 and still doesn't know it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after a duplicate of another transaction, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after code -300, which doesn't say the node refused it[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after code -303, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after code -1099, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after code -1200, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after an internal error, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after a code that is not a number, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after a timeout, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after a transport error, which doesn't say the node refused it[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after a string, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast[2m > [22msends again after null, which doesn't say the node refused it[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction client cache[2m > [22mkeeps a cache that throws from turning a sent transaction into a throw[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast deadline[2m > [22mends expired, sending nothing, once the tip reached the deadline[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction broadcast deadline[2m > [22msends again before the deadline and abandons it once the tip reaches it[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction signing[2m > [22mends not signed with the prepared hash, wrapping a refusal that isn't an Error[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction signing[2m > [22mthrows before the wallet prompt on a result the build didn't return[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22misUdt[2m > [22midentifies only xUDT cells with UDT data[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22minputBalance[2m > [22madds a receipt and subtracts a logic-locked deposit at the state read's values[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22minputBalance[2m > [22mrefuses a protocol input the state read did not value[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22miCKB conversion[2m > [22mrejects non-positive exchange ratio scales[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22miCKB conversion[2m > [22mconvert round trip (ckb2udt then back) never gains and loses boundedly[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22miCKB conversion[2m > [22mconvert round trip (udt2ckb then back) never gains and loses boundedly[32m 10[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve[2m > [22mruns from one to one at genesis to now in 36 points[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve[2m > [22mstarts each chain at its own genesis[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve against mainnet headers[2m > [22mis within the documented accuracy at block 5000000[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve against mainnet headers[2m > [22mis within the documented accuracy at block 10000000[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve against mainnet headers[2m > [22mis within the documented accuracy at block 15000000[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve against mainnet headers[2m > [22mis within the documented accuracy at block 21000000[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve against testnet headers[2m > [22mis within the documented accuracy at block 5000000[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve against testnet headers[2m > [22mis within the documented accuracy at block 10000000[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve against testnet headers[2m > [22mis within the documented accuracy at block 16000000[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/udt/udt.ts[2m > [22mworthCurve against testnet headers[2m > [22mis within the documented accuracy at block 23000000[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction signing[2m > [22mthrows before the wallet prompt on a state spread over a build result[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_transaction.ts[2m > [22mcommitTransaction signing[2m > [22mcommits a spread copy of a build result[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction input verification[2m > [22maccepts a planned cell equal to the creating transaction's output[32m 11[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction input verification[2m > [22mrejects a planned lock the creating transaction did not create[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction input verification[2m > [22mrejects planned data the creating transaction did not create[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction input verification[2m > [22mrejects an input whose creating transaction is unknown[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction input verification[2m > [22mreads the cache before the node and each creating transaction once[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction pending inputs[2m > [22mends inputs-pending before the wallet prompt on an input a pending send marked[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction economic body[2m > [22mrejects a connector-added output before fee inspection or broadcast[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction DAO interest[2m > [22mvalues a phase-2 input at the headers the transaction names[32m 12[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction DAO interest[2m > [22mproves a request transaction once for all its requests in a send[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction DAO interest[2m > [22mrefuses a phase-2 input whose request block does not hold the request[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction DAO interest[2m > [22mrefuses a phase-2 input valued at a header outside the deps[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22misCommittedIn[2m > [22mfollows a real mainnet path from a transaction to its block's root[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22misCommittedIn[2m > [22mrefuses another transaction's path or an altered path[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22misCommittedIn[2m > [22mrefuses an index that disagrees with the path's length[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction broadcast identity[2m > [22mrecognises CCC's duplicate error, or another copy's, by the hash it names[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/send/commit_checks.ts[2m > [22mcommitTransaction broadcast deadline[2m > [22mrefuses the send when the tip read for the deadline is older than its bound[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_committed_cells.ts[2m > [22mcompleteTransaction[2m > [22mdoes not add a caller-supplied input twice when it reappears in the cells[32m 11[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_committed_cells.ts[2m > [22mcompleteTransaction[2m > [22mnames an input the builders spent twice[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_committed_cells.ts[2m > [22mcompleteTransaction[2m > [22mspends every offered cell, as the state offers them, and adds no other[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_committed_cells.ts[2m > [22mcompleteTransaction[2m > [22mfunds the fee from the offer alone, and falls short rather than add a cell[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_committed_cells.ts[2m > [22mcompleteTransaction[2m > [22mspends every offered iCKB cell and returns the surplus as change[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_committed_cells.ts[2m > [22mcompleteTransaction[2m > [22mfails typed when the given iCKB cells cannot cover the outputs[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_committed_cells.ts[2m > [22mcompleteTransaction[2m > [22mreports DAO output 65 rather than hiding change in an existing output[32m 21[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_committed_cells.ts[2m > [22mcompleteTransaction[2m > [22mpreserves non-capacity failures from signer preparation[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_scan.ts[2m > [22mOrderCell.resolve[2m > [22mprefers a mint candidate over an equal-progress non-mint candidate[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_scan.ts[2m > [22mOrderCell.resolve[2m > [22mdoes not treat duplicate same-outpoint candidates as ambiguous[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_scan.ts[2m > [22mfindOrders[2m > [22mscans exactly with data and reads only the origins of masters with orders[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_scan.ts[2m > [22mfindOrders[2m > [22maccepts exact page-size order and master scans[32m 33[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mckb2udt partials satisfy the contract at ckbScale above udtScale (C1 regime)[32m 10[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mckb2udt partials satisfy the contract at udtScale above ckbScale[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mckb2udt partials satisfy the contract at unit ratio[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mckb2udt partials satisfy the contract at coprime asymmetric[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mudt2ckb partials satisfy the contract at ckbScale above udtScale (C1 regime)[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mudt2ckb partials satisfy the contract at udtScale above ckbScale[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mudt2ckb partials satisfy the contract at unit ratio[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mudt2ckb partials satisfy the contract at coprime asymmetric[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mpins the C1 counterexample: min 8 CKB at 2:1 requires 16 UDT, not 4[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mis not over-restrictive in the inverse regime: min 8 CKB at 1:2 needs only 4 UDT[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_oracle.ts[2m > [22morder matcher versus contract oracle[2m > [22mfull fills bypass the minimum-match rule, as on-chain[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/project_state.ts[2m > [22mprojectState[2m > [22mcollects at most 128 orders in one transaction, the rest the next[32m 35[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/account/project_state.ts[2m > [22mprojectState[2m > [22moffers the most valuable receipts first, though their cells hold equal capacity[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_resolve_group.ts[2m > [22mfindOrders provenance[2m > [22mskips a group whose master the creating transaction left untyped[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_resolve_group.ts[2m > [22mfindOrders provenance[2m > [22mskips a master whose mint validates none of its orders[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_resolve_group.ts[2m > [22mfindOrders provenance[2m > [22mfinds no mint for a master past the transaction's outputs[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_account/l1_account_state_scan.ts[2m > [22mreadRawState[2m > [22mreads each account lock with one unfiltered exact scan and classifies it[32m 35[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_account/l1_account_state_scan.ts[2m > [22mreadRawState[2m > [22mleaves a block reward out of the account until four epochs after its block[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/signer.ts[2m > [22mSignerCombined[2m > [22msigns exactly as CCC's key signer when it combines only that one[32m 42[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/signer.ts[2m > [22mSignerCombined[2m > [22msigns messages as the primary[32m 18[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/signer.ts[2m > [22mSignerCombined[2m > [22mconnects every signer and is connected only while each is[32m 8[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/signer.ts[2m > [22mSignerCombined[2m > [22mrefuses an empty list or signers on different clients[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/signer.ts[2m > [22msignerAccountLocks[2m > [22mdrops every anyone-can-pay lock CCC's key signer adopts[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/estimate_dust_binary_search_failure.ts[2m > [22mestimate dust fee search[2m > [22mstops when the highest dust fee quote is unrepresentable[32m 30[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/estimate_dust_binary_search_failure.ts[2m > [22mestimate dust fee search[2m > [22mstops when an intermediate dust fee quote is unrepresentable[32m 8[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/dao/dao.ts[2m > [22mDAO cell shapes[2m > [22mtells deposits from withdrawal requests by their data[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/dao/dao.ts[2m > [22mdepositMaturity[2m > [22mrolls a claim at the exact min boundary to the next cycle[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/dao/dao.ts[2m > [22mdepositMaturity[2m > [22mkeeps a claim at the exact max boundary out of the ready window[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/dao/dao.ts[2m > [22mbroadcastDeadline[2m > [22mis the earliest claim less the reserve, and nothing without claims[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/dao/dao.ts[2m > [22massertFresh[2m > [22mrefuses a block that trails the local clock by more than the bound[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_entities.ts[2m > [22morder entity validation[2m > [22mvalidates relative pointers and order data[32m 11[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_entities.ts[2m > [22morder entity validation[2m > [22mvalidates order info combinations and comparisons[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_entities.ts[2m > [22morder entity wire bounds[2m > [22menforces the semantic Info integer range[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_entities.ts[2m > [22morder cells[2m > [22mexposes order and master values, matchability, and ownership[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_entities.ts[2m > [22morder cells[2m > [22mvalues each direction at its own ratio[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_entities.ts[2m > [22morder cells[2m > [22mparses order data that fails validation as no order[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_entities.ts[2m > [22morder descendant values[2m > [22mvalidates descendant value invariants[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mowner data[2m > [22mmatches the deployed owner data wire format[32m 8[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mowner data[2m > [22mrejects owner markers that point before output zero[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mowner data[2m > [22mrejects malformed owner marker payloads with out point context[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mowned owner cell shapes[2m > [22mrecognizes owner markers by type and decodable data, and owned requests by lock[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mrequestWithdrawal[2m > [22mspends each deposit into a request and an owner marker pointing back at it[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mrequestWithdrawal[2m > [22mrequires matched input and output counts before appending requests[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mwithdraw[2m > [22mwrites since, header deps, witness input types, then the owner inputs[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mwithdraw[2m > [22mrejects a withdrawal witness whose input type is already set[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mwithdrawalRequestCell[2m > [22mmarks requests ready once the claim epoch is reached[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mwithdrawalGroupsFrom[2m > [22mskips markers whose target is missing, not a withdrawal request, or not owned[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/owned_owner/owned_owner.ts[2m > [22mwithdrawalGroupsFrom[2m > [22mrejects an owned request whose payload cannot be decoded[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_pool/l1_state_user_order_liquidity_classification.ts[2m > [22mreadRawState[2m > [22mdoes not classify user-owned matchable orders as system liquidity[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_pool/l1_state_user_order_liquidity_classification.ts[2m > [22mreadRawState system order liquidity[2m > [22mclassifies non-user UDT-to-CKB orders as system liquidity[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_pool/l1_state_user_order_liquidity_classification.ts[2m > [22mreadRawState system order liquidity[2m > [22mleaves an order at par outside liquidity, buying: true[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_pool/l1_state_user_order_liquidity_classification.ts[2m > [22mreadRawState system order liquidity[2m > [22mleaves an order at par outside liquidity, buying: false[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client.ts[2m > [22mverifiedClient[2m > [22mhands out real testnet headers, genesis and a mined block, as the node answered them[32m 16[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client.ts[2m > [22mverifiedClient[2m > [22mrefuses a real header of another block than the one asked for[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client.ts[2m > [22mverifiedClient[2m > [22mpasses an absent header through[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client.ts[2m > [22mverifiedClient[2m > [22mkeeps a missing header absent, which headersByNumber refuses[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/verified_client.ts[2m > [22mverifiedClient[2m > [22mserves a cell from its verified creating transaction, cache first[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_atomicity.ts[2m > [22mfindOrders resolution atomicity[2m > [22mresolves every scanned group[32m 19[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_atomicity.ts[2m > [22mfindOrders resolution atomicity[2m > [22myields no group when a later origin lookup fails[32m 9[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/utils.ts[2m > [22mjsonRpcRequestor[2m > [22mfinds the requestor on a JSON-RPC client and through the connector's proxy[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/utils.ts[2m > [22mjsonRpcRequestor[2m > [22maccepts CCC's requestor, and one from another copy of CCC by its request method[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/utils.ts[2m > [22mjsonRpcRequestor[2m > [22mrefuses a client without one, or with a requestor that cannot request[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/utils.ts[2m > [22mfindCells[2m > [22mfails when a full page brings the cursor back unchanged[32m 12[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/utils.ts[2m > [22misPlainCapacityCell[2m > [22mrejects typed cells and data-carrying cells[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/complete/complete_transaction_collections.ts[2m > [22mcompleteTransaction with collections[2m > [22mcompletes a withdrawal collection with zero plain cells[32m 19[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_cache.ts[2m > [22mfindOrders[2m > [22mfindOrigin fails closed for multiple minted origins in the master transaction[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_cache.ts[2m > [22mfindOrders[2m > [22mreports a missing origin when the master transaction cannot be loaded[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_cache.ts[2m > [22mfindOrders[2m > [22mkeeps a master whose descendant orders tie[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/ickb_sdk_maturity_calculation.ts[2m > [22mmaturity of a seller[2m > [22madds the pool deposits at their real claim dates, in claim order[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/ickb_sdk_maturity_calculation.ts[2m > [22mmaturity of a seller[2m > [22mleaves out the deposits the same plan withdraws directly[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/ickb_sdk_maturity_calculation.ts[2m > [22mmaturity of a seller[2m > [22mowes the remaining iCKB at its price whatever CKB earlier fills already paid in[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/ickb_sdk_maturity_calculation.ts[2m > [22mmaturity of a seller[2m > [22mgives the bot no CKB while a fillable seller has sat on the book for over a turn[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/ickb_sdk_maturity_calculation.ts[2m > [22mmaturity of a seller[2m > [22mqueues behind fillable sellers asking at most its CKB per iCKB, valued at the DAO ratio[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/ickb_sdk_maturity_calculation.ts[2m > [22mmaturity of a seller[2m > [22mleaves its own book order out of the queue ahead[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/ickb_sdk_maturity_calculation.ts[2m > [22mmaturity of a buyer[2m > [22mpreviews one turn, plus one per cap it asks, from the tip[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/ickb_sdk_maturity_calculation.ts[2m > [22mmaturity of a buyer[2m > [22mdates a book order from its request by what it asked, whatever the tip and the book[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/deposits_and_limits/build_conversion_ckb_to_ickb_order_only.ts[2m > [22mbuildConversionTransaction[2m > [22mbuilds a CKB-to-iCKB conversion of several deposit caps as one order[32m 15[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/deposits_and_limits/build_conversion_ckb_to_ickb_order_only.ts[2m > [22mbuildConversionTransaction[2m > [22mrefuses a buy past what the next buy takes, and builds the most[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/deposits_and_limits/build_conversion_ckb_to_ickb_order_only.ts[2m > [22mbuildConversionTransaction[2m > [22mthrows when the walk ends on the DAO output limit, which its last plans never reach[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_pool/l1_state_fee_rate_statistics.ts[2m > [22mreadRawState fee rate statistics[2m > [22mlets a cap replace CCC's default ceiling[32m 10[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_manager_transaction.ts[2m > [22morder no-op transaction helpers[2m > [22mrecognizes master cells and handles no-op matches and melts[32m 16[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_manager_transaction.ts[2m > [22morder match and melt transaction helpers[2m > [22mfails closed if mint output append cannot be observed[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_manager_transaction.ts[2m > [22morder match and melt transaction helpers[2m > [22mrejects invalid mint data before adding order outputs[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_manager_transaction.ts[2m > [22morder match and melt transaction helpers[2m > [22mrejects mismatched aggregate deltas without mutating the transaction[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_manager_transaction.ts[2m > [22morder match and melt transaction helpers[2m > [22mrejects fabricated match partials[32m 8[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_activity_and_tiny_order_failures.ts[2m > [22mbuildConversionTransaction[2m > [22mreads a spread copy of a state, and refuses one that lost the SDK's key[32m 8[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_activity_and_tiny_order_failures.ts[2m > [22mbuildConversionTransaction[2m > [22mrefuses a negative amount and returns typed failures past the balance[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_activity_and_tiny_order_failures.ts[2m > [22mbuildConversionTransaction[2m > [22mreturns collect-only success when the collection has activity[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_activity_and_tiny_order_failures.ts[2m > [22mbuildConversionTransaction[2m > [22mreturns inputs-pending when the signer's cache marks an input unusable[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_activity_and_tiny_order_failures.ts[2m > [22mbuildConversionTransaction[2m > [22mreturns a collection's shortfall as the build's value[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/build_conversion_activity_and_tiny_order_failures.ts[2m > [22mbuildConversionTransaction[2m > [22mrefuses amount zero without anything to collect[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/transaction/base/build_base_transaction_manager_effects.ts[2m > [22mbuildBaseTransaction[2m > [22mcombines the real builders' transaction effects[32m 19[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/logic/logic.ts[2m > [22mreceipt data[2m > [22mmatches the deployed receipt data wire format[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/logic/logic.ts[2m > [22mdeposit[2m > [22mrefuses a non-positive deposit quantity[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/logic/logic.ts[2m > [22mdeposit[2m > [22mkeeps the protocol minimum and maximum on unoccupied capacity[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/logic/logic.ts[2m > [22miCKB Logic cell shapes[2m > [22midentifies receipts and DAO deposits locked by the logic script[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/logic/logic.ts[2m > [22mreceiptsFrom[2m > [22mvalues only the receipts of a batch, ignoring trailing payload bytes[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/logic/logic.ts[2m > [22mfindDeposits[2m > [22mscans the logic lock for DAO deposits and values them at their deposit header[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_cell_resolve.ts[2m > [22mmint[2m > [22mcreates an order output with the requested CKB value plus occupied capacity[32m 9[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_cell_resolve.ts[2m > [22mOrderCell.resolve[2m > [22mrejects higher progress that underfunds the mint baseline[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_cell_resolve.ts[2m > [22mOrderCell.resolve[2m > [22muses total value to resolve equal-progress descendants[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_cell_resolve.ts[2m > [22mOrderCell.resolve[2m > [22mtakes the lowest out point of equal-score descendants, a better one first[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/withdrawal_quotes/build_conversion_ickb_to_ckb_greedy_selection.ts[2m > [22mbuildConversionTransaction[2m > [22mtakes the earliest-maturing ready deposit before a later one with more surplus[32m 19[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_prepared_partial_size.ts[2m > [22mprepared partial serialized size[2m > [22mequals the measured serialization delta of one additional full partial[32m 14[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_pool/l1_state_tip_anchor.ts[2m > [22mreadRawState[2m > [22mrefuses another block as the tip's parent[32m 11[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_pool/l1_state_tip_anchor.ts[2m > [22mreadRawState[2m > [22mrefuses no block as the tip's parent[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/l1_pool/l1_state_tip_anchor.ts[2m > [22mreadRawState[2m > [22mbounds the age of the parent, not just the tip[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_conversion.ts[2m > [22mOrderMatcher[2m > [22mreports UDT-to-CKB fee in CKB units[32m 10[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_conversion.ts[2m > [22mOrderMatcher[2m > [22mreports no fee for a fee-free quote, whatever its rounding[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_conversion.ts[2m > [22mOrderMatcher[2m > [22mfinds a quote unrepresentable whose only preserving ratio has a term just past Uint64[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_conversion.ts[2m > [22mOrderMatcher[2m > [22mfinds a quote unrepresentable whose bounded fraction would round the input below it[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/matching/order_matcher_conversion.ts[2m > [22mOrderMatcher[2m > [22mrejects orders whose fee takes all their spendable input[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/minimum_order_amount.ts[2m > [22mestimate minimum order amount[2m > [22mnames the smallest CKB-to-iCKB order the fee threshold accepts[32m 11[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/minimum_order_amount.ts[2m > [22mestimate minimum order amount[2m > [22mnames the smallest iCKB-to-CKB order the dust path accepts[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedInt32LE[2m > [22mround-trips signed int32 bounds[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedInt32LE[2m > [22mrejects values outside signed int32 bounds[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedUint8[2m > [22mrejects negative values and overflow[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedUint8[2m > [22mrejects values that cannot be normalized as integers[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedUint32LE[2m > [22mrejects negative values and overflow[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedUint32LE[2m > [22mrejects values that cannot be normalized as integers[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedUint64LE[2m > [22mrejects negative values and overflow[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedUint64LE[2m > [22mrejects values that cannot be normalized as integers[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedUint128LE[2m > [22mrejects negative values and overflow[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/utils/codec.ts[2m > [22mCheckedUint128LE[2m > [22mrejects values that cannot be normalized as integers[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/fill_cost.ts[2m > [22mfillsWhole[2m > [22mtakes a buy once its fill returns more than ten fees of a partial its own size[32m 16[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/scan/order_find_orders_missing_master.ts[2m > [22mfindOrders missing master[2m > [22mreports order cells whose master was not found[32m 10[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/estimate_ickb_to_ckb_order.ts[2m > [22mestimate[2m > [22mprices an order whose default fee clears the threshold at that fee, not the dust one[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/estimate_ickb_to_ckb_order.ts[2m > [22mestimate[2m > [22mreturns no iCKB-to-CKB estimate when both default and dust estimates are missing[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/estimate/estimate_ickb_to_ckb_order.ts[2m > [22mestimate dust fallback[2m > [22muses a dust quote when the default quote has no actionable maturity[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_conversion_io.ts[2m > [22morder conversion and I/O[2m > [22mrefuses a negative amount and reports unrepresentable quotes as values[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_conversion_io.ts[2m > [22morder conversion and I/O[2m > [22mquotes publicly at the default fee, without the order's info[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_conversion_io.ts[2m > [22morder conversion and I/O[2m > [22mrefuses a direction that is neither of the two[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_ratio.ts[2m > [22mRatio[2m > [22mrejects a fee-bearing quote on an empty ratio[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_ratio.ts[2m > [22mRatio[2m > [22mrejects invalid fee policy before conversion[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 0n/7n within 5n as 0n/1n[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 2n/3n within 5n as 2n/3n[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 8n/12n within 5n as 2n/3n[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 7n/3n within 1n as 1n/1n[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 1n/7n within 5n as 0n/1n[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 3n/7n within 5n as 2n/5n[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 12n/5n within 10n as 7n/3n[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 5n/12n within 10n as 2n/5n[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/bounded_fraction.ts[2m > [22mgreatestBoundedFractionAtMost[2m > [22mreturns 7n/5n within 3n as 1n/1n[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/index.ts[2m > [22msdk package barrel[2m > [22mexports the ickb namespace alone[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/index.ts[2m > [22msdk package barrel[2m > [22mexports the iCKB token script frozen, since every app shares the SDK's instance[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/index.ts[2m > [22msdk package barrel[2m > [22mexports the conversion workflow and nothing of the layers beneath it[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/deposits_and_limits/build_conversion_fee_precision_uint64_failures.ts[2m > [22mbuildConversionTransaction[2m > [22mreturns a typed failure when default CKB-to-iCKB fee precision exceeds Uint64[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/state/apy_percent.ts[2m > [22mapyPercent[2m > [22mis one block's growth of the accumulated rate times a year of blocks[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/withdrawal/withdrawal_selection_direct.ts[2m > [22mfitWithdrawalDeposits greedy walk[2m > [22mtakes the candidates in the given order[32m 7[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/conversion/planning/order_fee_threshold.ts[2m > [22morder plans at the fee threshold[2m > [22mplans a CKB-to-iCKB order whose default fee is exactly the threshold, not one under it[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/order/order_boundary_validation.ts[2m > [22morder info fallback validation[2m > [22mrejects ratios that bypass their own classification validation[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/sdk [49m[39m test/withdrawal/withdrawal_selection.ts[2m > [22mfitWithdrawalDeposits ring segments[2m > [22mrejects malformed epoch denominators[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch direction determination (entry.rs:91-100)[2m > [22mrejects an unchanged order[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch direction determination (entry.rs:91-100)[2m > [22mrejects both amounts decreasing[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch direction determination (entry.rs:91-100)[2m > [22mrejects both amounts increasing[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch direction determination (entry.rs:91-100)[2m > [22mrejects a ckb2udt-shaped match when ckbToUdt is disabled[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch direction determination (entry.rs:91-100)[2m > [22mrejects a udt2ckb-shaped match when udtToCkb is disabled[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch direction determination (entry.rs:91-100)[2m > [22mroutes shrinking ckb with equal udt to the ckb2udt arm[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch direction determination (entry.rs:91-100)[2m > [22mroutes shrinking udt with equal ckb to the udt2ckb arm[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch value rule (entry.rs:103-105)[2m > [22mpasses a ckb2udt match preserving value exactly[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch value rule (entry.rs:103-105)[2m > [22mrejects a ckb2udt match one shannon-equivalent short[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch value rule (entry.rs:103-105)[2m > [22mpasses a ckb2udt match increasing value[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch value rule (entry.rs:103-105)[2m > [22mpasses a udt2ckb match preserving value exactly[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch value rule (entry.rs:103-105)[2m > [22mrejects a udt2ckb match one shannon short[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch fulfilled immutability (entry.rs:111-113, 122-123)[2m > [22mrejects modifying a fulfilled ckb2udt order[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch fulfilled immutability (entry.rs:111-113, 122-123)[2m > [22mchecks ckb2udt fulfillment before the minimum match[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch fulfilled immutability (entry.rs:111-113, 122-123)[2m > [22mnever reaches the udt2ckb fulfilled guard from valid states[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch fulfilled immutability (entry.rs:111-113, 122-123)[2m > [22mports the udt2ckb fulfilled guard verbatim (out-of-domain probe)[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, ckb2udt (entry.rs:116-117)[2m > [22mrejects the C1 counterexample: 2 CKB moved against min 8[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, ckb2udt (entry.rs:116-117)[2m > [22mpasses the correctly-converted C1 minimum: 8 CKB for 16 UDT[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, ckb2udt (entry.rs:116-117)[2m > [22mrejects one CKB short of the C1 minimum[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, ckb2udt (entry.rs:116-117)[2m > [22mmeasures the plain CKB delta in the mainnet-like regime too[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, ckb2udt (entry.rs:116-117)[2m > [22mexempts a fulfilled output from the minimum[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, udt2ckb (entry.rs:127-128)[2m > [22mconverts the minimum through the ratio when udtMul > ckbMul[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, udt2ckb (entry.rs:127-128)[2m > [22mconverts the minimum through the ratio when ckbMul > udtMul[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, udt2ckb (entry.rs:127-128)[2m > [22mbounds the minimum at a realistic AR-derived ratio[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mvalidateMatch minimum match, udt2ckb (entry.rs:127-128)[2m > [22mexempts a fulfilled output from the minimum[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mckbMinMatchFromLog (entry.rs:221-224)[2m > [22mderives 1 << log[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mckbMinMatchFromLog (entry.rs:221-224)[2m > [22mrejects logs outside 0..=64[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mdepositToIckb (ickb_logic entry.rs:71-84)[2m > [22mpins the Rust constants[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mdepositToIckb (ickb_logic entry.rs:71-84)[2m > [22mis identity at AR_0 below the cap[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mdepositToIckb (ickb_logic entry.rs:71-84)[2m > [22mapplies no discount at the exact cap (strict greater-than)[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mdepositToIckb (ickb_logic entry.rs:71-84)[2m > [22mfloors the discount just above the cap[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mdepositToIckb (ickb_logic entry.rs:71-84)[2m > [22mdiscounts the excess by 10%[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mdepositToIckb (ickb_logic entry.rs:71-84)[2m > [22mfloors the conversion at a realistic AR[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mdepositToIckb (ickb_logic entry.rs:71-84)[2m > [22mcrosses the cap boundary exactly at a realistic AR[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/contract_oracle.ts[2m > [22mdepositToIckb (ickb_logic entry.rs:71-84)[2m > [22mis non-decreasing across the cap kink[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/fill_oracle.ts[2m > [22moracleFills[2m > [22mlets only a completion through when the minimum exceeds what is left[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/fill_oracle.ts[2m > [22moracleFills[2m > [22mfinds a seller's partials and nothing to take from an empty side[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mbyte32FromByte[2m > [22mrejects non-byte hex input[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mdefined[2m > [22mpasses a value through and refuses a missing one[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mcell fixtures[2m > [22mcreates reusable scripts, out points, and capacity cells[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mtransaction fixtures[2m > [22mcreates transaction-with-header fixtures[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mStubClient[2m > [22mkeeps default fallback handlers and cache overrides[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mStubClient network boundary[2m > [22mrefuses paged cell scans when no handler was configured[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mStubClient network boundary[2m > [22manswers header 0 with the real testnet genesis and no other header[32m 3[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mStubClient network boundary[2m > [22mkeeps the offline client off the network[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mStubClient network boundary[2m > [22manswers only the status poll from transactionStatus, unknown when it has none[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mStubClient cells[2m > [22mserves raw get_cells pages, the cursor counting what was served, blocks as named[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mStubClient transactions[2m > [22mserves raw grouped get_transactions pages, and none without a handler[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/index.ts[2m > [22mcomposedClient[2m > [22mis a client but not a JSON-RPC one, and forwards to the inner client[32m 1[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: minimum deposit bound, 1000 CKB unoccupΓÇª[32m 2[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: mid-range 5000 CKB at genesis AR 1e16 (ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: standard 100k CKB deposit at genesis ARΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: soft-cap boundary: largest amount with ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: one shannon past the soft-cap boundary ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: mid discount region, 250k CKB at genesiΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: maximum deposit bound, 1M CKB unoccupieΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: minimum deposit bound, 1000 CKB unoccupΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: mid-range 5000 CKB at AR 1.05e16[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: standard 100k CKB deposit at AR 1.05e16[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: soft-cap boundary: largest amount with ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: one shannon past the soft-cap boundary ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: mid discount region, 250k CKB at AR 1.0ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: maximum deposit bound, 1M CKB unoccupieΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: minimum deposit bound, 1000 CKB unoccupΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: mid-range 5000 CKB at AR 1.18e16[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: standard 100k CKB deposit at AR 1.18e16[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: soft-cap boundary: largest amount with ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: one shannon past the soft-cap boundary ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: mid discount region, 250k CKB at AR 1.1ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: maximum deposit bound, 1M CKB unoccupieΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: AR one above genesis: floor drops one sΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: doubled AR halves iCKB for standard depΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mdepositToIckb: doubled AR, max deposit, discount region[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: ckb2udt 2:1 equal-value partial match[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: ckb2udt: one udt shannon short of equalΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: ckb2udt: matcher overpays one udt shannΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: ckb2udt: partial match exactly at ckb_mΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: ckb2udt: one shannon below ckb_min_match[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: ckb2udt: below-min final fill allowed wΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: ckb2udt: value-preserving change of fulΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: ckb2udt: single-shannon completion of nΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: check order: DecreasingValue precedes AΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: udt2ckb 1:1 equal-value partial match[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: udt2ckb: one ckb shannon short of equalΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: udt2ckb: udt moved exactly the min-matcΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: udt2ckb: one udt below the min-match eqΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: udt2ckb: below-min final fill allowed wΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: fulfilled udt2ckb: udt=0 matches no dirΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: C1: moving 2 ckb is below ckb_min_matchΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: C1: correct minimum, 8 ckb for 16 udt[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: asymmetric 2:3: 683 udt meets the min-mΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: asymmetric 2:3: 682 udt is one below thΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: large multipliers: exact equal value ckΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: large multipliers: one udt shannon short[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: large multipliers: exact equal value udΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: 256-bit regime: value products exceed uΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: 256-bit regime: one ckb shannon short[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: dual ratio: ckb-decrease priced by ckb_ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: dual ratio: 200 udt satisfies ckb_to_udΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: dual ratio: udt-decrease priced by udt_ΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: dual ratio: udt_to_ckb side exact equalΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: sell-ckb move against a udt2ckb-only orΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: sell-udt move against a ckb2udt-only orΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: no-op match rejected[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: both sides decrease[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: both sides increase[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: min-match log 64: any partial ckb2udt iΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: min-match log 64: completion bypasses tΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mvalidateMatch: min-match log 0: single-shannon partialΓÇª[32m 0[2mms[22m[39m
+ [32mΓ£ô[39m [30m[42m @ickb/testkit [49m[39m test/protocol_vectors.ts[2m > [22mcontract oracle versus Rust golden vectors[2m > [22mcovers both vector families completely[32m 1[2mms[22m[39m
+
+[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m[1m[41m Failed Suites 5 [49m[22m[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m
+
+[41m[1m FAIL [22m[49m [30m[42m @ickb/interface [49m[39m test/hook/actionModel.tsx[2m [ interface/test/hook/actionModel.tsx ][22m
+[41m[1m FAIL [22m[49m [30m[42m @ickb/interface [49m[39m test/hook/appAction.tsx[2m [ interface/test/hook/appAction.tsx ][22m
+[41m[1m FAIL [22m[49m [30m[42m @ickb/interface [49m[39m test/hook/interfaceRuntime.tsx[2m [ interface/test/hook/interfaceRuntime.tsx ][22m
+[41m[1m FAIL [22m[49m [30m[42m @ickb/interface [49m[39m test/hook/walletConfigGate.tsx[2m [ interface/test/hook/walletConfigGate.tsx ][22m
+[41m[1m FAIL [22m[49m [30m[42m @ickb/interface [49m[39m test/hook/walletGate.tsx[2m [ interface/test/hook/walletGate.tsx ][22m
+[31m[1mTypeError[22m: The argument 'filename' must be a file URL object, file URL string, or absolute path string. Received 'file:///favicon.png'[39m
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_INVALID_ARG_VALUE' }[39m
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»[22m[39m
+
+
+[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m[1m[41m Failed Tests 1 [49m[22m[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m
+
+[41m[1m FAIL [22m[49m [30m[45m @ickb/node [49m[39m test/shared/runtime_config.ts[2m > [22mruntime config env[2m > [22mrefuses a relative key path
+[31m[1mAssertionError[22m: promise resolved "{ chain: 'testnet', ΓÇª(3) }" instead of rejecting[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Error {[39m
+[32m-   "message": "rejected promise",[39m
+[31m+ {[39m
+[31m+   "chain": "testnet",[39m
+[31m+   "privateKeys": [[39m
+[31m+     "0x1111111111111111111111111111111111111111111111111111111111111111",[39m
+[31m+   ],[39m
+[31m+   "rpcEndpoints": [[39m
+[31m+     {[39m
+[31m+       "hostname": "testnet.example",[39m
+[31m+       "port": "",[39m
+[31m+       "protocol": "https:",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "rpcUrls": [[39m
+[31m+     "https://testnet.example/",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2mΓ¥»[22m test/shared/runtime_config.ts:[2m87:6[22m[39m
+    [90m 85|[39m     [35mawait[39m [34mexpect[39m(
+    [90m 86|[39m       readConfig({ BOT_PRIVATE_KEY_FILE: path.relative(process.cwd(), ΓÇª
+    [90m 87|[39m     )[33m.[39mrejects[33m.[39m[34mtoThrow[39m([32m"Invalid env BOT_PRIVATE_KEY_FILE"[39m)[33m;[39m
+    [90m   |[39m      [31m^[39m
+    [90m 88|[39m     // Absolute but unreadable: the error names the variable, never thΓÇª
+    [90m 89|[39m     [35mawait[39m [34mexpect[39m(
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»[22m[39m
+
+
+[2m Test Files [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m108 passed[39m[22m[90m (114)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m568 passed[39m[22m[90m (569)[39m
+[2m   Start at [22m 00:42:53
+[2m   Duration [22m 41.40s[2m (import 64%, tests 34%, worker 1%, transform 1%)[22m
+
+[2m    Isolate [22m [33m114 workers spawned[39m[2m ┬╖ ~266ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~7.32s faster with [22m[33misolate: false[39m[2m ΓÇö reuses workers across files instead of one per file[22m
+

@@ -1,0 +1,380 @@
+﻿PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> 
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> $TestExit = $LASTEXITCODE
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> 
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> Write-Host "`n=== ACTUAL CARGO EXIT CODE ==="
+
+=== ACTUAL CARGO EXIT CODE ===
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> Write-Host $TestExit
+0
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> $Root = "E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts"                           
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> Set-Location "$Root\source\scripts\tests"
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> 
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> $Log = "$Root\evidence-contract-tests.log"
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> 
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> Start-Transcript -Path $Log -Force
+Transcript started, output file is E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\evidence-contract-tests.log
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> 
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> cargo test -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running unittests src\lib.rs (E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\target\debug\deps\tests-a9d323fc47681ef1.exe)
+
+running 268 tests
+test tests::fuzz::exhaustive::exhaustive_small_scope_search_keeps_protocol_invariants ... ignored, hours in --release; run sharded with ICKB_EXHAUSTIVE_SHARD=i/n
+test tests::fuzz::liveness::order_remainder_below_the_minimum_match_can_be_filled_in_full ... ok
+test tests::fuzz::liveness::largest_withdrawal_with_deposits_at_inputs_32_to_63_fits_one_block ... ok
+test tests::fuzz::mainnet::mainnet_transactions_keep_protocol_invariants ... ignored, needs fetched mainnet fixtures in ICKB_MAINNET_FIXTURES
+test tests::fuzz::liveness::header_deps_past_index_255_block_neither_withdrawal_nor_claim ... ok
+test tests::fuzz::liveness::fulfilled_and_dust_orders_melt_with_their_master ... ok
+test tests::fuzz::oracle::oracle_flags_one_break_per_invariant ... ok
+32 pairs: withdrawal 1743499 cycles, claim 1691191 cycles
+test tests::fuzz::liveness::largest_withdrawal_and_its_claim_each_fit_one_block ... ok
+test tests::fuzz::reach::division_rows_take_the_branch_their_label_names ... ok
+test tests::fuzz::liveness::receipts_redeem_at_soft_cap_and_rate_edges ... ok
+exhaustive slice: 42 enumerated, 0 unrealistic, 36 rejected, 6 accepted, 0 violations
+test tests::fuzz::liveness::deposits_withdraw_at_soft_cap_and_rate_edges ... ok
+  rejected by ickb_logic as type, code 10: 18
+test tests::fuzz::reach::conversion_division_is_exact_on_every_branch ... ok
+  rejected by ickb_logic as type, code 11: 8
+  rejected by ickb_xudt as type, code -52: 10
+  accepted with in receipt_1xmin: 1
+  accepted with out deposit_min: 4
+  accepted with out receipt_1xmin: 2
+  accepted with out udt_vmin: 1
+test tests::fuzz::exhaustive::exhaustive_slice_still_accepts_and_rejects ... ok
+test tests::fuzz::reach::ickb_logic_holds_a_block_of_distinct_receipt_amounts ... ok
+test tests::fuzz::reach::many_withdrawal_requests_claim_in_one_transaction ... ok
+test tests::fuzz::reach::a_full_map_node_splits_right_wherever_the_twelfth_key_lands ... ok
+test tests::fuzz::reach::five_hundred_claims_fit_the_pool_cycle_limit ... ok
+test tests::fuzz::reach::output_locks_up_to_256_kib_are_read ... ok
+test tests::fuzz::reach::sums_past_two_to_the_128_stop_the_script ... ok
+test tests::fuzz::reach::own_code_with_args_is_refused_however_long_the_args ... ok
+test tests::helpers::empty_witness_has_no_lock_or_type_fields ... ok
+test tests::helpers::header_dep_index_witness_encodes_the_index_as_input_type_bytes ... ok
+test tests::fuzz::reach::sums_past_two_to_the_64_still_balance_exactly ... ok
+test tests::helpers::order_data_custom_preserves_each_field_in_order ... ok
+test tests::helpers::order_data_match_embeds_the_master_out_point ... ok
+test tests::helpers::order_data_mint_uses_zeroed_master_tx_hash_and_signed_distance ... ok
+test tests::helpers::owner_distance_data_with_trailing_bytes_preserves_the_distance_prefix ... ok
+test tests::helpers::receipt_data_encodes_quantity_then_amount_in_little_endian ... ok
+test tests::helpers::receipt_data_with_trailing_bytes_preserves_the_receipt_prefix ... ok
+test tests::helpers::truncated_bytes_keeps_only_the_requested_prefix ... ok
+test tests::helpers::udt_data_encodes_a_full_u128_in_little_endian ... ok
+test tests::helpers::witness_with_input_type_sets_only_input_type_bytes ... ok
+test tests::helpers::witness_with_output_type_sets_only_output_type_bytes ... ok
+test tests::helpers::xudt_owner_script_witness_uses_expected_table_layout ... ok
+test tests::helpers::xudt_args_append_the_owner_mode_flags_after_the_script_hash ... ok
+test tests::ickb_logic::creation_blind_spots::lock_only_ickb_logic_non_dao_output_can_be_created ... ok
+test tests::ickb_logic::creation_blind_spots::non_empty_args_ickb_logic_lock_output_can_be_created_but_not_spent ... ok
+test tests::ickb_logic::dao_phase2_batching::dao_phase2_rejects_header_dep_index_witness_in_output_type ... ok
+test tests::ickb_logic::creation_blind_spots::withdrawal_request_locked_by_ickb_logic_is_script_misuse ... ok
+test tests::ickb_logic::dao_phase2_batching::dao_phase2_rejects_short_header_dep_index_witness_in_input_type ... ok
+test tests::ickb_logic::dao_phase2_batching::dao_phase2_rejects_misbound_deposit_header_index_in_large_batch ... ok
+test tests::fuzz::reach::many_orders_mint_fill_and_melt_in_one_transaction ... ok
+test tests::ickb_logic::dao_phase2_batching::dao_phase2_with_64_outputs_from_64_distinct_headers_passes ... ok
+test tests::ickb_logic::dao_phase2_batching::dao_phase2_with_65_outputs_hits_the_upstream_batch_limit ... ok
+test tests::ickb_logic::dao_phase2_batching::dao_phase2_with_two_distinct_deposit_headers_passes ... ok
+test tests::ickb_logic::deposit_bounds::deposit_above_maximum_is_rejected ... ok
+test tests::ickb_logic::deposit_bounds::deposit_at_maximum_is_accepted ... ok
+test tests::ickb_logic::deposit_bounds::deposit_below_minimum_is_rejected ... ok
+test tests::ickb_logic::deposit_bounds::deposit_at_minimum_is_accepted ... ok
+test tests::ickb_logic::economic_precision::non_genesis_ar_soft_cap_boundary_preserves_integer_operation_order ... ok
+test tests::ickb_logic::economic_precision::reported_rounding_withdrawal_claim_is_blocked_by_actual_shannon_precision ... ok
+test tests::ickb_logic::economic_precision::reported_rounding_claim_is_blocked_by_actual_shannon_precision ... ok
+test tests::ickb_logic::economic_precision::smaller_deposits_return_more_ckb_per_ickb_burned_by_their_occupied_capacity ... ok
+test tests::ickb_logic::economic_precision::withdrawal_burn_matches_later_protocol_value_within_one_shannon_across_header_and_soft_cap_cases ... ok
+test tests::fuzz::reach::receipts_of_many_distinct_amounts_match_their_deposits_exactly ... ok
+test tests::ickb_logic::mixed_flow_composition::all_three_scripts_can_compose_in_one_live_state_transition ... ok
+test tests::ickb_logic::mixed_flow_composition::fresh_deposit_cannot_replace_a_withdrawn_deposit_at_its_index ... ok
+test tests::ickb_logic::mixed_flow_composition::mixed_flow_cannot_overmint_when_deposit_phase1_phase2_and_withdrawal_share_one_tx ... ok
+test tests::ickb_logic::mixed_flow_composition::mixed_flow_cannot_overmint_by_combining_new_deposit_with_phase2_receipt ... ok
+test tests::ickb_logic::multi_quantity_receipts::multi_quantity_receipt_can_be_converted_in_phase2 ... ok
+test tests::ickb_logic::multi_quantity_receipts::repeated_deposit_bucket_can_be_matched_by_one_multi_quantity_receipt ... ok
+test tests::ickb_logic::mixed_flow_composition::same_block_receipt_and_deposit_mint_nothing_when_spent_together ... ok
+test tests::ickb_logic::mixed_flow_composition::receipt_typed_order_keeps_both_rules_through_a_match ... ok
+test tests::ickb_logic::phase2_headers::phase2_conversion_with_one_missing_receipt_header_dep_is_rejected ... ok
+test tests::ickb_logic::phase2_headers::phase2_conversion_with_two_receipts_from_distinct_headers_passes ... ok
+test tests::ickb_logic::phase2_headers::phase2_conversion_with_zero_accumulated_rate_header_is_rejected ... ok
+test tests::ickb_logic::phase2_headers::phase2_conversion_without_receipt_header_dep_is_rejected ... ok
+test tests::ickb_logic::phase2_recipient_binding::two_weak_receipts_can_reassign_combined_phase2_mint_recipient ... ok
+test tests::ickb_logic::phase2_recipient_binding::weak_lock_receipt_can_reassign_phase2_mint_recipient ... ok
+test tests::ickb_logic::phase2_recipient_binding::mixed_sighash_and_weak_receipts_bind_all_phase2_outputs_once_signed ... ok
+test tests::ickb_logic::phase2_sibling_classification::deposit_shaped_non_empty_args_output_poisons_phase2 ... ok
+test tests::ickb_logic::phase2_sibling_classification::dao_deposit_shaped_output_lock_poisons_phase2 ... ok
+test tests::ickb_logic::phase2_sibling_classification::foreign_xudt_output_lock_is_ignored ... ok
+test tests::ickb_logic::phase2_sibling_classification::foreign_xudt_type_output_is_ignored ... ok
+test tests::ickb_logic::phase2_recipient_binding::sighash_lock_binds_phase2_mint_outputs_to_the_signed_transaction ... ok
+test tests::ickb_logic::phase2_sibling_classification::unrelated_non_empty_args_output_lock_poisons_phase2 ... ok
+test tests::ickb_logic::phase2_sibling_classification::withdrawal_request_shaped_dao_output_lock_is_ignored ... ok
+test tests::ickb_logic::phase2_sibling_classification::non_empty_args_receipt_sibling_poisons_phase2 ... ok
+test tests::ickb_logic::phase2_sibling_classification::ickb_xudt_shaped_output_lock_poisons_phase2 ... ok
+test tests::ickb_logic::phase2_xudt_output_data::phase2_mint_accepts_xudt_data_with_trailing_bytes ... ok
+test tests::ickb_logic::phase2_xudt_output_data::phase2_mint_rejects_zero_length_xudt_output_data ... ok
+fuzz seed 0x1c6bf0225eed0001, 100 cases, 25 unrealistic
+  claim: 14 unmutated accepted, 12 mutated accepted, 19 mutated rejected
+  dao_deposit: 14 unmutated accepted, 16 mutated accepted, 23 mutated rejected
+  deposit: 16 unmutated accepted, 6 mutated accepted, 26 mutated rejected
+  mint: 12 unmutated accepted, 5 mutated accepted, 9 mutated rejected
+  order_match: 7 unmutated accepted, 9 mutated accepted, 23 mutated rejected
+  order_melt: 17 unmutated accepted, 13 mutated accepted, 24 mutated rejected
+test tests::ickb_logic::phase2_xudt_output_data::phase2_mint_rejects_short_xudt_output_data ... ok
+  order_mint: 9 unmutated accepted, 10 mutated accepted, 20 mutated rejected
+  withdraw: 12 unmutated accepted, 19 mutated accepted, 17 mutated rejected
+test tests::ickb_logic::receipt_encoding::receipt_trailing_bytes_do_not_change_creation_accounting ... ok
+  rejected by dao as type, code -20: 2
+test tests::ickb_logic::receipt_encoding::receipt_trailing_bytes_do_not_change_phase2_conversion ...   rejected by ickb_logic as lock, code 11: 3
+  rejected by ickb_logic as lock, code 6: 2
+  rejected by ickb_logic as type, code 10: 2
+  rejected by ickb_logic as type, code 6: 1
+ok
+  rejected by ickb_logic as type, code 7: 1
+  rejected by ickb_logic as type, code 8: 1
+  rejected by ickb_logic(data2) as type, code 4: 1
+  rejected by limit_order as lock, code 16: 1
+  rejected by limit_order as lock, code 18: 1
+  rejected by limit_order as lock, code 21: 10
+  rejected by limit_order as lock, code 3: 1
+  rejected by limit_order as lock, code 4: 1
+  rejected by limit_order as lock, code 7: 1
+  rejected by limit_order(data2) as type, code 21: 1
+  rejected by owned_owner as lock, code 6: 4
+  rejected by owned_owner as lock, code 8: 2
+  rejected by owned_owner as type, code 8: 2
+test tests::fuzz::reach::owned_owner_holds_2627_pairing_keys_in_the_worst_order_found ... ok
+  ickb_logic error codes never reached: ["IndexOutOfBound", "ItemMissing", "LengthNotEnough", "Encoding", "NotEmptyArgs", "EmptyReceipt", "AmountUnreasonablyBig"]
+test tests::ickb_logic::receipt_encoding::truncated_receipt_input_with_small_amount_is_rejected ... ok
+  owned_owner error codes never reached: ["IndexOutOfBound", "ItemMissing", "LengthNotEnough", "Encoding", "NotEmptyArgs", "ScriptMisuse"]
+test tests::ickb_logic::receipt_encoding::truncated_receipt_output_with_small_amount_is_rejected ...   limit_order error codes never reached: ["IndexOutOfBound", "ItemMissing", "NotEmptyArgs", "DuplicatedMaster", "NonZeroPadding", "InvalidRatio", "InvalidCkbMinMatchLog", "ConcaveRatio", "BothRatioNull", "MissingUdtType", "SameMaster", "ScriptMisuse", "InvalidMatch", "AttemptToChangeFulfilled", "InsufficientMatch"]
+ok
+test tests::ickb_logic::receipt_matching::forged_receipt_quantity_without_enough_deposits_is_rejected ... ok
+test tests::ickb_logic::receipt_matching::receipt_for_unmatched_deposit_amount_is_rejected ... ok
+test tests::ickb_logic::receipt_matching::zero_quantity_receipt_is_rejected ... ok
+test tests::ickb_logic::receiptless_deposit_blind_spot::oversized_receiptless_aggregate_realizes_larger_spread ... ok
+test tests::fuzz::fuzz_accepted_transactions_keep_protocol_invariants ... ok
+test tests::ickb_logic::receiptless_deposit_blind_spot::receiptless_aggregate_alone_cannot_mint_spread ... ok
+test tests::ickb_logic::receiptless_deposit_blind_spot::receiptless_dao_shaped_output_is_accepted_as_deposit ... ok
+test tests::ickb_logic::receiptless_deposit_blind_spot::split_receipt_against_receiptless_aggregate_mints_only_spread ... ok
+test tests::ickb_logic::receiptless_deposit_blind_spot::verified_receiptless_creation_spread_and_claim_trajectory ... ok
+test tests::ickb_logic::soft_cap::multi_quantity_phase2_mint_applies_soft_cap_per_deposit ... ok
+test tests::ickb_logic::soft_cap::phase2_mint_does_not_discount_at_soft_cap_boundary ... ok
+test tests::ickb_logic::soft_cap::mixed_phase1_phase2_still_apply_soft_cap_per_receipt ... ok
+test tests::ickb_logic::receiptless_deposit_blind_spot::receiptless_deposits_below_the_minimum_are_created_and_withdrawn_at_value ... ok
+test tests::ickb_logic::soft_cap::phase2_mint_applies_soft_cap_discount_above_boundary ... ok
+test tests::ickb_logic::xudt_amount_limits::xudt_amount_at_u64_max_boundary_is_allowed ... ok
+test tests::ickb_logic::xudt_amount_limits::oversized_output_udt_amount_is_rejected ... ok
+test tests::ickb_logic::xudt_owner_witness_fallback::xudt_owner_script_input_witness_cannot_mint_without_live_owner_mode ... ok
+test tests::ickb_logic::xudt_amount_limits::output_udt_amount_at_u64_max_is_allowed_while_ickb_logic_runs ... ok
+test tests::limit_order::crosswire_blockers::distinct_mint_capacities_block_master_crosswire ... ok
+test tests::ickb_logic::xudt_owner_witness_fallback::xudt_owner_script_output_witness_cannot_mint_without_live_owner_mode ... ok
+test tests::limit_order::crosswire_blockers::distinct_match_progress_blocks_master_crosswire ... ok
+test tests::limit_order::crosswire_blockers::real_mint_and_match_orders_cannot_crosswire_masters ... ok
+test tests::limit_order::crosswire_blockers::different_info_mainnet_orders_cannot_crosswire_during_match ... ok
+test tests::limit_order::crosswire_mint_creation::mint_crosswire_swaps_order_masters ... ok
+test tests::limit_order::crosswire_live_match::hybrid_fake_and_real_limit_order_match_keeps_real_master_on_real_metapoint ... ok
+test tests::limit_order::fake_match_lineage::fake_match_lineage_can_keep_advancing_without_real_master ... ok
+test tests::limit_order::fake_match_lineage::foreign_token_fake_order_with_arbitrary_info_can_strand_real_order ... ok
+test tests::limit_order::crosswire_mint_creation::sparse_far_distance_limit_order_crosswire_still_rebinds_master_assignment ... ok
+test tests::limit_order::fulfilled::fulfilled_ckb_to_udt_shape_fails_as_invalid_match ... ok
+test tests::limit_order::lock_only_shapes::cell_using_limit_order_as_both_lock_and_type_is_rejected ... ok
+test tests::limit_order::fulfilled::fulfilled_udt_to_ckb_shape_cannot_reach_guard_and_fails_as_invalid_match ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_concave_ratio_can_be_created_but_not_spent ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_invalid_ratio_can_be_created_but_not_spent ... ok
+test tests::limit_order::crosswire_live_match::cloned_live_orders_can_permute_without_stranding_either_master ... ok
+test tests::limit_order::crosswire_mint_creation::mint_pairs_each_order_with_exactly_one_master ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_invalid_action_can_be_created_but_not_spent ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_missing_udt_type_returns_typed_error_at_valid_capacity ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_invalid_ckb_min_match_log_can_be_created_but_not_spent ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_with_both_ratios_null_can_be_created_but_not_spent ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_with_invalid_data_can_be_created_but_not_spent ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_nonzero_padding_can_be_created_but_not_spent ... ok
+test tests::limit_order::lock_only_shapes::lock_only_limit_order_with_trailing_bytes_can_be_created_but_hits_length_check_on_spend ... ok
+test tests::limit_order::match_progression::ckb_to_udt_match_accepts_exact_minimum_partial_fill ... ok
+test tests::limit_order::master_admission::mint_accepts_master_with_unspendable_foreign_lock ... ok
+test tests::limit_order::match_progression::ckb_to_udt_match_passes_with_both_ratios_present ... ok
+test tests::limit_order::lock_only_shapes::non_empty_args_output_lock_can_be_created_but_not_spent ... ok
+test tests::limit_order::match_progression::ckb_to_udt_terminal_full_fill_passes_at_occupied_capacity ... ok
+test tests::limit_order::master_admission::mint_accepts_master_with_empty_args_ickb_logic_lock_and_strands_on_spend ... ok
+test tests::limit_order::match_progression::match_rejects_decreasing_value ... ok
+test tests::limit_order::match_progression::match_rejects_invalid_direction_change ... ok
+test tests::limit_order::match_progression::match_rejects_too_small_partial_fill ... ok
+test tests::limit_order::match_progression::udt_to_ckb_match_accepts_exact_minimum_partial_fill ... ok
+test tests::limit_order::match_progression::udt_to_ckb_match_passes ... ok
+test tests::limit_order::match_progression::udt_to_ckb_match_rejects_large_minimum_partial_fill ... ok
+test tests::limit_order::match_progression::match_rejects_unchanged_shape ... ok
+test tests::limit_order::match_progression::udt_to_ckb_match_rejects_small_udt_delta_under_minimum ... ok
+test tests::limit_order::phantom_lineage::lock_only_limit_order_output_can_be_created_with_match_order_data ... ok
+test tests::limit_order::mint_shape_validation::mint_rejects_ckb_min_match_log_65 ... ok
+test tests::limit_order::mint_shape_validation::mint_accepts_ckb_min_match_log_64 ... ok
+test tests::limit_order::match_progression::valid_match_ignores_foreign_typed_output ... ok
+test tests::limit_order::mint_shape_validation::two_master_outputs_fail_as_invalid_configuration_not_duplicate_master ... ok
+test tests::limit_order::phantom_lineage::phantom_limit_order_cannot_be_melted_with_an_unrelated_master ... ok
+test tests::limit_order::phantom_lineage::phantom_limit_order_cannot_be_melted_without_a_master_input ... ok
+test tests::limit_order::phantom_lineage::phantom_mint_lineage_cannot_rebind_to_an_arbitrary_fake_match_master ... ok
+test tests::limit_order::phantom_lineage::phantom_mint_lineage_can_enter_match_without_real_master ... ok
+test tests::limit_order::phantom_lineage::phantom_limit_order_match_still_requires_same_order_info ... ok
+test tests::limit_order::phantom_lineage::phantom_mint_output_can_be_created ... ok
+test tests::limit_order::poisoning::unrelated_non_empty_args_output_lock_poisons_match ... ok
+test tests::limit_order::poisoning::order_shaped_non_empty_args_output_poisons_match ... ok
+test tests::limit_order::poisoning::non_empty_args_master_sibling_poisons_match ... ok
+test tests::limit_order::real_lineage::real_limit_order_match_rejects_rewriting_order_info ... ok
+test tests::limit_order::real_lineage::real_limit_order_can_transition_from_mint_to_match_without_consuming_master ... ok
+test tests::limit_order::same_master::match_rejects_two_outputs_sharing_one_master ... ok
+test tests::limit_order::same_master::same_master_collision_on_inputs_is_rejected ... ok
+test tests::limit_order::real_lineage::real_order_match_cannot_rewrite_master_outpoint_to_an_arbitrary_master ... ok
+test tests::limit_order::remint::can_atomically_melt_and_remint_with_negative_distance_and_filler ... ok
+test tests::limit_order::same_master::duplicate_master_input_shape_is_blocked_before_script_invariants ... ok
+test tests::owned_owner::dao_crosswiring::crosswired_batch_is_blocked_by_dao_index_rules ... ok
+test tests::owned_owner::dao_crosswiring::weak_lock_valid_dao_batch_can_crosswire_claims ... ok
+test tests::owned_owner::foreign_dao_wrapping::foreign_dao_withdrawal_can_be_wrapped_and_claimed ... ok
+test tests::owned_owner::dao_crosswiring::weak_lock_three_way_crosswire_rotates_claims ... ok
+test tests::owned_owner::dao_crosswiring::weak_lock_crosswired_batch_reassigns_phase2_claims ... ok
+test tests::owned_owner::foreign_owner_lock_boundaries::phase1_accepts_limit_order_owner_lock_but_claim_strands ... ok
+test tests::owned_owner::live_claim_rotation::live_claim_cannot_roll_into_fresh_pair ... ok
+test tests::owned_owner::foreign_owner_lock_boundaries::limit_order_backed_owner_hands_the_claim_to_the_master_holder ... ok
+test tests::owned_owner::foreign_owner_lock_boundaries::phase1_accepts_unspendable_foreign_owner_lock ... ok
+test tests::owned_owner::melt_pairing_and_witness::melt_rejects_header_dep_index_witness_in_output_type ... ok
+test tests::owned_owner::melt_pairing_and_witness::melt_rejects_misbound_deposit_header_index ... ok
+test tests::owned_owner::melt_pairing_and_witness::melt_accepts_owner_distance_trailing_bytes_on_input ... ok
+test tests::owned_owner::melt_pairing_and_witness::melt_rejects_truncated_owner_distance_on_input ... ok
+test tests::owned_owner::live_claim_rotation::live_claims_cannot_rotate_into_new_pairs ... ok
+test tests::owned_owner::melt_pairing_and_witness::valid_melt_pair_passes ... ok
+test tests::owned_owner::melt_pairing_and_witness::melt_rejects_short_header_dep_index_witness ... ok
+test tests::owned_owner::melt_pairing_and_witness::pairs_cannot_be_swapped_during_melt ... ok
+test tests::owned_owner::owner_distance_encoding::truncated_owner_distance_output_is_rejected ... ok
+test tests::owned_owner::owner_distance_encoding::zero_length_owner_distance_output_is_rejected_as_encoding ... ok
+test tests::owned_owner::owner_distance_encoding::owner_distance_trailing_bytes_are_ignored ... ok
+test tests::owned_owner::pair_formation::orphan_owner_output_is_rejected ... ok
+test tests::owned_owner::pair_formation::two_owned_outputs_for_one_owner_cell_are_rejected ... ok
+test tests::owned_owner::pair_formation::orphan_withdrawal_request_can_be_created_but_not_claimed ... ok
+test tests::owned_owner::pair_formation::two_owner_cells_for_one_owned_output_are_rejected ... ok
+test tests::owned_owner::mixed_asset_crosswiring::weak_lock_mixed_foreign_and_ickb_batch_can_crosswire_claims ... ok
+test tests::owned_owner::pair_formation::withdrawal_shape_cannot_be_created_without_any_dao_input ... ok
+test tests::owned_owner::phase1_poisoning::non_empty_args_owner_sibling_poisons_withdrawal ... ok
+test tests::owned_owner::pair_formation::valid_output_pair_passes ... ok
+test tests::owned_owner::phase1_poisoning::foreign_typed_output_is_ignored ... ok
+test tests::owned_owner::phase1_poisoning::unrelated_non_empty_args_output_lock_poisons_withdrawal ... ok
+test tests::owned_owner::phase1_poisoning::owned_shaped_non_empty_args_output_poisons_withdrawal ... ok
+test tests::owned_owner::script_misuse::cell_using_owned_owner_as_both_lock_and_type_is_rejected ... ok
+test tests::owned_owner::positive_distance_claims::adjacent_positive_distance_pair_can_complete_phase2_claim ... ok
+test tests::owned_owner::script_misuse::lock_only_owned_owner_dao_deposit_output_can_be_created_but_not_spent ... ok
+test tests::owned_owner::script_misuse::lock_only_owned_owner_non_dao_output_can_be_created_but_not_spent ... ok
+test tests::owned_owner::positive_distance_claims::sparse_positive_distance_pair_can_complete_phase2_claim_at_exact_capacity ... ok
+test tests::owned_owner::script_misuse::non_withdrawal_owned_cell_is_rejected ... ok
+test tests::owned_owner::script_misuse::zero_distance_owner_input_is_rejected ... ok
+test tests::owned_owner::script_misuse::request_shaped_owned_cell_without_dao_type_is_rejected ... ok
+test tests::owned_owner::script_misuse::zero_distance_owner_output_is_rejected ... ok
+test tests::owned_owner::weak_lock_output_rebinding::two_weak_udts_can_reassign_combined_withdrawal_owner_outputs ... ok
+test tests::owned_owner::positive_distance_claims::secp_protected_sparse_pair_can_complete_signed_phase2_claim ... ok
+test tests::owned_owner::weak_lock_output_rebinding::weak_lock_can_reassign_withdrawal_owner_output ... ok
+test tests::owned_owner::withdrawal_amount_and_headers::withdrawal_rejects_short_xudt_input_data ... ok
+test tests::owned_owner::withdrawal_amount_and_headers::withdrawal_rejects_zero_length_xudt_input_data ... ok
+test tests::owned_owner::withdrawal_amount_and_headers::withdrawal_accepts_xudt_input_with_trailing_bytes ... ok
+test tests::owned_owner::withdrawal_amount_and_headers::withdrawal_applies_soft_cap_discount_above_boundary ... ok
+test tests::owned_owner::withdrawal_amount_and_headers::withdrawal_with_one_missing_deposit_header_dep_is_rejected ... ok
+test tests::owned_owner::withdrawal_amount_and_headers::withdrawal_with_zero_accumulated_rate_deposit_header_is_rejected ... ok
+test tests::owned_owner::withdrawal_amount_and_headers::withdrawal_without_deposit_header_dep_is_rejected ... ok
+test tests::protocol_vectors::vector_copies_still_match_the_contract_sources ... ok
+test tests::release_binary_hashes_match_deployment_references ... ok
+test tests::owned_owner::weak_lock_output_rebinding::mixed_sighash_and_weak_udts_bind_all_withdrawal_outputs_once_signed ... ok
+test tests::owned_owner::weak_lock_output_rebinding::sighash_lock_binds_withdrawal_owner_output_to_the_signed_transaction ... ok
+test tests::owned_owner::withdrawal_amount_and_headers::withdrawal_with_two_deposits_from_distinct_headers_passes ... ok
+test tests::replay::family_attacker_limit_order::weak_lock_derived_five_claim_live_batch_can_flow_into_later_attacker_owned_limit_order_state ... ok
+test tests::replay::family_attacker_limit_order::weak_lock_derived_eight_claim_batch_can_flow_into_later_attacker_owned_limit_order_state ... ok
+test tests::replay::family_mainnet_eight_claim::weak_mainnet_eight_claim_batch_can_reassign_later_phase2_claimants ... ok
+test tests::replay::family_mainnet_eight_claim::sighash_mainnet_eight_claim_batch_binds_fresh_owner_outputs ... ok
+test tests::replay::family_mixed_restake::weak_live_mixed_restake_can_reassign_later_phase2_claimants ... ok
+test tests::replay::family_two_claim_restake::weak_two_claim_live_restake_can_reassign_later_phase2_claimants ... ok
+test tests::replay::family_mixed_restake::sighash_live_mixed_restake_binds_fresh_owner_output ... ok
+test tests::replay::family_two_claim_restake::sighash_two_claim_live_restake_binds_fresh_owner_output ... ok
+test tests::replay::lineage_21ccbca0::testnet_tx_088a1019_batched_withdrawal_and_limit_order_shape ... ok
+test tests::replay::lineage_21ccbca0::testnet_tx_21ccbca0_phase1_and_limit_order_creation_shape ... ok
+test tests::replay::lineage_21ccbca0::testnet_tx_a4a8dc3d_mixed_phase2_and_limit_order_shape ... ok
+test tests::replay::lineage_86d442e2::mainnet_live_claims_cannot_rotate_into_new_owned_owner_pairs ... ok
+test tests::replay::lineage_30f8ed8a::mainnet_tx_30f8ed8a_phase1_and_limit_order_shape ... ok
+test tests::replay::lineage_30f8ed8a::mainnet_tx_f9404724_mixed_phase2_and_limit_order_shape ... ok
+test tests::replay::lineage_86d442e2::mainnet_tx_42fe6a4c_phase2_and_limit_order_match_shape ... ok
+test tests::replay::lineage_86d442e2::mainnet_tx_86d442e2_claim_and_restake_shape ... ok
+test tests::replay::lineage_86d442e2::mainnet_tx_8aaf4923_deposit_and_limit_order_match_shape ... ok
+test tests::replay::lineage_b866945c::mainnet_tx_b866945c_is_input_poisoned_by_non_empty_args_owned_owner_sibling ... ok
+test tests::replay::lineage_b866945c::mainnet_tx_b866945c_claim_and_limit_order_match_shape ... ok
+test tests::replay::lineage_b923f354::mainnet_tx_3d26da3b_limit_order_melt_shape ... ok
+test tests::replay::lineage_b866945c::mainnet_tx_dc92e6a3_mixed_deposit_phase2_and_limit_order_shape ... ok
+
+thread 'tests::replay_helpers::tests::byte32_from_hex_rejects_wrong_width_payloads' (19508) panicked at tests\src\tests\replay_helpers.rs:94:32:
+byte32 hex has wrong length: TotalSizeNotMatch("Byte32Reader", 32, 31)
+test tests::replay::lineage_b923f354::mainnet_tx_b923f354_live_limit_order_match_shape ... note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+test tests::replay_helpers::tests::byte32_from_hex_rejects_wrong_width_payloads - should panic ... ok
+thread 'tests::replay_helpers::tests::bytes_from_hex_rejects_odd_length_payloads' (16688) panicked at tests\src\tests\replay_helpers.rs:88:22:
+invalid bytes hex: OddLength
+
+test tests::replay_helpers::tests::bytes_from_hex_rejects_odd_length_payloads - should panic ... ok
+test tests::replay_helpers::tests::hex_parsers_accept_expected_fixture_shapes ... 
+thread 'tests::replay_helpers::tests::hex_parsers_require_prefix' (11012) panicked at tests\src\tests\replay_helpers.rs:82:38:
+hex prefix missing
+ok
+test tests::replay_helpers::tests::hex_parsers_require_prefix - should panic ... ok
+test tests::replay_helpers::tests::rpc_header_uses_parsed_values ... ok
+test tests::replay::tx_5f6d0d5b::mainnet_tx_5f6d0d5b_claim_deposit_and_limit_order_shape ... ok
+test tests::signing::sign_tx_binds_the_full_witness_set ... ok
+test tests::signing::sign_tx_by_input_group_covers_group_witnesses_and_trailing_extras_only ... ok
+test tests::protocol_vectors::every_limit_order_vector_gets_the_verdict_of_the_copied_validate ... ok
+test tests::scaffolding_tests_fail_for_the_reasons_reported ... ok
+test tests::replay::tx_9df44c51::mainnet_tx_9df44c51_withdrawal_and_owned_owner_shape ... ok
+test tests::verify_accepts_a_claim_of_exactly_its_maximum_withdraw ... ok
+test tests::verify_exempts_deposits_older_than_the_lock_size_rule ... 
+thread 'tests::verify_rejects_a_cell_below_its_occupied_capacity' (7028) panicked at tests\src\tests.rs:81:13:
+the scripts accept a transaction the node rejects: Error { kind: Transaction, inner: InsufficientCellCapacity(Outputs[0]): expected occupied capacity (0xf4610900) <= capacity (0xee6b2800) }
+ok
+
+thread 'tests::verify_rejects_a_claim_above_its_maximum_withdraw' (3296) panicked at tests\src\tests.rs:81:13:
+the scripts accept a transaction the node rejects: Error { kind: Dao, inner: Overflow }
+test tests::verify_rejects_a_cell_below_its_occupied_capacity - should panic ... ok
+test tests::verify_rejects_a_claim_above_its_maximum_withdraw - should panic ... ok
+test tests::verify_rejects_a_claim_without_a_witness_header_index - should panic ... ok
+test tests::verify_rejects_a_withdrawal_request_whose_lock_size_differs - should panic ... ok
+thread 'tests::verify_rejects_a_claim_without_its_withdrawing_block' (11280) panicked at tests\src\tests.rs:81:13:
+the scripts accept a transaction the node rejects: Error { kind: Dao, inner: InvalidOutPoint }
+test tests::verify_rejects_a_claim_without_its_withdrawing_block - should panic ... ok
+test tests::signing::sign_tx_by_input_indices_signs_a_noncontiguous_secp_group ... 
+thread 'tests::verify_rejects_dao_output_data_without_a_deposit_at_its_index' (19812) panicked at tests\src\tests.rs:81:13:
+the scripts accept a transaction the node rejects: Error { kind: Transaction, inner: The DAO output data at index 0 is inconsistent }
+ok
+test tests::verify_rejects_dao_output_data_without_a_deposit_at_its_index - should panic ... ok
+
+thread 'tests::verify_rejects_a_rejection_test_built_on_a_node_invalid_transaction' (3696) panicked at tests\src\tests.rs:81:13:
+the test builds a transaction the node rejects: Error { kind: Transaction, inner: OutputsSumOverflow: expected outputs capacity (0x277cf2a00) <= inputs capacity (0x2540be400) }
+test tests::verify_rejects_a_rejection_test_built_on_a_node_invalid_transaction - should panic ... ok
+
+thread 'tests::verify_where_node_also_rejects_requires_the_named_rule' (18168) panicked at tests\src\tests.rs:93:9:
+the node rejects this transaction for another reason: Error { kind: Transaction, inner: OutputsSumOverflow: expected outputs capacity (0x277cf2a00) <= inputs capacity (0x2540be400) }
+test tests::verify_where_node_also_rejects_requires_the_named_rule - should panic ... ok
+test tests::signing::sign_tx_by_input_group_covers_trailing_extra_witnesses_for_later_groups ... ok
+test tests::protocol_vectors::every_deposit_vector_mints_exactly_its_expected_ickb ... ok
+test tests::fuzz::reach::orders_fit_one_transaction_up_to_329_in_the_worst_order_found ... ok
+test tests::fuzz::reach::fills_at_the_limits_of_every_operand_are_priced_exactly ... ok
+
+test result: ok. 266 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 11.67s
+
+     Running unittests src\bin\coverage.rs (E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\target\debug\deps\coverage-61b3758a675d97b1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tests
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> $TestExit = $LASTEXITCODE
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> 
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> Stop-Transcript
+Transcript stopped, output file is E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\evidence-contract-tests.log
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> 
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> Add-Content $Log "`r`nCARGO_EXIT_CODE=$TestExit"
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> 
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> Write-Host "Log saved: $Log"
+Log saved: E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\evidence-contract-tests.log
+PS E:\CKB\CKBuilder\week-8\03-ickb-smart-contracts\source\scripts\tests> Write-Host "Test exit code: $TestExit"
+Test exit code: 0

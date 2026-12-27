@@ -1,10 +1,25 @@
-﻿# Class 05 - Official iCKB SDK
+﻿# Class 04 — Official iCKB SDK
 
-Objective:
-Explore the current CCC-based official iCKB SDK and its integration.
+## Objectives
+Understand the official CCC-based iCKB SDK and its transaction workflow.
 
-Package:
-- @ickb/sdk
-- @ckb-ccc/core
+## Main topics
+- Public testnet client initialization.
+- Signer and protocol state.
+- Conversion quotes.
+- Transaction construction.
+- Signing and submission.
+- Transaction lifecycle outcomes.
+- History and value-curve queries.
 
-Status: Not Started
+## Technology
+- `@ickb/sdk`
+- `@ckb-ccc/core`
+- CCC public testnet client
+
+The official stack migrated to CCC. Do not base new examples on
+the old Lumos integration.
+
+## Completion boundary
+SDK API workflow and implementation examples are documented.
+A live signed and committed transaction still requires runtime evidence.
