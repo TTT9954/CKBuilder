@@ -1,0 +1,12 @@
+﻿
+=== .\01-ickb-architecture\source ===
+cba8d1ca4a69df40843ef27b3c787481c6b37ee6
+## master...origin/master
+
+=== .\04-ickb-smart-contracts\source ===
+18b043a7cb4690772d7fae7e12805df7e3063e02
+## master...origin/master
+
+=== .\05-ickb-sdk\source ===
+92d7178bad89071a09563c6e70e00548a911c675
+## master...origin/master

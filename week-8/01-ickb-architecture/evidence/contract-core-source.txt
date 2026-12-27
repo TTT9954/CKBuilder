@@ -1,0 +1,687 @@
+
+==================================================
+SOURCE: scripts\contracts\ickb_logic\src\entry.rs
+==================================================
+   1: use alloc::collections::BTreeMap;
+   2: use core::result::Result;
+   3: 
+   4: use ckb_std::{ckb_constants::Source, high_level::load_script_hash};
+   5: 
+   6: use utils::{
+   7:     extract_accumulated_rate, extract_udt_amount, extract_unused_capacity, has_empty_args,
+   8:     GENESIS_ACCUMULATED_RATE,
+   9: };
+  10: 
+  11: use crate::error::Error;
+  12: use crate::utils::extract_receipt_data;
+  13: use crate::{
+  14:     celltype::{cell_type_iter, CellType},
+  15:     constants::{
+  16:         CKB_MAXIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT, CKB_MINIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT,
+  17:         ICKB_SOFT_CAP_PER_DEPOSIT,
+  18:     },
+  19: };
+  20: 
+  21: pub fn main() -> Result<(), Error> {
+  22:     if !has_empty_args()? {
+  23:         return Err(Error::NotEmptyArgs);
+  24:     }
+  25: 
+  26:     let ickb_logic_hash: [u8; 32] = load_script_hash()?;
+  27: 
+  28:     let out_udt_ickb = check_output(ickb_logic_hash)?;
+  29:     let (in_udt_ickb, in_receipts_ickb, in_deposits_ickb) = check_input(ickb_logic_hash)?;
+  30: 
+  31:     // Deposit receipts are not transferrable, only convertible
+  32:     if in_udt_ickb + in_receipts_ickb != out_udt_ickb + in_deposits_ickb {
+  33:         return Err(Error::AmountMismatch);
+  34:     }
+  35: 
+  36:     Ok(())
+  37: }
+  38: 
+  39: fn check_input(ickb_logic_hash: [u8; 32]) -> Result<(u128, u128, u128), Error> {
+  40:     let mut total_udt_ickb = 0;
+  41:     let mut total_receipts_ickb = 0;
+  42:     let mut total_deposits_ickb = 0;
+  43: 
+  44:     for maybe_cell_info in cell_type_iter(Source::Input, ickb_logic_hash) {
+  45:         let (index, source, cell_type) = maybe_cell_info?;
+  46: 
+  47:         match cell_type {
+  48:             CellType::Deposit => {
+  49:                 let deposit_amount = extract_unused_capacity(index, source)?;
+  50: 
+  51:                 // Convert to iCKB and apply a 10% discount for the amount exceeding the soft iCKB cap per deposit
+  52:                 total_deposits_ickb += deposit_to_ickb(index, source, deposit_amount)?;
+  53:             }
+  54:             CellType::Receipt => {
+  55:                 let (deposit_quantity, deposit_amount) = extract_receipt_data(index, source)?;
+  56: 
+  57:                 // Convert to iCKB and apply a 10% fee for the amount exceeding the soft iCKB cap per deposit
+  58:                 total_receipts_ickb +=
+  59:                     u128::from(deposit_quantity) * deposit_to_ickb(index, source, deposit_amount)?;
+  60:             }
+  61:             CellType::Udt => {
+  62:                 total_udt_ickb += extract_udt_amount(index, source)?;
+  63:             }
+  64:             CellType::Unknown => {}
+  65:         }
+  66:     }
+  67: 
+  68:     Ok((total_udt_ickb, total_receipts_ickb, total_deposits_ickb))
+  69: }
+  70: 
+  71: fn deposit_to_ickb(index: usize, source: Source, amount: u64) -> Result<u128, Error> {
+  72:     let amount = u128::from(amount);
+  73:     let ar_0 = GENESIS_ACCUMULATED_RATE;
+  74:     let ar_m = u128::from(extract_accumulated_rate(index, source)?);
+  75: 
+  76:     let ickb_amount = amount * ar_0 / ar_m;
+  77: 
+  78:     // Apply a 10% discount for the amount exceeding the soft iCKB cap per deposit
+  79:     if ickb_amount > ICKB_SOFT_CAP_PER_DEPOSIT {
+  80:         return Ok(ickb_amount - (ickb_amount - ICKB_SOFT_CAP_PER_DEPOSIT) / 10);
+  81:     }
+  82: 
+  83:     Ok(ickb_amount)
+  84: }
+  85: 
+  86: fn check_output(ickb_logic_hash: [u8; 32]) -> Result<u128, Error> {
+  87:     let mut amount_2_accounting: BTreeMap<u64, Accounting> = BTreeMap::new();
+  88:     let default = Accounting {
+  89:         deposited: 0,
+  90:         receipted: 0,
+  91:     };
+  92: 
+  93:     let mut total_udt_ickb = 0;
+  94: 
+  95:     for maybe_cell_info in cell_type_iter(Source::Output, ickb_logic_hash) {
+  96:         let (index, source, cell_type) = maybe_cell_info?;
+  97: 
+  98:         match cell_type {
+  99:             CellType::Deposit => {
+ 100:                 let amount = extract_unused_capacity(index, source)?;
+ 101:                 if amount < CKB_MINIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT {
+ 102:                     return Err(Error::DepositTooSmall);
+ 103:                 }
+ 104:                 if amount > CKB_MAXIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT {
+ 105:                     return Err(Error::DepositTooBig);
+ 106:                 }
+ 107: 
+ 108:                 let accounting = amount_2_accounting.entry(amount).or_insert(default);
+ 109:                 accounting.deposited += 1;
+ 110:             }
+ 111:             CellType::Receipt => {
+ 112:                 let (deposit_quantity, deposit_amount) = extract_receipt_data(index, source)?;
+ 113: 
+ 114:                 if deposit_quantity == 0 {
+ 115:                     return Err(Error::EmptyReceipt);
+ 116:                 }
+ 117: 
+ 118:                 let accounting = amount_2_accounting.entry(deposit_amount).or_insert(default);
+ 119:                 accounting.receipted += u128::from(deposit_quantity);
+ 120:             }
+ 121:             CellType::Udt => {
+ 122:                 let amount = extract_udt_amount(index, source)?;
+ 123:                 if amount > u128::from(u64::MAX) {
+ 124:                     return Err(Error::AmountUnreasonablyBig);
+ 125:                 }
+ 126:                 total_udt_ickb += amount;
+ 127:             }
+ 128:             CellType::Unknown => {}
+ 129:         }
+ 130:     }
+ 131: 
+ 132:     if amount_2_accounting
+ 133:         .into_values()
+ 134:         .any(|a| a.deposited != a.receipted)
+ 135:     {
+ 136:         return Err(Error::ReceiptMismatch);
+ 137:     }
+ 138: 
+ 139:     Ok(total_udt_ickb)
+ 140: }
+ 141: 
+ 142: #[derive(Clone, Copy)]
+ 143: struct Accounting {
+ 144:     deposited: u128,
+ 145:     receipted: u128,
+ 146: }
+
+==================================================
+SOURCE: scripts\contracts\ickb_logic\src\celltype.rs
+==================================================
+   1: use core::{convert::TryInto, result::Result};
+   2: 
+   3: use ckb_std::{
+   4:     ckb_constants::Source,
+   5:     ckb_types::{
+   6:         bytes::Bytes,
+   7:         packed::{Byte32, ScriptBuilder},
+   8:         prelude::*,
+   9:     },
+  10:     high_level::{load_cell_lock_hash, load_cell_type_hash},
+  11:     syscalls::SysError,
+  12: };
+  13: use utils::{is_deposit_data, DAO_HASH, XUDT_CODE_HASH, XUDT_HASH_TYPE};
+  14: 
+  15: use crate::{constants::XUDT_ARGS_FLAGS, error::Error};
+  16: 
+  17: pub struct CellTypeIter {
+  18:     index: usize,
+  19:     source: Source,
+  20:     ickb_logic_hash: [u8; 32],
+  21:     ickb_xudt_hash: [u8; 32],
+  22: }
+  23: 
+  24: pub enum CellType {
+  25:     Unknown,
+  26:     Deposit,
+  27:     Receipt,
+  28:     Udt,
+  29: }
+  30: 
+  31: impl Iterator for CellTypeIter {
+  32:     type Item = Result<(usize, Source, CellType), Error>;
+  33: 
+  34:     // Iterates over the specified sources, returning the index and type of found iCKB cells
+  35:     // Returns an error in case of preventable iCKB scripts misuse in output cells
+  36:     fn next(&mut self) -> Option<Self::Item> {
+  37:         let err = |e| Some(Err(e));
+  38: 
+  39:         let (lock_script_type, type_script_type) = match (
+  40:             load_cell_lock_hash(self.index, self.source),
+  41:             load_cell_type_hash(self.index, self.source),
+  42:         ) {
+  43:             // No more cells
+  44:             (Err(SysError::IndexOutOfBound), ..) => return None,
+  45:             // Unknown error
+  46:             (Err(e), ..) | (.., Err(e)) => return err(Error::from(e)),
+  47:             // A new cell exists
+  48:             (Ok(lock_script_hash), Ok(maybe_type_script_hash)) => (
+  49:                 self.script_type(lock_script_hash),
+  50:                 maybe_type_script_hash.map_or(ScriptType::None, |h| self.script_type(h)),
+  51:             ),
+  52:         };
+  53: 
+  54:         let mut ok = |cell_type| {
+  55:             let index = self.index;
+  56:             self.index += 1;
+  57:             Some(Ok((index, self.source, cell_type)))
+  58:         };
+  59: 
+  60:         match (lock_script_type, type_script_type) {
+  61:             // General errors in cell structure to bubble up
+  62:             (ScriptType::DaoDeposit, _) => err(Error::ScriptMisuse),
+  63:             (ScriptType::IckbUdt, _) => err(Error::ScriptMisuse),
+  64:             (ScriptType::None, _) => err(Error::ScriptMisuse),
+  65: 
+  66:             // Protocol specific validation
+  67: 
+  68:             // Deposit
+  69:             (ScriptType::IckbLogic, ScriptType::DaoDeposit) => ok(CellType::Deposit),
+  70: 
+  71:             // Invalid
+  72:             (ScriptType::IckbLogic, _) => err(Error::ScriptMisuse),
+  73: 
+  74:             // Receipt
+  75:             (_, ScriptType::IckbLogic) => ok(CellType::Receipt),
+  76: 
+  77:             // UDT Cell
+  78:             (_, ScriptType::IckbUdt) => ok(CellType::Udt),
+  79: 
+  80:             // Unknown
+  81:             (ScriptType::Unknown, _) => ok(CellType::Unknown),
+  82:         }
+  83:     }
+  84: }
+  85: 
+  86: enum ScriptType {
+  87:     None,
+  88:     Unknown,
+  89:     DaoDeposit,
+  90:     IckbLogic,
+  91:     IckbUdt,
+  92: }
+  93: 
+  94: impl CellTypeIter {
+  95:     fn script_type(&self, h: [u8; 32]) -> ScriptType {
+  96:         if h == DAO_HASH {
+  97:             // This condition checks that's a deposit, not a withdrawal request or an unknown cell
+  98:             if is_deposit_data(self.index, self.source) {
+  99:                 return ScriptType::DaoDeposit;
+ 100:             }
+ 101:             return ScriptType::Unknown;
+ 102:         }
+ 103: 
+ 104:         if h == self.ickb_xudt_hash {
+ 105:             return ScriptType::IckbUdt;
+ 106:         }
+ 107: 
+ 108:         if h == self.ickb_logic_hash {
+ 109:             return ScriptType::IckbLogic;
+ 110:         }
+ 111: 
+ 112:         ScriptType::Unknown
+ 113:     }
+ 114: }
+ 115: 
+ 116: pub fn cell_type_iter(source: Source, ickb_logic_hash: [u8; 32]) -> CellTypeIter {
+ 117:     let ickb_xudt_args = [ickb_logic_hash.as_slice(), XUDT_ARGS_FLAGS.as_slice()].concat();
+ 118:     let ickb_xudt_hash: [u8; 32] = ScriptBuilder::default()
+ 119:         .code_hash(Byte32::from_slice(&XUDT_CODE_HASH).unwrap())
+ 120:         .hash_type(XUDT_HASH_TYPE.into())
+ 121:         .args(Bytes::from(ickb_xudt_args).pack())
+ 122:         .build()
+ 123:         .calc_script_hash()
+ 124:         .as_slice()
+ 125:         .try_into()
+ 126:         .unwrap();
+ 127: 
+ 128:     CellTypeIter {
+ 129:         index: 0,
+ 130:         source,
+ 131:         ickb_logic_hash,
+ 132:         ickb_xudt_hash,
+ 133:     }
+ 134: }
+
+==================================================
+SOURCE: scripts\contracts\ickb_logic\src\constants.rs
+==================================================
+   1: // https://github.com/nervosnetwork/rfcs/blob/41a469a10cce2104656767944e9aba9a61ab497d/rfcs/0052-extensible-udt/0052-extensible-udt.md#owner-mode-update
+   2: pub const XUDT_ARGS_FLAGS: [u8; 4] = [0, 0, 0, 128]; // Flag 0x80000000
+   3: 
+   4: // iCKB deposit constants
+   5: pub const CKB_MINIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT: u64 = 1_000 * 100_000_000; // 1000 CKB
+   6: pub const CKB_MAXIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT: u64 = 1_000_000 * 100_000_000; // 1M CKB
+   7: pub const ICKB_SOFT_CAP_PER_DEPOSIT: u128 = 100_000 * 100_000_000; // 100_000 iCKB
+
+==================================================
+SOURCE: scripts\contracts\limit_order\src\entry.rs
+==================================================
+   1: use crate::error::Error;
+   2: use alloc::collections::BTreeMap;
+   3: use core::result::Result;
+   4: use utils::{extract_metapoint, has_empty_args, MetaPoint, C256, UDT_SIZE};
+   5: 
+   6: use ckb_std::{
+   7:     ckb_constants::Source,
+   8:     high_level::{
+   9:         load_cell_capacity, load_cell_lock_hash, load_cell_occupied_capacity, load_cell_type_hash,
+  10:         load_script_hash, QueryIter,
+  11:     },
+  12:     syscalls::load_cell_data,
+  13: };
+  14: 
+  15: pub fn main() -> Result<(), Error> {
+  16:     if !has_empty_args()? {
+  17:         return Err(Error::NotEmptyArgs);
+  18:     }
+  19: 
+  20:     let script_hash = load_script_hash()?;
+  21:     let is_script = |index: usize, source: Source| {
+  22:         Ok((
+  23:             load_cell_lock_hash(index, source)? == script_hash,
+  24:             load_cell_type_hash(index, source)? == Some(script_hash),
+  25:         ))
+  26:     };
+  27: 
+  28:     let mut metapoint_2_order: BTreeMap<MetaPoint, [Order; 2]> = BTreeMap::new();
+  29:     let default = [Order {
+  30:         data: None,
+  31:         has_master: false,
+  32:     }; 2];
+  33: 
+  34:     for source in [Source::Input, Source::Output] {
+  35:         for (index, is_script) in QueryIter::new(is_script, source).enumerate() {
+  36:             match is_script {
+  37:                 (false, false) => (),
+  38:                 (false, true) => {
+  39:                     // Master Cell
+  40:                     let metapoint = extract_metapoint(index, source)?;
+  41:                     let io_accounting = metapoint_2_order.entry(metapoint).or_insert(default);
+  42:                     // No two cells exists with the same outpoint, so this should not happen
+  43:                     if io_accounting[source as usize - 1].has_master {
+  44:                         return Err(Error::DuplicatedMaster);
+  45:                     }
+  46:                     io_accounting[source as usize - 1].has_master = true;
+  47:                 }
+  48:                 (true, false) => {
+  49:                     // Limit Order Cell
+  50:                     let (metapoint, data) = extract_order(index, source)?;
+  51:                     let io_accounting = metapoint_2_order.entry(metapoint).or_insert(default);
+  52:                     if io_accounting[source as usize - 1].data.is_some() {
+  53:                         return Err(Error::SameMaster);
+  54:                     }
+  55:                     io_accounting[source as usize - 1].data = Some(data);
+  56:                 }
+  57:                 (true, true) => return Err(Error::ScriptMisuse),
+  58:             }
+  59:         }
+  60:     }
+  61: 
+  62:     // Validate actions
+  63:     for [Order {
+  64:         data: in_maybe_data,
+  65:         has_master: in_has_master,
+  66:     }, Order {
+  67:         data: out_maybe_data,
+  68:         has_master: out_has_master,
+  69:     }] in metapoint_2_order.into_values()
+  70:     {
+  71:         match (in_maybe_data, in_has_master, out_maybe_data, out_has_master) {
+  72:             // Mint Order
+  73:             (None, false, Some(_), true) => (),
+  74:             // Melt Order
+  75:             (Some(_), true, None, false) => (),
+  76:             // Match Order
+  77:             (Some(i), false, Some(o), false) => validate(i, o)?,
+  78:             // Every other configuration is invalid
+  79:             _ => return Err(Error::InvalidConfiguration),
+  80:         }
+  81:     }
+  82: 
+  83:     Ok(())
+  84: }
+  85: 
+  86: fn validate(i: Data, o: Data) -> Result<(), Error> {
+  87:     if i.info != o.info {
+  88:         return Err(Error::DifferentInfo);
+  89:     }
+  90: 
+  91:     let (is_ckb_to_udt, Ratio { ckb_mul, udt_mul }, ckb_min_match) = match (
+  92:         i.info.ckb_to_udt,
+  93:         i.ckb > o.ckb,
+  94:         i.info.udt_to_ckb,
+  95:         i.udt > o.udt,
+  96:     ) {
+  97:         (Some(ratio), true, _, false) => (true, ratio, i.info.ckb_min_match),
+  98:         (_, false, Some(ratio), true) => (false, ratio, i.info.ckb_min_match),
+  99:         _ => return Err(Error::InvalidMatch),
+ 100:     };
+ 101: 
+ 102:     // Check that limit order does not lose value
+ 103:     if i.ckb * ckb_mul + i.udt * udt_mul > o.ckb * ckb_mul + o.udt * udt_mul {
+ 104:         return Err(Error::DecreasingValue);
+ 105:     }
+ 106: 
+ 107:     // Validate limit order match
+ 108:     if is_ckb_to_udt {
+ 109:         // CKB -> UDT
+ 110:         // Check that an already fulfilled order is not modified
+ 111:         if i.ckb_unoccupied.is_zero() {
+ 112:             return Err(Error::AttemptToChangeFulfilled);
+ 113:         }
+ 114: 
+ 115:         // DOS prevention: disallow partial match lower than the equivalent of ckb_min_match
+ 116:         if !o.ckb_unoccupied.is_zero() && i.ckb < o.ckb + ckb_min_match {
+ 117:             return Err(Error::InsufficientMatch);
+ 118:         }
+ 119:     } else {
+ 120:         // UDT -> CKB
+ 121:         // Check that an already fulfilled order is not modified
+ 122:         if i.udt.is_zero() {
+ 123:             return Err(Error::AttemptToChangeFulfilled);
+ 124:         }
+ 125: 
+ 126:         // DOS prevention: disallow partial match lower than the equivalent of ckb_min_match
+ 127:         if !o.udt.is_zero() && i.udt * udt_mul < o.udt * udt_mul + ckb_min_match * ckb_mul {
+ 128:             return Err(Error::InsufficientMatch);
+ 129:         }
+ 130:     }
+ 131: 
+ 132:     Ok(())
+ 133: }
+ 134: 
+ 135: #[derive(Clone, Copy, PartialEq)]
+ 136: struct Order {
+ 137:     data: Option<Data>,
+ 138:     has_master: bool,
+ 139: }
+ 140: 
+ 141: #[derive(Clone, Copy, PartialEq)]
+ 142: struct Data {
+ 143:     ckb: C256,
+ 144:     udt: C256,
+ 145:     ckb_unoccupied: C256,
+ 146:     info: Info,
+ 147: }
+ 148: 
+ 149: #[derive(Clone, Copy, PartialEq)]
+ 150: struct Info {
+ 151:     udt_hash: [u8; 32],
+ 152:     ckb_to_udt: Option<Ratio>,
+ 153:     udt_to_ckb: Option<Ratio>,
+ 154:     ckb_min_match: C256,
+ 155: }
+ 156: 
+ 157: #[derive(Clone, Copy, PartialEq)]
+ 158: struct Ratio {
+ 159:     ckb_mul: C256,
+ 160:     udt_mul: C256,
+ 161: }
+ 162: 
+ 163: fn extract_order(index: usize, source: Source) -> Result<(MetaPoint, Data), Error> {
+ 164:     let mut data = [0u8; UDT_SIZE + ORDER_SIZE];
+ 165: 
+ 166:     if load_cell_data(&mut data, 0, index, source)? != data.len() {
+ 167:         return Err(Error::Encoding);
+ 168:     }
+ 169: 
+ 170:     // Data splitter
+ 171:     let mut raw_data = data.as_slice();
+ 172:     let mut load = |size: usize| {
+ 173:         let field_data: &[u8];
+ 174:         (field_data, raw_data) = raw_data.split_at(size);
+ 175:         field_data
+ 176:     };
+ 177: 
+ 178:     let udt_amount = u128::from_le_bytes(load(UDT_SIZE).try_into().unwrap());
+ 179: 
+ 180:     let action = match u32::from_le_bytes(load(ACTION_SIZE).try_into().unwrap()) {
+ 181:         0 => Action::Mint,
+ 182:         1 => Action::Match,
+ 183:         _ => return Err(Error::InvalidAction),
+ 184:     };
+ 185: 
+ 186:     let master_metapoint = {
+ 187:         let raw_tx_hash = load(TX_HASH_SIZE);
+ 188:         let raw_index = load(INDEX_SIZE);
+ 189:         if action == Action::Mint {
+ 190:             if raw_tx_hash != [0u8; 32] {
+ 191:                 return Err(Error::NonZeroPadding);
+ 192:             }
+ 193:             let master_distance = i32::from_le_bytes(raw_index.try_into().unwrap());
+ 194:             let metapoint = extract_metapoint(index, source)?;
+ 195:             MetaPoint {
+ 196:                 tx_hash: metapoint.tx_hash,
+ 197:                 index: metapoint.index + i64::from(master_distance),
+ 198:             }
+ 199:         } else {
+ 200:             let tx_hash: [u8; 32] = raw_tx_hash.try_into().unwrap();
+ 201:             let index = u32::from_le_bytes(raw_index.try_into().unwrap());
+ 202:             MetaPoint {
+ 203:                 tx_hash: Some(tx_hash),
+ 204:                 index: i64::from(index),
+ 205:             }
+ 206:         }
+ 207:     };
+ 208: 
+ 209:     let mut load_ratio = || -> Result<Option<Ratio>, Error> {
+ 210:         let ckb_mul = C256::from(u64::from_le_bytes(load(CKB_MUL_SIZE).try_into().unwrap()));
+ 211:         let udt_mul = C256::from(u64::from_le_bytes(load(UDT_MUL_SIZE).try_into().unwrap()));
+ 212:         match (ckb_mul.is_zero(), udt_mul.is_zero()) {
+ 213:             (false, false) => Ok(Some(Ratio { ckb_mul, udt_mul })),
+ 214:             (true, true) => Ok(None),
+ 215:             _ => Err(Error::InvalidRatio),
+ 216:         }
+ 217:     };
+ 218: 
+ 219:     let ckb_to_udt = load_ratio()?;
+ 220:     let udt_to_ckb = load_ratio()?;
+ 221:     let ckb_min_match = match load(CKB_MIN_MATCH_LOG_SIZE)[0] {
+ 222:         n @ 0..=64 => C256::from(1u128 << n),
+ 223:         _ => return Err(Error::InvalidCkbMinMatchLog),
+ 224:     };
+ 225: 
+ 226:     // Validate both ratio
+ 227:     match (ckb_to_udt, udt_to_ckb) {
+ 228:         (Some(c2u), Some(u2c)) => {
+ 229:             // Check that if we convert from ckb to udt and then back from udt to ckb, it doesn't lose value.
+ 230:             // ((initial_ckb * c2u.ckb_mul / c2u.udt_mul) * u2c.udt_mul / u2c.ckb_mul) >= initial_ckb
+ 231:             // ~ initial_ckb * c2u.ckb_mul * u2c.udt_mul >= initial_ckb * c2u.udt_mul * u2c.ckb_mul
+ 232:             // ~ c2u.ckb_mul * u2c.udt_mul >= c2u.udt_mul * u2c.ckb_mul
+ 233:             if c2u.ckb_mul * u2c.udt_mul < c2u.udt_mul * u2c.ckb_mul {
+ 234:                 return Err(Error::ConcaveRatio);
+ 235:             }
+ 236:         }
+ 237:         (None, None) => return Err(Error::BothRatioNull),
+ 238:         _ => (),
+ 239:     };
+ 240: 
+ 241:     let ckb = C256::from(load_cell_capacity(index, source)?);
+ 242:     let ckb_unoccupied = ckb - C256::from(load_cell_occupied_capacity(index, source)?);
+ 243: 
+ 244:     let udt = C256::from(udt_amount);
+ 245:     let udt_hash = match load_cell_type_hash(index, source)? {
+ 246:         Some(h) => h,
+ 247:         None => return Err(Error::MissingUdtType),
+ 248:     };
+ 249: 
+ 250:     let order_data = Data {
+ 251:         ckb,
+ 252:         udt,
+ 253:         ckb_unoccupied,
+ 254:         info: Info {
+ 255:             udt_hash,
+ 256:             ckb_to_udt,
+ 257:             udt_to_ckb,
+ 258:             ckb_min_match,
+ 259:         },
+ 260:     };
+ 261: 
+ 262:     Ok((master_metapoint, order_data))
+ 263: }
+ 264: 
+ 265: #[derive(PartialEq, Eq)]
+ 266: enum Action {
+ 267:     Mint = 0,
+ 268:     Match,
+ 269: }
+ 270: 
+ 271: const ORDER_SIZE: usize = ACTION_SIZE
+ 272:     + TX_HASH_SIZE
+ 273:     + INDEX_SIZE
+ 274:     + 2 * (CKB_MUL_SIZE + UDT_MUL_SIZE)
+ 275:     + CKB_MIN_MATCH_LOG_SIZE;
+ 276: 
+ 277: // ORDER_DATA = {
+ 278: const ACTION_SIZE: usize = 4;
+ 279: //   OUT_POINT = { // Or padding and master_distance if ACTION is Mint
+ 280: const TX_HASH_SIZE: usize = 32;
+ 281: const INDEX_SIZE: usize = 4;
+ 282: //   }
+ 283: //   ORDER_INFO = {
+ 284: //     CKB_TO_UDT, UDT_TO_CKB = {
+ 285: const CKB_MUL_SIZE: usize = 8;
+ 286: const UDT_MUL_SIZE: usize = 8;
+ 287: //     }
+ 288: const CKB_MIN_MATCH_LOG_SIZE: usize = 1;
+ 289: //   }
+ 290: // }
+
+==================================================
+SOURCE: scripts\contracts\owned_owner\src\entry.rs
+==================================================
+   1: use core::result::Result;
+   2: 
+   3: use alloc::collections::BTreeMap;
+   4: use ckb_std::{
+   5:     ckb_constants::Source,
+   6:     high_level::{load_cell_lock_hash, load_cell_type_hash, load_script_hash, QueryIter},
+   7:     syscalls::{load_cell_data, SysError},
+   8: };
+   9: use utils::{
+  10:     extract_metapoint, has_dao_type, has_empty_args, is_withdrawal_request_data, MetaPoint,
+  11: };
+  12: 
+  13: use crate::error::Error;
+  14: 
+  15: pub fn main() -> Result<(), Error> {
+  16:     if !has_empty_args()? {
+  17:         return Err(Error::NotEmptyArgs);
+  18:     }
+  19: 
+  20:     let script_hash = load_script_hash()?;
+  21:     let is_script = |index: usize, source: Source| {
+  22:         Ok((
+  23:             load_cell_lock_hash(index, source)? == script_hash,
+  24:             load_cell_type_hash(index, source)? == Some(script_hash),
+  25:         ))
+  26:     };
+  27: 
+  28:     let default = Accounting { owned: 0, owner: 0 };
+  29:     for source in [Source::Input, Source::Output] {
+  30:         let mut metapoint_2_accounting: BTreeMap<MetaPoint, Accounting> = BTreeMap::new();
+  31: 
+  32:         for (index, is_script) in QueryIter::new(is_script, source).enumerate() {
+  33:             match is_script {
+  34:                 (false, false) => (),
+  35:                 (false, true) => {
+  36:                     // Owner Cell
+  37:                     let metapoint = extract_owned_metapoint(index, source)?;
+  38:                     let accounting = metapoint_2_accounting.entry(metapoint).or_insert(default);
+  39:                     accounting.owner += 1;
+  40:                 }
+  41:                 (true, false) => {
+  42:                     // Owned Cell
+  43: 
+  44:                     // Check that is a Withdrawal Request
+  45:                     if !has_dao_type(index, source)? || !is_withdrawal_request_data(index, source) {
+  46:                         return Err(Error::NotWithdrawalRequest);
+  47:                     }
+  48: 
+  49:                     let metapoint = extract_metapoint(index, source)?;
+  50:                     let accounting = metapoint_2_accounting.entry(metapoint).or_insert(default);
+  51:                     accounting.owned += 1;
+  52:                 }
+  53:                 (true, true) => return Err(Error::ScriptMisuse),
+  54:             }
+  55:         }
+  56: 
+  57:         if metapoint_2_accounting
+  58:             .into_values()
+  59:             .any(|a| a.owned != 1 || a.owner != 1)
+  60:         {
+  61:             return Err(Error::Mismatch);
+  62:         }
+  63:     }
+  64: 
+  65:     Ok(())
+  66: }
+  67: 
+  68: #[derive(Clone, Copy)]
+  69: struct Accounting {
+  70:     owned: u64,
+  71:     owner: u64,
+  72: }
+  73: 
+  74: const OWNED_DISTANCE_SIZE: usize = 4;
+  75: 
+  76: fn extract_owned_metapoint(index: usize, source: Source) -> Result<MetaPoint, Error> {
+  77:     let metapoint = extract_metapoint(index, source)?;
+  78: 
+  79:     let mut data = [0u8; OWNED_DISTANCE_SIZE];
+  80:     let d = match load_cell_data(&mut data, 0, index, source) {
+  81:         Ok(OWNED_DISTANCE_SIZE) | Err(SysError::LengthNotEnough(_)) => i32::from_le_bytes(data),
+  82:         Ok(_) => return Err(Error::Encoding),
+  83:         Err(err) => return Err(Error::from(err)),
+  84:     };
+  85: 
+  86:     Ok(MetaPoint {
+  87:         tx_hash: metapoint.tx_hash,
+  88:         index: metapoint.index + i64::from(d),
+  89:     })
+  90: }

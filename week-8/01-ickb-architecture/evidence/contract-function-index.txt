@@ -1,0 +1,580 @@
+﻿
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 12
+Code   : use crate::utils::extract_receipt_data;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 16
+Code   : CKB_MAXIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT, CKB_MINIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT,
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 17
+Code   : ICKB_SOFT_CAP_PER_DEPOSIT,
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 21
+Code   : pub fn main() -> Result<(), Error> {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 29
+Code   : let (in_udt_ickb, in_receipts_ickb, in_deposits_ickb) = check_input(ickb_logic_hash)?;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 31
+Code   : // Deposit receipts are not transferrable, only convertible
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 32
+Code   : if in_udt_ickb + in_receipts_ickb != out_udt_ickb + in_deposits_ickb {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 33
+Code   : return Err(Error::AmountMismatch);
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 39
+Code   : fn check_input(ickb_logic_hash: [u8; 32]) -> Result<(u128, u128, u128), Error> {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 41
+Code   : let mut total_receipts_ickb = 0;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 42
+Code   : let mut total_deposits_ickb = 0;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 47
+Code   : match cell_type {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 48
+Code   : CellType::Deposit => {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 49
+Code   : let deposit_amount = extract_unused_capacity(index, source)?;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 51
+Code   : // Convert to iCKB and apply a 10% discount for the amount exceeding the soft iCKB cap per deposit
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 52
+Code   : total_deposits_ickb += deposit_to_ickb(index, source, deposit_amount)?;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 54
+Code   : CellType::Receipt => {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 55
+Code   : let (deposit_quantity, deposit_amount) = extract_receipt_data(index, source)?;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 57
+Code   : // Convert to iCKB and apply a 10% fee for the amount exceeding the soft iCKB cap per deposit
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 58
+Code   : total_receipts_ickb +=
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 59
+Code   : u128::from(deposit_quantity) * deposit_to_ickb(index, source, deposit_amount)?;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 68
+Code   : Ok((total_udt_ickb, total_receipts_ickb, total_deposits_ickb))
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 71
+Code   : fn deposit_to_ickb(index: usize, source: Source, amount: u64) -> Result<u128, Error> {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 78
+Code   : // Apply a 10% discount for the amount exceeding the soft iCKB cap per deposit
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 79
+Code   : if ickb_amount > ICKB_SOFT_CAP_PER_DEPOSIT {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 80
+Code   : return Ok(ickb_amount - (ickb_amount - ICKB_SOFT_CAP_PER_DEPOSIT) / 10);
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 86
+Code   : fn check_output(ickb_logic_hash: [u8; 32]) -> Result<u128, Error> {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 89
+Code   : deposited: 0,
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 90
+Code   : receipted: 0,
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 98
+Code   : match cell_type {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 99
+Code   : CellType::Deposit => {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 101
+Code   : if amount < CKB_MINIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 102
+Code   : return Err(Error::DepositTooSmall);
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 104
+Code   : if amount > CKB_MAXIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 105
+Code   : return Err(Error::DepositTooBig);
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 109
+Code   : accounting.deposited += 1;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 111
+Code   : CellType::Receipt => {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 112
+Code   : let (deposit_quantity, deposit_amount) = extract_receipt_data(index, source)?;
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 114
+Code   : if deposit_quantity == 0 {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 115
+Code   : return Err(Error::EmptyReceipt);
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 118
+Code   : let accounting = amount_2_accounting.entry(deposit_amount).or_insert(default);
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 119
+Code   : accounting.receipted += u128::from(deposit_quantity);
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 134
+Code   : .any(|a| a.deposited != a.receipted)
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 136
+Code   : return Err(Error::ReceiptMismatch);
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 143
+Code   : struct Accounting {
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 144
+Code   : deposited: u128,
+
+Source : scripts\contracts\ickb_logic\src\entry.rs
+Line   : 145
+Code   : receipted: u128,
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 13
+Code   : use utils::{is_deposit_data, DAO_HASH, XUDT_CODE_HASH, XUDT_HASH_TYPE};
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 17
+Code   : pub struct CellTypeIter {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 24
+Code   : pub enum CellType {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 26
+Code   : Deposit,
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 27
+Code   : Receipt,
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 31
+Code   : impl Iterator for CellTypeIter {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 36
+Code   : fn next(&mut self) -> Option<Self::Item> {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 39
+Code   : let (lock_script_type, type_script_type) = match (
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 60
+Code   : match (lock_script_type, type_script_type) {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 62
+Code   : (ScriptType::DaoDeposit, _) => err(Error::ScriptMisuse),
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 68
+Code   : // Deposit
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 69
+Code   : (ScriptType::IckbLogic, ScriptType::DaoDeposit) => ok(CellType::Deposit),
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 74
+Code   : // Receipt
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 75
+Code   : (_, ScriptType::IckbLogic) => ok(CellType::Receipt),
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 86
+Code   : enum ScriptType {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 89
+Code   : DaoDeposit,
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 94
+Code   : impl CellTypeIter {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 95
+Code   : fn script_type(&self, h: [u8; 32]) -> ScriptType {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 96
+Code   : if h == DAO_HASH {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 97
+Code   : // This condition checks that's a deposit, not a withdrawal request or an unknown cell
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 98
+Code   : if is_deposit_data(self.index, self.source) {
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 99
+Code   : return ScriptType::DaoDeposit;
+
+Source : scripts\contracts\ickb_logic\src\celltype.rs
+Line   : 116
+Code   : pub fn cell_type_iter(source: Source, ickb_logic_hash: [u8; 32]) -> CellTypeIter {
+
+Source : scripts\contracts\ickb_logic\src\constants.rs
+Line   : 1
+Code   : // https://github.com/nervosnetwork/rfcs/blob/41a469a10cce2104656767944e9aba9a61ab497d/rfcs/0052-extensible-udt/0052-extensible-udt.md#owner-mode-update
+
+Source : scripts\contracts\ickb_logic\src\constants.rs
+Line   : 2
+Code   : pub const XUDT_ARGS_FLAGS: [u8; 4] = [0, 0, 0, 128]; // Flag 0x80000000
+
+Source : scripts\contracts\ickb_logic\src\constants.rs
+Line   : 4
+Code   : // iCKB deposit constants
+
+Source : scripts\contracts\ickb_logic\src\constants.rs
+Line   : 5
+Code   : pub const CKB_MINIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT: u64 = 1_000 * 100_000_000; // 1000 CKB
+
+Source : scripts\contracts\ickb_logic\src\constants.rs
+Line   : 6
+Code   : pub const CKB_MAXIMUM_UNOCCUPIED_CAPACITY_PER_DEPOSIT: u64 = 1_000_000 * 100_000_000; // 1M CKB
+
+Source : scripts\contracts\ickb_logic\src\constants.rs
+Line   : 7
+Code   : pub const ICKB_SOFT_CAP_PER_DEPOSIT: u128 = 100_000 * 100_000_000; // 100_000 iCKB
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 15
+Code   : pub fn main() -> Result<(), Error> {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 36
+Code   : match is_script {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 71
+Code   : match (in_maybe_data, in_has_master, out_maybe_data, out_has_master) {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 72
+Code   : // Mint Order
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 74
+Code   : // Melt Order
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 76
+Code   : // Match Order
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 86
+Code   : fn validate(i: Data, o: Data) -> Result<(), Error> {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 91
+Code   : let (is_ckb_to_udt, Ratio { ckb_mul, udt_mul }, ckb_min_match) = match (
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 97
+Code   : (Some(ratio), true, _, false) => (true, ratio, i.info.ckb_min_match),
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 98
+Code   : (_, false, Some(ratio), true) => (false, ratio, i.info.ckb_min_match),
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 99
+Code   : _ => return Err(Error::InvalidMatch),
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 107
+Code   : // Validate limit order match
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 115
+Code   : // DOS prevention: disallow partial match lower than the equivalent of ckb_min_match
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 116
+Code   : if !o.ckb_unoccupied.is_zero() && i.ckb < o.ckb + ckb_min_match {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 117
+Code   : return Err(Error::InsufficientMatch);
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 126
+Code   : // DOS prevention: disallow partial match lower than the equivalent of ckb_min_match
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 127
+Code   : if !o.udt.is_zero() && i.udt * udt_mul < o.udt * udt_mul + ckb_min_match * ckb_mul {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 128
+Code   : return Err(Error::InsufficientMatch);
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 136
+Code   : struct Order {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 142
+Code   : struct Data {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 150
+Code   : struct Info {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 154
+Code   : ckb_min_match: C256,
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 158
+Code   : struct Ratio {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 163
+Code   : fn extract_order(index: usize, source: Source) -> Result<(MetaPoint, Data), Error> {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 180
+Code   : let action = match u32::from_le_bytes(load(ACTION_SIZE).try_into().unwrap()) {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 181
+Code   : 0 => Action::Mint,
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 182
+Code   : 1 => Action::Match,
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 189
+Code   : if action == Action::Mint {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 212
+Code   : match (ckb_mul.is_zero(), udt_mul.is_zero()) {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 221
+Code   : let ckb_min_match = match load(CKB_MIN_MATCH_LOG_SIZE)[0] {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 223
+Code   : _ => return Err(Error::InvalidCkbMinMatchLog),
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 227
+Code   : match (ckb_to_udt, udt_to_ckb) {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 245
+Code   : let udt_hash = match load_cell_type_hash(index, source)? {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 258
+Code   : ckb_min_match,
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 266
+Code   : enum Action {
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 267
+Code   : Mint = 0,
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 268
+Code   : Match,
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 271
+Code   : const ORDER_SIZE: usize = ACTION_SIZE
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 275
+Code   : + CKB_MIN_MATCH_LOG_SIZE;
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 278
+Code   : const ACTION_SIZE: usize = 4;
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 279
+Code   : //   OUT_POINT = { // Or padding and master_distance if ACTION is Mint
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 280
+Code   : const TX_HASH_SIZE: usize = 32;
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 281
+Code   : const INDEX_SIZE: usize = 4;
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 285
+Code   : const CKB_MUL_SIZE: usize = 8;
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 286
+Code   : const UDT_MUL_SIZE: usize = 8;
+
+Source : scripts\contracts\limit_order\src\entry.rs
+Line   : 288
+Code   : const CKB_MIN_MATCH_LOG_SIZE: usize = 1;
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 10
+Code   : extract_metapoint, has_dao_type, has_empty_args, is_withdrawal_request_data, MetaPoint,
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 15
+Code   : pub fn main() -> Result<(), Error> {
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 28
+Code   : let default = Accounting { owned: 0, owner: 0 };
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 33
+Code   : match is_script {
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 36
+Code   : // Owner Cell
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 37
+Code   : let metapoint = extract_owned_metapoint(index, source)?;
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 39
+Code   : accounting.owner += 1;
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 42
+Code   : // Owned Cell
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 44
+Code   : // Check that is a Withdrawal Request
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 45
+Code   : if !has_dao_type(index, source)? || !is_withdrawal_request_data(index, source) {
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 46
+Code   : return Err(Error::NotWithdrawalRequest);
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 51
+Code   : accounting.owned += 1;
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 59
+Code   : .any(|a| a.owned != 1 || a.owner != 1)
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 61
+Code   : return Err(Error::Mismatch);
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 69
+Code   : struct Accounting {
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 70
+Code   : owned: u64,
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 71
+Code   : owner: u64,
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 74
+Code   : const OWNED_DISTANCE_SIZE: usize = 4;
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 76
+Code   : fn extract_owned_metapoint(index: usize, source: Source) -> Result<MetaPoint, Error> {
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 79
+Code   : let mut data = [0u8; OWNED_DISTANCE_SIZE];
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 80
+Code   : let d = match load_cell_data(&mut data, 0, index, source) {
+
+Source : scripts\contracts\owned_owner\src\entry.rs
+Line   : 81
+Code   : Ok(OWNED_DISTANCE_SIZE) | Err(SysError::LengthNotEnough(_)) => i32::from_le_bytes(data),
+
+
+

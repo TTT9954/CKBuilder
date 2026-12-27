@@ -1,0 +1,35 @@
+﻿
+01-ickb-architecture\source\README.md:3:## How iCKB Works
+01-ickb-architecture\source\README.md:23:## Problem
+01-ickb-architecture\source\README.md:27:## Untapped Potential
+01-ickb-architecture\source\README.md:31:## Enter iCKB
+01-ickb-architecture\source\README.md:43:## iCKB/CKB Exchange Rate Idea
+01-ickb-architecture\source\README.md:49:## Standard Deposit
+01-ickb-architecture\source\README.md:71:## iCKB/CKB Exchange Rate Calculation
+01-ickb-architecture\source\README.md:100:## Deposit
+01-ickb-architecture\source\README.md:109:## Deposit Phase 1
+01-ickb-architecture\source\README.md:173:## Deposit Phase 2
+01-ickb-architecture\source\README.md:228:## Withdrawal
+01-ickb-architecture\source\README.md:266:## Ancillary Scripts
+01-ickb-architecture\source\README.md:293:## Owned Owner Script
+01-ickb-architecture\source\README.md:307:### Mint Owned Owner
+01-ickb-architecture\source\README.md:359:### Melt Owned Owner
+01-ickb-architecture\source\README.md:393:## Limit Order Script
+01-ickb-architecture\source\README.md:454:### Mint Limit Order
+01-ickb-architecture\source\README.md:503:### Match Limit Order
+01-ickb-architecture\source\README.md:553:### Melt Limit Order
+01-ickb-architecture\source\README.md:590:## Exit Under Low Liquidity
+01-ickb-architecture\source\README.md:611:## Unsigned Lock Witnesses Malleability
+01-ickb-architecture\source\README.md:619:## Confusion Attack on Limit Order
+01-ickb-architecture\source\README.md:625:### Directional LO Heuristic
+01-ickb-architecture\source\README.md:631:### Implementation
+01-ickb-architecture\source\README.md:648:## Audit
+01-ickb-architecture\source\README.md:658:## Non-Upgradable Deployment
+01-ickb-architecture\source\README.md:675:### Mainnet Deployment
+01-ickb-architecture\source\README.md:685:#### iCKB xUDT Mainnet
+01-ickb-architecture\source\README.md:698:### Testnet Deployment
+01-ickb-architecture\source\README.md:708:#### iCKB xUDT Testnet
+01-ickb-architecture\source\README.md:721:## Useful Resources
+01-ickb-architecture\source\README.md:734:## Licensing
+
+

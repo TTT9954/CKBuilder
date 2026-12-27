@@ -1,0 +1,96 @@
+﻿
+
+File : ickb_logic.rs
+Line : 25
+Code : fn mint(env: &Env, receipt: Cell, minted: u128, funded: bool) -> TxSpec {
+
+File : ickb_logic.rs
+Line : 31
+Code : fn mint_at(env: &Env, receipt: Cell, header: &HeaderView, minted: u128, funded: bool) -> TxSpec {
+
+File : ickb_logic.rs
+Line : 40
+Code : fn request(deposit: &Cell, lock: &Script, number: u64) -> Cell {
+
+File : limit_order.rs
+Line : 20
+Code : fn order(&self, capacity: u64, data: Bytes) -> Cell {
+
+File : limit_order.rs
+Line : 25
+Code : fn order_unused(&self, unused: u64, data: Bytes) -> Cell {
+
+File : limit_order.rs
+Line : 32
+Code : fn udt_to_ckb(udt: u128, ckb_min_match_log: u8) -> Bytes {
+
+File : limit_order.rs
+Line : 38
+Code : fn udt_to_ckb_step(env: &Env, paid: u64, (udt_in, udt_out): (u128, u128), ckb_min_match_log: u8) -> TxSpec {
+
+File : limit_order.rs
+Line : 54
+Code : fn live(context: &Context, out_point: OutPoint) -> In {
+
+File : owned_owner.rs
+Line : 19
+Code : fn deposit_header(number: u64) -> HeaderView {
+
+File : owned_owner.rs
+Line : 24
+Code : fn withdraw_header(number: u64) -> HeaderView {
+
+File : owned_owner.rs
+Line : 32
+Code : fn owned(env: &Env, capacity: u64, deposit_number: u64) -> Cell {
+
+File : owned_owner.rs
+Line : 40
+Code : fn at(cell: Cell, tx_hash: &Byte32, index: usize) -> In {
+
+File : owned_owner.rs
+Line : 47
+Code : fn claim(request: In, withdraw_header: &HeaderView, since: u64, deposit_index: u64) -> In {
+
+File : owned_owner.rs
+Line : 52
+Code : fn claim_capacity(request: &Cell) -> u64 {
+
+File : owned_owner.rs
+Line : 59
+Code : fn withdrawals(env: &Env, amounts: &[u64]) -> TxSpec {
+
+File : owned_owner.rs
+Line : 73
+Code : fn withdrawal(env: &Env, owner_lock: &Script) -> TxSpec {
+
+File : owned_owner.rs
+Line : 83
+Code : fn melt(env: &Env, tx_byte: u8, owner: Cell) -> TxSpec {
+
+File : protocol_vectors.rs
+Line : 12
+Code : #[test]
+
+File : protocol_vectors.rs
+Line : 13
+Code : fn vector_copies_still_match_the_contract_sources() {
+
+File : protocol_vectors.rs
+Line : 18
+Code : #[test]
+
+File : protocol_vectors.rs
+Line : 19
+Code : fn every_deposit_vector_mints_exactly_its_expected_ickb() {
+
+File : protocol_vectors.rs
+Line : 48
+Code : #[test]
+
+File : protocol_vectors.rs
+Line : 49
+Code : fn every_limit_order_vector_gets_the_verdict_of_the_copied_validate() {
+
+
+

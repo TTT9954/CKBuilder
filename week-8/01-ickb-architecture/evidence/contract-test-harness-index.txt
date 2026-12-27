@@ -1,0 +1,3272 @@
+﻿
+
+File : fuzz.rs
+Line : 122
+Code : fn run_case(case_seed: u64, stats: Option<&mut Stats>) -> Result<(), String> {
+
+File : fuzz.rs
+Line : 183
+Code : fn error_class(env: &Env, spec: &TxSpec, err: &str) -> String {
+
+File : fuzz.rs
+Line : 204
+Code : fn env_u64(name: &str) -> Option<u64> {
+
+File : fuzz.rs
+Line : 215
+Code : #[test]
+
+File : fuzz.rs
+Line : 216
+Code : fn fuzz_accepted_transactions_keep_protocol_invariants() {
+
+File : fuzz.rs
+Line : 256
+Code : assert!(base > 0 && rejected > 0, "segment {kind}: {base} unmutated accepted, {rejected} mutated rejected");
+
+File : fuzz.rs
+Line : 258
+Code : assert!(stats.kinds.values().any(|[_, accepted, _]| *accepted > 0), "no mutated transaction was accepted");
+
+File : fuzz.rs
+Line : 262
+Code : fn describe(env: &Env, spec: &TxSpec) -> String {
+
+File : fuzz.rs
+Line : 298
+Code : fn script_name(env: &Env, s: &Script) -> String {
+
+File : helpers.rs
+Line : 7
+Code : fn read_u32_le(bytes: &[u8]) -> u32 {
+
+File : helpers.rs
+Line : 11
+Code : fn read_i32_le(bytes: &[u8]) -> i32 {
+
+File : helpers.rs
+Line : 15
+Code : fn read_u64_le(bytes: &[u8]) -> u64 {
+
+File : helpers.rs
+Line : 19
+Code : fn read_u128_le(bytes: &[u8]) -> u128 {
+
+File : helpers.rs
+Line : 24
+Code : #[test]
+
+File : helpers.rs
+Line : 25
+Code : fn receipt_data_encodes_quantity_then_amount_in_little_endian() {
+
+File : helpers.rs
+Line : 30
+Code : assert_eq!(data.len(), RECEIPT_DATA_LEN);
+
+File : helpers.rs
+Line : 31
+Code : assert_eq!(read_u32_le(&data[..4]), quantity);
+
+File : helpers.rs
+Line : 32
+Code : assert_eq!(read_u64_le(&data[4..]), amount);
+
+File : helpers.rs
+Line : 35
+Code : #[test]
+
+File : helpers.rs
+Line : 36
+Code : fn receipt_data_with_trailing_bytes_preserves_the_receipt_prefix() {
+
+File : helpers.rs
+Line : 41
+Code : assert_eq!(data.len(), RECEIPT_DATA_LEN + trailing.len());
+
+File : helpers.rs
+Line : 42
+Code : assert_eq!(&data[..RECEIPT_DATA_LEN], prefix.as_ref());
+
+File : helpers.rs
+Line : 43
+Code : assert_eq!(&data[RECEIPT_DATA_LEN..], trailing);
+
+File : helpers.rs
+Line : 46
+Code : #[test]
+
+File : helpers.rs
+Line : 47
+Code : fn truncated_bytes_keeps_only_the_requested_prefix() {
+
+File : helpers.rs
+Line : 50
+Code : assert_eq!(truncated_bytes(data, 3), Bytes::from(vec![1, 2, 3]));
+
+File : helpers.rs
+Line : 53
+Code : #[test]
+
+File : helpers.rs
+Line : 54
+Code : fn udt_data_encodes_a_full_u128_in_little_endian() {
+
+File : helpers.rs
+Line : 58
+Code : assert_eq!(data.len(), 16);
+
+File : helpers.rs
+Line : 59
+Code : assert_eq!(read_u128_le(&data), amount);
+
+File : helpers.rs
+Line : 62
+Code : #[test]
+
+File : helpers.rs
+Line : 63
+Code : fn xudt_args_append_the_owner_mode_flags_after_the_script_hash() {
+
+File : helpers.rs
+Line : 68
+Code : assert_eq!(args.len(), 36);
+
+File : helpers.rs
+Line : 69
+Code : assert_eq!(&args[..32], ickb_logic.calc_script_hash().as_slice());
+
+File : helpers.rs
+Line : 70
+Code : assert_eq!(&args[32..], [0, 0, 0, 128]);
+
+File : helpers.rs
+Line : 73
+Code : #[test]
+
+File : helpers.rs
+Line : 74
+Code : fn order_data_mint_uses_zeroed_master_tx_hash_and_signed_distance() {
+
+File : helpers.rs
+Line : 77
+Code : assert_eq!(data.len(), ORDER_DATA_LEN);
+
+File : helpers.rs
+Line : 78
+Code : assert_eq!(read_u128_le(&data[..16]), 9);
+
+File : helpers.rs
+Line : 79
+Code : assert_eq!(read_u32_le(&data[16..20]), 0);
+
+File : helpers.rs
+Line : 80
+Code : assert_eq!(&data[20..52], [0u8; 32]);
+
+File : helpers.rs
+Line : 81
+Code : assert_eq!(read_i32_le(&data[52..56]), -5);
+
+File : helpers.rs
+Line : 82
+Code : assert_eq!(read_u64_le(&data[56..64]), 2);
+
+File : helpers.rs
+Line : 83
+Code : assert_eq!(read_u64_le(&data[64..72]), 3);
+
+File : helpers.rs
+Line : 84
+Code : assert_eq!(read_u64_le(&data[72..80]), 0);
+
+File : helpers.rs
+Line : 85
+Code : assert_eq!(read_u64_le(&data[80..88]), 0);
+
+File : helpers.rs
+Line : 86
+Code : assert_eq!(data[88], 0);
+
+File : helpers.rs
+Line : 89
+Code : #[test]
+
+File : helpers.rs
+Line : 90
+Code : fn order_data_match_embeds_the_master_out_point() {
+
+File : helpers.rs
+Line : 95
+Code : assert_eq!(data.len(), ORDER_DATA_LEN);
+
+File : helpers.rs
+Line : 96
+Code : assert_eq!(read_u128_le(&data[..16]), 13);
+
+File : helpers.rs
+Line : 97
+Code : assert_eq!(read_u32_le(&data[16..20]), 1);
+
+File : helpers.rs
+Line : 98
+Code : assert_eq!(&data[20..52], tx_hash.as_slice());
+
+File : helpers.rs
+Line : 99
+Code : assert_eq!(read_u32_le(&data[52..56]), 11);
+
+File : helpers.rs
+Line : 100
+Code : assert_eq!(read_u64_le(&data[56..64]), 5);
+
+File : helpers.rs
+Line : 101
+Code : assert_eq!(read_u64_le(&data[64..72]), 8);
+
+File : helpers.rs
+Line : 102
+Code : assert_eq!(read_u64_le(&data[72..80]), 0);
+
+File : helpers.rs
+Line : 103
+Code : assert_eq!(read_u64_le(&data[80..88]), 0);
+
+File : helpers.rs
+Line : 104
+Code : assert_eq!(data[88], 0);
+
+File : helpers.rs
+Line : 107
+Code : #[test]
+
+File : helpers.rs
+Line : 108
+Code : fn order_data_custom_preserves_each_field_in_order() {
+
+File : helpers.rs
+Line : 121
+Code : assert_eq!(data.len(), ORDER_DATA_LEN);
+
+File : helpers.rs
+Line : 122
+Code : assert_eq!(read_u128_le(&data[..16]), 0x0102_0304_0506_0708_1112_1314_1516_1718);
+
+File : helpers.rs
+Line : 123
+Code : assert_eq!(read_u32_le(&data[16..20]), 2);
+
+File : helpers.rs
+Line : 124
+Code : assert_eq!(&data[20..52], tx_hash);
+
+File : helpers.rs
+Line : 125
+Code : assert_eq!(&data[52..56], index_or_distance);
+
+File : helpers.rs
+Line : 126
+Code : assert_eq!(read_u64_le(&data[56..64]), 3);
+
+File : helpers.rs
+Line : 127
+Code : assert_eq!(read_u64_le(&data[64..72]), 5);
+
+File : helpers.rs
+Line : 128
+Code : assert_eq!(read_u64_le(&data[72..80]), 7);
+
+File : helpers.rs
+Line : 129
+Code : assert_eq!(read_u64_le(&data[80..88]), 11);
+
+File : helpers.rs
+Line : 130
+Code : assert_eq!(data[88], 13);
+
+File : helpers.rs
+Line : 133
+Code : #[test]
+
+File : helpers.rs
+Line : 134
+Code : fn xudt_owner_script_witness_uses_expected_table_layout() {
+
+File : helpers.rs
+Line : 143
+Code : assert_eq!(read_u32_le(&witness[..4]) as usize, witness.len());
+
+File : helpers.rs
+Line : 144
+Code : assert_eq!(read_u32_le(&witness[4..8]), 20);
+
+File : helpers.rs
+Line : 145
+Code : assert_eq!(read_u32_le(&witness[8..12]) as usize, 20 + owner_script_bytes.len());
+
+File : helpers.rs
+Line : 146
+Code : assert_eq!(read_u32_le(&witness[12..16]), read_u32_le(&witness[8..12]));
+
+File : helpers.rs
+Line : 147
+Code : assert_eq!(read_u32_le(&witness[16..20]), read_u32_le(&witness[12..16]));
+
+File : helpers.rs
+Line : 148
+Code : assert_eq!(&witness[20..20 + owner_script_bytes.len()], owner_script_bytes.as_ref());
+
+File : helpers.rs
+Line : 149
+Code : assert_eq!(&witness[witness.len() - 4..], [4u8, 0, 0, 0]);
+
+File : helpers.rs
+Line : 152
+Code : #[test]
+
+File : helpers.rs
+Line : 153
+Code : fn witness_with_input_type_sets_only_input_type_bytes() {
+
+File : helpers.rs
+Line : 160
+Code : assert_eq!(encoded_input_type, Some(input_type));
+
+File : helpers.rs
+Line : 161
+Code : assert_eq!(encoded_output_type, None);
+
+File : helpers.rs
+Line : 162
+Code : assert!(witness.lock().to_opt().is_none());
+
+File : helpers.rs
+Line : 165
+Code : #[test]
+
+File : helpers.rs
+Line : 166
+Code : fn witness_with_output_type_sets_only_output_type_bytes() {
+
+File : helpers.rs
+Line : 173
+Code : assert_eq!(encoded_input_type, None);
+
+File : helpers.rs
+Line : 174
+Code : assert_eq!(encoded_output_type, Some(output_type));
+
+File : helpers.rs
+Line : 175
+Code : assert!(witness.lock().to_opt().is_none());
+
+File : helpers.rs
+Line : 178
+Code : #[test]
+
+File : helpers.rs
+Line : 179
+Code : fn header_dep_index_witness_encodes_the_index_as_input_type_bytes() {
+
+File : helpers.rs
+Line : 186
+Code : assert_eq!(encoded_input_type, Some(Bytes::from(index.to_le_bytes().to_vec())));
+
+File : helpers.rs
+Line : 187
+Code : assert_eq!(read_u64_le(encoded_input_type.as_ref().expect("input type bytes").as_ref()), index);
+
+File : helpers.rs
+Line : 188
+Code : assert_eq!(encoded_output_type, None);
+
+File : helpers.rs
+Line : 189
+Code : assert!(witness.lock().to_opt().is_none());
+
+File : helpers.rs
+Line : 192
+Code : #[test]
+
+File : helpers.rs
+Line : 193
+Code : fn empty_witness_has_no_lock_or_type_fields() {
+
+File : helpers.rs
+Line : 196
+Code : assert!(witness.lock().to_opt().is_none());
+
+File : helpers.rs
+Line : 197
+Code : assert!(witness.input_type().to_opt().is_none());
+
+File : helpers.rs
+Line : 198
+Code : assert!(witness.output_type().to_opt().is_none());
+
+File : helpers.rs
+Line : 201
+Code : #[test]
+
+File : helpers.rs
+Line : 202
+Code : fn owner_distance_data_with_trailing_bytes_preserves_the_distance_prefix() {
+
+File : helpers.rs
+Line : 208
+Code : assert_eq!(data.len(), 4 + trailing.len());
+
+File : helpers.rs
+Line : 209
+Code : assert_eq!(&data[..4], prefix.as_ref());
+
+File : helpers.rs
+Line : 210
+Code : assert_eq!(read_i32_le(&data[..4]), distance);
+
+File : helpers.rs
+Line : 211
+Code : assert_eq!(&data[4..], trailing);
+
+File : ickb_logic.rs
+Line : 25
+Code : fn mint(env: &Env, receipt: Cell, minted: u128, funded: bool) -> TxSpec {
+
+File : ickb_logic.rs
+Line : 31
+Code : fn mint_at(env: &Env, receipt: Cell, header: &HeaderView, minted: u128, funded: bool) -> TxSpec {
+
+File : ickb_logic.rs
+Line : 40
+Code : fn request(deposit: &Cell, lock: &Script, number: u64) -> Cell {
+
+File : limit_order.rs
+Line : 20
+Code : fn order(&self, capacity: u64, data: Bytes) -> Cell {
+
+File : limit_order.rs
+Line : 25
+Code : fn order_unused(&self, unused: u64, data: Bytes) -> Cell {
+
+File : limit_order.rs
+Line : 32
+Code : fn udt_to_ckb(udt: u128, ckb_min_match_log: u8) -> Bytes {
+
+File : limit_order.rs
+Line : 38
+Code : fn udt_to_ckb_step(env: &Env, paid: u64, (udt_in, udt_out): (u128, u128), ckb_min_match_log: u8) -> TxSpec {
+
+File : limit_order.rs
+Line : 54
+Code : fn live(context: &Context, out_point: OutPoint) -> In {
+
+File : owned_owner.rs
+Line : 19
+Code : fn deposit_header(number: u64) -> HeaderView {
+
+File : owned_owner.rs
+Line : 24
+Code : fn withdraw_header(number: u64) -> HeaderView {
+
+File : owned_owner.rs
+Line : 32
+Code : fn owned(env: &Env, capacity: u64, deposit_number: u64) -> Cell {
+
+File : owned_owner.rs
+Line : 40
+Code : fn at(cell: Cell, tx_hash: &Byte32, index: usize) -> In {
+
+File : owned_owner.rs
+Line : 47
+Code : fn claim(request: In, withdraw_header: &HeaderView, since: u64, deposit_index: u64) -> In {
+
+File : owned_owner.rs
+Line : 52
+Code : fn claim_capacity(request: &Cell) -> u64 {
+
+File : owned_owner.rs
+Line : 59
+Code : fn withdrawals(env: &Env, amounts: &[u64]) -> TxSpec {
+
+File : owned_owner.rs
+Line : 73
+Code : fn withdrawal(env: &Env, owner_lock: &Script) -> TxSpec {
+
+File : owned_owner.rs
+Line : 83
+Code : fn melt(env: &Env, tx_byte: u8, owner: Cell) -> TxSpec {
+
+File : protocol_vectors.rs
+Line : 12
+Code : #[test]
+
+File : protocol_vectors.rs
+Line : 13
+Code : fn vector_copies_still_match_the_contract_sources() {
+
+File : protocol_vectors.rs
+Line : 18
+Code : #[test]
+
+File : protocol_vectors.rs
+Line : 19
+Code : fn every_deposit_vector_mints_exactly_its_expected_ickb() {
+
+File : protocol_vectors.rs
+Line : 41
+Code : assert_script_error(err, ERROR_AMOUNT_MISMATCH);
+
+File : protocol_vectors.rs
+Line : 48
+Code : #[test]
+
+File : protocol_vectors.rs
+Line : 49
+Code : fn every_limit_order_vector_gets_the_verdict_of_the_copied_validate() {
+
+File : protocol_vectors.rs
+Line : 106
+Code : assert_script_error(err, expected);
+
+File : protocol_vectors.rs
+Line : 110
+Code : assert_eq!(
+
+File : replay.rs
+Line : 16
+Code : fn live(capacity: &str, lock: &Script, type_: Option<&Script>, data: &str) -> Cell {
+
+File : replay.rs
+Line : 21
+Code : fn at(tx_hash: &str, index: u32, cell: Cell) -> In {
+
+File : replay.rs
+Line : 27
+Code : fn replay(context: &mut Context, spec: &TxSpec, witnesses: Vec<Bytes>) -> TransactionView {
+
+File : replay_helpers.rs
+Line : 123
+Code : #[test]
+
+File : replay_helpers.rs
+Line : 124
+Code : fn hex_parsers_accept_expected_fixture_shapes() {
+
+File : replay_helpers.rs
+Line : 125
+Code : assert_eq!(u64_from_hex("0x2a"), 42);
+
+File : replay_helpers.rs
+Line : 126
+Code : assert_eq!(bytes_from_hex("0x1234"), Bytes::from(vec![0x12, 0x34]));
+
+File : replay_helpers.rs
+Line : 127
+Code : assert_eq!(
+
+File : replay_helpers.rs
+Line : 134
+Code : #[test]
+
+File : replay_helpers.rs
+Line : 135
+Code : #[should_panic(expected = "hex prefix")]
+
+File : replay_helpers.rs
+Line : 136
+Code : fn hex_parsers_require_prefix() {
+
+File : replay_helpers.rs
+Line : 140
+Code : #[test]
+
+File : replay_helpers.rs
+Line : 141
+Code : #[should_panic]
+
+File : replay_helpers.rs
+Line : 142
+Code : fn bytes_from_hex_rejects_odd_length_payloads() {
+
+File : replay_helpers.rs
+Line : 146
+Code : #[test]
+
+File : replay_helpers.rs
+Line : 147
+Code : #[should_panic]
+
+File : replay_helpers.rs
+Line : 148
+Code : fn byte32_from_hex_rejects_wrong_width_payloads() {
+
+File : replay_helpers.rs
+Line : 154
+Code : #[test]
+
+File : replay_helpers.rs
+Line : 155
+Code : fn rpc_header_uses_parsed_values() {
+
+File : replay_helpers.rs
+Line : 162
+Code : assert_eq!(header.number(), 42);
+
+File : replay_helpers.rs
+Line : 163
+Code : assert_eq!(header.epoch().full_value(), 0x708057c0024e7);
+
+File : replay_helpers.rs
+Line : 164
+Code : assert_eq!(header.dao().as_slice(), [0x22; 32]);
+
+File : signing.rs
+Line : 31
+Code : assert!(
+
+File : signing.rs
+Line : 35
+Code : assert!(group_indices.last().expect("input group") < &inputs_len, "input group index out of bounds");
+
+File : signing.rs
+Line : 102
+Code : #[test]
+
+File : signing.rs
+Line : 103
+Code : fn sign_tx_by_input_group_covers_group_witnesses_and_trailing_extras_only() {
+
+File : signing.rs
+Line : 150
+Code : assert_eq!(signed_tx.witnesses().len(), original_tx.witnesses().len());
+
+File : signing.rs
+Line : 151
+Code : assert_eq!(signed_tx.witnesses().get(0), original_tx.witnesses().get(0));
+
+File : signing.rs
+Line : 152
+Code : assert_eq!(signed_tx.witnesses().get(3), original_tx.witnesses().get(3));
+
+File : signing.rs
+Line : 153
+Code : assert_eq!(signed_tx.witnesses().get(4), original_tx.witnesses().get(4));
+
+File : signing.rs
+Line : 157
+Code : assert_ne!(signed_tx.witnesses().get(1), original_tx.witnesses().get(1));
+
+File : signing.rs
+Line : 158
+Code : assert_eq!(original_target.input_type(), signed_target.input_type());
+
+File : signing.rs
+Line : 159
+Code : assert_eq!(original_target.output_type(), signed_target.output_type());
+
+File : signing.rs
+Line : 160
+Code : assert_eq!(signed_target.lock().to_opt().expect("signed lock").raw_data().len(), SIGNATURE_SIZE);
+
+File : signing.rs
+Line : 173
+Code : assert_ne!(changed_group_tx.witnesses().get(1), signed_tx.witnesses().get(1));
+
+File : signing.rs
+Line : 174
+Code : assert_eq!(changed_other_group_tx.witnesses().get(1), signed_tx.witnesses().get(1));
+
+File : signing.rs
+Line : 175
+Code : assert_ne!(changed_trailing_extra_tx.witnesses().get(1), signed_tx.witnesses().get(1));
+
+File : signing.rs
+Line : 178
+Code : #[test]
+
+File : signing.rs
+Line : 179
+Code : fn sign_tx_binds_the_full_witness_set() {
+
+File : signing.rs
+Line : 218
+Code : assert_eq!(signed_tx.witnesses().len(), 3);
+
+File : signing.rs
+Line : 219
+Code : assert_eq!(signed_tx.witnesses().get(1), signed_tx_again.witnesses().get(1));
+
+File : signing.rs
+Line : 220
+Code : assert_eq!(signed_tx.witnesses().get(2), signed_tx_again.witnesses().get(2));
+
+File : signing.rs
+Line : 221
+Code : assert_eq!(signed_tx.witnesses().get(0), signed_tx_again.witnesses().get(0));
+
+File : signing.rs
+Line : 222
+Code : assert_ne!(changed_trailing_tx.witnesses().get(0), signed_tx.witnesses().get(0));
+
+File : signing.rs
+Line : 223
+Code : assert_eq!(changed_trailing_tx.witnesses().get(1), signed_tx.witnesses().get(1));
+
+File : signing.rs
+Line : 226
+Code : #[test]
+
+File : signing.rs
+Line : 227
+Code : fn sign_tx_by_input_group_covers_trailing_extra_witnesses_for_later_groups() {
+
+File : signing.rs
+Line : 269
+Code : #[test]
+
+File : signing.rs
+Line : 270
+Code : fn sign_tx_by_input_indices_signs_a_noncontiguous_secp_group() {
+
+File : tx.rs
+Line : 211
+Code : fn from(cell: Cell) -> Self {
+
+File : tx.rs
+Line : 250
+Code : assert_script_error(self.verify(context).expect_err("the transaction should be rejected"), err_code);
+
+File : fuzz\exhaustive.rs
+Line : 63
+Code : fn group_hash(group: u8) -> Byte32 {
+
+File : fuzz\exhaustive.rs
+Line : 67
+Code : fn alphabet(env: &Env) -> Alphabet {
+
+File : fuzz\exhaustive.rs
+Line : 75
+Code : assert!(v_cap > SOFT_CAP && v_cap + 1 == u128::from(soft_cap_amount) * u128::from(GENESIS_AR) / u128::from(DEPOSIT_AR));
+
+File : fuzz\exhaustive.rs
+Line : 213
+Code : fn sequences(n: usize, max: usize) -> u64 {
+
+File : fuzz\exhaustive.rs
+Line : 218
+Code : fn sequence(mut index: u64, n: usize, max: usize) -> Vec<usize> {
+
+File : fuzz\exhaustive.rs
+Line : 234
+Code : fn spec(a: &Alphabet, ins: &[usize], outs: &[usize]) -> TxSpec {
+
+File : fuzz\exhaustive.rs
+Line : 288
+Code : fn new() -> Self {
+
+File : fuzz\exhaustive.rs
+Line : 297
+Code : fn run(&mut self, ins: &[usize], outs: &[usize], (max_in, max_out, max_cells): (usize, usize, usize), (shard, shards): (u64, u64)) -> Summary {
+
+File : fuzz\exhaustive.rs
+Line : 315
+Code : fn case(&mut self, ins: &[usize], outs: &[usize], summary: &mut Summary) {
+
+File : fuzz\exhaustive.rs
+Line : 354
+Code : fn names(&self, ins: &[usize], outs: &[usize]) -> String {
+
+File : fuzz\exhaustive.rs
+Line : 360
+Code : fn input(&self, name: &str) -> usize {
+
+File : fuzz\exhaustive.rs
+Line : 364
+Code : fn output(&self, name: &str) -> usize {
+
+File : fuzz\exhaustive.rs
+Line : 369
+Code : fn print_summary(label: &str, s: &Summary) {
+
+File : fuzz\exhaustive.rs
+Line : 390
+Code : fn shard() -> (u64, u64) {
+
+File : fuzz\exhaustive.rs
+Line : 401
+Code : #[test]
+
+File : fuzz\exhaustive.rs
+Line : 403
+Code : fn exhaustive_small_scope_search_keeps_protocol_invariants() {
+
+File : fuzz\exhaustive.rs
+Line : 419
+Code : assert!(summary.violations.is_empty(), "{} accepted transactions break invariants", summary.violations.len());
+
+File : fuzz\exhaustive.rs
+Line : 425
+Code : #[test]
+
+File : fuzz\exhaustive.rs
+Line : 426
+Code : fn exhaustive_slice_still_accepts_and_rejects() {
+
+File : fuzz\exhaustive.rs
+Line : 432
+Code : assert!(summary.violations.is_empty(), "{:?}", summary.violations);
+
+File : fuzz\exhaustive.rs
+Line : 433
+Code : assert!(summary.accepted > 0 && !summary.rejected.is_empty(), "slice lost its accepted or rejected cases");
+
+File : fuzz\generate.rs
+Line : 56
+Code : fn ceil_div(a: u128, b: u128) -> u128 {
+
+File : fuzz\generate.rs
+Line : 61
+Code : fn out_point(&mut self) -> OutPoint {
+
+File : fuzz\generate.rs
+Line : 65
+Code : fn input(&mut self, cell: Cell) -> In {
+
+File : fuzz\generate.rs
+Line : 69
+Code : fn accumulated_rate(&mut self) -> u64 {
+
+File : fuzz\generate.rs
+Line : 77
+Code : fn header(&mut self, ar: u64) -> HeaderView {
+
+File : fuzz\generate.rs
+Line : 84
+Code : fn deposit_amount(&mut self, ar: u64) -> u64 {
+
+File : fuzz\generate.rs
+Line : 95
+Code : fn deposit_cell(&self, lock: &Script, amount: u64, data: Vec<u8>) -> Cell {
+
+File : fuzz\generate.rs
+Line : 100
+Code : fn udt_outputs(&mut self, total: u128) -> Vec<Out> {
+
+File : fuzz\generate.rs
+Line : 110
+Code : fn deposit(&mut self) -> Segment {
+
+File : fuzz\generate.rs
+Line : 132
+Code : fn mint(&mut self) -> Segment {
+
+File : fuzz\generate.rs
+Line : 151
+Code : fn withdraw(&mut self) -> Segment {
+
+File : fuzz\generate.rs
+Line : 177
+Code : fn claim(&mut self) -> Segment {
+
+File : fuzz\generate.rs
+Line : 219
+Code : fn dao_deposit(&mut self) -> Segment {
+
+File : fuzz\generate.rs
+Line : 226
+Code : fn order_info(&mut self) -> (Script, (u64, u64), (u64, u64), u8) {
+
+File : fuzz\generate.rs
+Line : 244
+Code : fn order_cell(&self, udt_type: &Script, capacity: u64, data: Vec<u8>) -> Cell {
+
+File : fuzz\generate.rs
+Line : 249
+Code : fn order_input(&mut self, udt_type: &Script, info: ((u64, u64), (u64, u64), u8), udt: u128, capacity: u64) -> (In, OutPoint) {
+
+File : fuzz\generate.rs
+Line : 274
+Code : fn order_mint(&mut self) -> Segment {
+
+File : fuzz\generate.rs
+Line : 294
+Code : fn order_match(&mut self) -> Segment {
+
+File : fuzz\generate.rs
+Line : 342
+Code : fn order_melt(&mut self) -> Segment {
+
+File : fuzz\generate.rs
+Line : 358
+Code : fn render(&mut self, segments: Vec<Segment>) -> TxSpec {
+
+File : fuzz\generate.rs
+Line : 425
+Code : fn plain_capacity(lock: &Script) -> u64 {
+
+File : fuzz\generate.rs
+Line : 430
+Code : fn write_order_info(data: &mut [u8], c2u: (u64, u64), u2c: (u64, u64), log: u8) {
+
+File : fuzz\liveness.rs
+Line : 19
+Code : assert!(spec.balance(), "the test built an unbalanceable transaction");
+
+File : fuzz\liveness.rs
+Line : 23
+Code : assert!(violations.is_empty(), "{violations:?}");
+
+File : fuzz\liveness.rs
+Line : 31
+Code : fn deposit(env: &Env, lock: &Script, amount: u64, data: Vec<u8>) -> Cell {
+
+File : fuzz\liveness.rs
+Line : 46
+Code : fn soft_cap(ar: u64) -> u64 {
+
+File : fuzz\liveness.rs
+Line : 51
+Code : fn filler_headers(count: u64) -> Vec<HeaderView> {
+
+File : fuzz\liveness.rs
+Line : 58
+Code : fn withdrawal(env: &Env, pairs: u32, fillers: u64) -> TxSpec {
+
+File : fuzz\liveness.rs
+Line : 100
+Code : #[test]
+
+File : fuzz\liveness.rs
+Line : 101
+Code : fn largest_withdrawal_and_its_claim_each_fit_one_block() {
+
+File : fuzz\liveness.rs
+Line : 111
+Code : #[test]
+
+File : fuzz\liveness.rs
+Line : 112
+Code : fn largest_withdrawal_with_deposits_at_inputs_32_to_63_fits_one_block() {
+
+File : fuzz\liveness.rs
+Line : 135
+Code : assert_eq!(spec.outputs.len(), 64);
+
+File : fuzz\liveness.rs
+Line : 142
+Code : #[test]
+
+File : fuzz\liveness.rs
+Line : 143
+Code : fn header_deps_past_index_255_block_neither_withdrawal_nor_claim() {
+
+File : fuzz\liveness.rs
+Line : 147
+Code : assert!(spec.header_deps.len() > 300);
+
+File : fuzz\liveness.rs
+Line : 154
+Code : #[test]
+
+File : fuzz\liveness.rs
+Line : 155
+Code : fn receipts_redeem_at_soft_cap_and_rate_edges() {
+
+File : fuzz\liveness.rs
+Line : 181
+Code : #[test]
+
+File : fuzz\liveness.rs
+Line : 182
+Code : fn deposits_withdraw_at_soft_cap_and_rate_edges() {
+
+File : fuzz\liveness.rs
+Line : 217
+Code : #[test]
+
+File : fuzz\liveness.rs
+Line : 218
+Code : fn fulfilled_and_dust_orders_melt_with_their_master() {
+
+File : fuzz\liveness.rs
+Line : 237
+Code : #[test]
+
+File : fuzz\liveness.rs
+Line : 238
+Code : fn order_remainder_below_the_minimum_match_can_be_filled_in_full() {
+
+File : fuzz\mainnet.rs
+Line : 22
+Code : fn hex32(s: &str) -> Byte32 {
+
+File : fuzz\mainnet.rs
+Line : 26
+Code : #[test]
+
+File : fuzz\mainnet.rs
+Line : 28
+Code : fn mainnet_transactions_keep_protocol_invariants() {
+
+File : fuzz\mainnet.rs
+Line : 42
+Code : assert_eq!(actual.map(|h| h.clone()).to_vec(), expected, "deployed script hashes differ from the chain's");
+
+File : fuzz\mainnet.rs
+Line : 55
+Code : assert_eq!(view.hash(), hex32(f[1]), "fixture transaction hash");
+
+File : fuzz\mainnet.rs
+Line : 81
+Code : assert!(replayed > 0, "no transactions in {path}");
+
+File : fuzz\mainnet.rs
+Line : 82
+Code : assert!(failures.is_empty(), "{} transactions fail the oracle, the node check or the scripts:\n{}", failures.len(), failures.join("\n"));
+
+File : fuzz\mutate.rs
+Line : 19
+Code : fn pick_cell(rng: &mut Rng, spec: &TxSpec) -> Option<(Side, usize)> {
+
+File : fuzz\mutate.rs
+Line : 30
+Code : fn cell_mut(spec: &mut TxSpec, at: (Side, usize)) -> &mut Cell {
+
+File : fuzz\mutate.rs
+Line : 37
+Code : fn name(at: (Side, usize)) -> String {
+
+File : fuzz\mutate.rs
+Line : 45
+Code : fn tweak(rng: &mut Rng, value: u128, width: usize) -> u128 {
+
+File : fuzz\mutate.rs
+Line : 63
+Code : fn fields(env: &Env, cell: &Cell) -> Vec<(usize, usize)> {
+
+File : fuzz\mutate.rs
+Line : 84
+Code : fn try_mutate(rng: &mut Rng, env: &Env, spec: &mut TxSpec) -> Option<String> {
+
+File : fuzz\mutate.rs
+Line : 355
+Code : fn pick_hash(s: &Script) -> Vec<u8> {
+
+File : fuzz\oracle.rs
+Line : 21
+Code : fn unused(&self) -> u64 {
+
+File : fuzz\oracle.rs
+Line : 31
+Code : fn capacity(&self) -> u128 {
+
+File : fuzz\oracle.rs
+Line : 36
+Code : fn is_type(&self, h: &Byte32) -> bool {
+
+File : fuzz\oracle.rs
+Line : 40
+Code : fn udt(&self) -> Option<u128> {
+
+File : fuzz\oracle.rs
+Line : 127
+Code : fn is_pool_deposit(h: &Hashes, c: &C) -> bool {
+
+File : fuzz\oracle.rs
+Line : 131
+Code : fn udt_total(h: &Hashes, cells: &[C], side: &str, v: &mut Vec<String>) -> u128 {
+
+File : fuzz\oracle.rs
+Line : 143
+Code : fn ickb_conservation(h: &Hashes, runs: bool, inputs: &[C], outputs: &[C], v: &mut Vec<String>) {
+
+File : fuzz\oracle.rs
+Line : 187
+Code : fn receipts_match_deposits(h: &Hashes, outputs: &[C], v: &mut Vec<String>) {
+
+File : fuzz\oracle.rs
+Line : 221
+Code : fn point_of(c: &C, index: usize, offset: i64) -> Point {
+
+File : fuzz\oracle.rs
+Line : 232
+Code : fn owned_owner_pairs(h: &Hashes, cells: &[C], side: &str, v: &mut Vec<String>) {
+
+File : fuzz\oracle.rs
+Line : 277
+Code : fn parse_order(c: &C, index: usize) -> Option<Order> {
+
+File : fuzz\oracle.rs
+Line : 325
+Code : fn limit_orders(h: &Hashes, inputs: &[C], outputs: &[C], v: &mut Vec<String>) {
+
+File : fuzz\oracle.rs
+Line : 365
+Code : fn continuation(i: usize, a: &Order, j: usize, b: &Order, v: &mut Vec<String>) {
+
+File : fuzz\oracle.rs
+Line : 397
+Code : fn value(o: &Order, ckb_mul: u128, udt_mul: u128) -> U256 {
+
+File : fuzz\oracle.rs
+Line : 403
+Code : #[test]
+
+File : fuzz\oracle.rs
+Line : 404
+Code : fn oracle_flags_one_break_per_invariant() {
+
+File : fuzz\oracle.rs
+Line : 440
+Code : assert!(!check_invariants(&context, &tx).is_empty(), "oracle missed: {name}");
+
+File : fuzz\reach.rs
+Line : 20
+Code : fn refuse(context: &mut Context, mut spec: TxSpec, err_code: i8) -> String {
+
+File : fuzz\reach.rs
+Line : 21
+Code : assert!(spec.balance(), "the test built an unbalanceable transaction");
+
+File : fuzz\reach.rs
+Line : 25
+Code : assert_script_error(err, err_code);
+
+File : fuzz\reach.rs
+Line : 30
+Code : fn funded(env: &Env, inputs: impl IntoIterator<Item = In>, outputs: impl IntoIterator<Item = Cell>) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 37
+Code : fn orders(n: u32) -> [Vec<u32>; 3] {
+
+File : fuzz\reach.rs
+Line : 47
+Code : fn twelve_keys(edge: u32) -> Vec<u32> {
+
+File : fuzz\reach.rs
+Line : 52
+Code : fn amount(key: u32) -> u64 {
+
+File : fuzz\reach.rs
+Line : 57
+Code : fn deposits(env: &Env, amounts: &[u64], receipts: &[(u32, u64)]) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 68
+Code : fn master_at(key: u32) -> OutPoint {
+
+File : fuzz\reach.rs
+Line : 72
+Code : fn mint_order(env: &Env, master_distance: i32) -> Cell {
+
+File : fuzz\reach.rs
+Line : 78
+Code : fn mint(env: &Env, n: u32) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 84
+Code : fn fill(env: &Env, keys: impl IntoIterator<Item = u32>) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 93
+Code : fn worst_order(n: u32) -> Vec<u32> {
+
+File : fuzz\reach.rs
+Line : 105
+Code : fn melt(env: &Env, keys: impl IntoIterator<Item = u32>) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 116
+Code : fn claim(env: &Env, keys: &[u32]) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 133
+Code : fn misdirected_claim(env: &Env, keys: &[u32], i: usize) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 142
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 143
+Code : fn a_full_map_node_splits_right_wherever_the_twelfth_key_lands() {
+
+File : fuzz\reach.rs
+Line : 171
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 172
+Code : fn receipts_of_many_distinct_amounts_match_their_deposits_exactly() {
+
+File : fuzz\reach.rs
+Line : 202
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 203
+Code : fn many_orders_mint_fill_and_melt_in_one_transaction() {
+
+File : fuzz\reach.rs
+Line : 232
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 233
+Code : fn many_withdrawal_requests_claim_in_one_transaction() {
+
+File : fuzz\reach.rs
+Line : 245
+Code : fn redeem(env: &Env, (quantity, amount): (u32, u64), ar: u64, udt_in: &[u128], udt_out: &[u128]) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 253
+Code : fn withdrawal(env: &Env, amount: u64, ar: u64, udt_in: &[u128], udt_out: &[u128]) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 264
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 265
+Code : fn sums_past_two_to_the_64_still_balance_exactly() {
+
+File : fuzz\reach.rs
+Line : 278
+Code : assert!(worth > max);
+
+File : fuzz\reach.rs
+Line : 286
+Code : assert!(priced > max);
+
+File : fuzz\reach.rs
+Line : 292
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 293
+Code : fn sums_past_two_to_the_128_stop_the_script() {
+
+File : fuzz\reach.rs
+Line : 308
+Code : fn with_args(script: &Script, args_len: usize) -> Script {
+
+File : fuzz\reach.rs
+Line : 315
+Code : fn each_script_runs(env: &Env) -> [TxSpec; 4] {
+
+File : fuzz\reach.rs
+Line : 325
+Code : fn with_output_lock(mut spec: TxSpec, lock: &Script) -> TxSpec {
+
+File : fuzz\reach.rs
+Line : 335
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 336
+Code : fn output_locks_up_to_256_kib_are_read() {
+
+File : fuzz\reach.rs
+Line : 351
+Code : assert!(err.contains(at), "{err}");
+
+File : fuzz\reach.rs
+Line : 358
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 359
+Code : fn own_code_with_args_is_refused_however_long_the_args() {
+
+File : fuzz\reach.rs
+Line : 377
+Code : fn edge_64(rng: &mut Rng) -> u64 {
+
+File : fuzz\reach.rs
+Line : 381
+Code : fn edge_128(rng: &mut Rng, max: u128) -> u128 {
+
+File : fuzz\reach.rs
+Line : 396
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 397
+Code : fn fills_at_the_limits_of_every_operand_are_priced_exactly() {
+
+File : fuzz\reach.rs
+Line : 453
+Code : assert!(spec.balance());
+
+File : fuzz\reach.rs
+Line : 457
+Code : assert_script_error(result.expect_err(&case), ERROR_LIMIT_ORDER_DECREASING_VALUE);
+
+File : fuzz\reach.rs
+Line : 460
+Code : assert_script_error(result.expect_err(&case), ERROR_LIMIT_ORDER_INSUFFICIENT_MATCH);
+
+File : fuzz\reach.rs
+Line : 469
+Code : assert!(accepted > 300 && rejected > 300, "accepted {accepted}, rejected {rejected}");
+
+File : fuzz\reach.rs
+Line : 497
+Code : fn trifecta(duo: u128, div: u128) -> (u128, u128, &'static str) {
+
+File : fuzz\reach.rs
+Line : 553
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 554
+Code : fn division_rows_take_the_branch_their_label_names() {
+
+File : fuzz\reach.rs
+Line : 557
+Code : assert_eq!(trifecta(duo, div), (duo / div, duo % div, label), "({amount}, {ar})");
+
+File : fuzz\reach.rs
+Line : 564
+Code : assert_eq!((quo, rem), (duo / div, duo % div), "({duo}, {div}) on {branch}");
+
+File : fuzz\reach.rs
+Line : 570
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 571
+Code : fn conversion_division_is_exact_on_every_branch() {
+
+File : fuzz\reach.rs
+Line : 589
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 590
+Code : fn orders_fit_one_transaction_up_to_329_in_the_worst_order_found() {
+
+File : fuzz\reach.rs
+Line : 594
+Code : assert!(commit(&mut context, spec) < POOL_CYCLES);
+
+File : fuzz\reach.rs
+Line : 601
+Code : assert!(commit(&mut context, spec) < POOL_CYCLES);
+
+File : fuzz\reach.rs
+Line : 607
+Code : assert!(commit(&mut context, melt(&env, scattered)) < POOL_CYCLES);
+
+File : fuzz\reach.rs
+Line : 613
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 614
+Code : fn five_hundred_claims_fit_the_pool_cycle_limit() {
+
+File : fuzz\reach.rs
+Line : 618
+Code : assert!(commit(&mut context, claim(&env, &keys)) < POOL_CYCLES);
+
+File : fuzz\reach.rs
+Line : 624
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 625
+Code : fn owned_owner_holds_2627_pairing_keys_in_the_worst_order_found() {
+
+File : fuzz\reach.rs
+Line : 638
+Code : #[test]
+
+File : fuzz\reach.rs
+Line : 639
+Code : fn ickb_logic_holds_a_block_of_distinct_receipt_amounts() {
+
+File : ickb_logic\creation_blind_spots.rs
+Line : 5
+Code : fn create_then_spend(env: &Env, stranded: Cell) -> (TxSpec, TxSpec) {
+
+File : ickb_logic\creation_blind_spots.rs
+Line : 12
+Code : #[test]
+
+File : ickb_logic\creation_blind_spots.rs
+Line : 13
+Code : fn lock_only_ickb_logic_non_dao_output_can_be_created() {
+
+File : ickb_logic\creation_blind_spots.rs
+Line : 23
+Code : #[test]
+
+File : ickb_logic\creation_blind_spots.rs
+Line : 24
+Code : fn non_empty_args_ickb_logic_lock_output_can_be_created_but_not_spent() {
+
+File : ickb_logic\creation_blind_spots.rs
+Line : 35
+Code : #[test]
+
+File : ickb_logic\creation_blind_spots.rs
+Line : 36
+Code : fn withdrawal_request_locked_by_ickb_logic_is_script_misuse() {
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 4
+Code : fn claim_with_witness(context: &mut Context, witness: Bytes) -> TxSpec {
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 23
+Code : #[test]
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 24
+Code : fn dao_phase2_with_65_outputs_hits_the_upstream_batch_limit() {
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 73
+Code : #[test]
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 74
+Code : fn dao_phase2_with_64_outputs_from_64_distinct_headers_passes() {
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 82
+Code : #[test]
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 83
+Code : fn dao_phase2_rejects_header_dep_index_witness_in_output_type() {
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 88
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "InvalidDaoFormat").unwrap_err(), -11);
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 92
+Code : #[test]
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 93
+Code : fn dao_phase2_rejects_short_header_dep_index_witness_in_input_type() {
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 98
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "InvalidDaoFormat").unwrap_err(), -11);
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 102
+Code : #[test]
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 103
+Code : fn dao_phase2_rejects_misbound_deposit_header_index_in_large_batch() {
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 106
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "InvalidOutPoint").unwrap_err(), ERROR_DAO_INVALID_WITHDRAW_BLOCK);
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 110
+Code : #[test]
+
+File : ickb_logic\dao_phase2_batching.rs
+Line : 111
+Code : fn dao_phase2_with_two_distinct_deposit_headers_passes() {
+
+File : ickb_logic\deposit_bounds.rs
+Line : 4
+Code : fn deposit_with_receipt(context: &mut Context, amount: u64) -> TxSpec {
+
+File : ickb_logic\deposit_bounds.rs
+Line : 14
+Code : #[test]
+
+File : ickb_logic\deposit_bounds.rs
+Line : 15
+Code : fn deposit_below_minimum_is_rejected() {
+
+File : ickb_logic\deposit_bounds.rs
+Line : 22
+Code : #[test]
+
+File : ickb_logic\deposit_bounds.rs
+Line : 23
+Code : fn deposit_at_minimum_is_accepted() {
+
+File : ickb_logic\deposit_bounds.rs
+Line : 30
+Code : #[test]
+
+File : ickb_logic\deposit_bounds.rs
+Line : 31
+Code : fn deposit_above_maximum_is_rejected() {
+
+File : ickb_logic\deposit_bounds.rs
+Line : 38
+Code : #[test]
+
+File : ickb_logic\deposit_bounds.rs
+Line : 39
+Code : fn deposit_at_maximum_is_accepted() {
+
+File : ickb_logic\economic_precision.rs
+Line : 4
+Code : #[test]
+
+File : ickb_logic\economic_precision.rs
+Line : 5
+Code : fn reported_rounding_claim_is_blocked_by_actual_shannon_precision() {
+
+File : ickb_logic\economic_precision.rs
+Line : 15
+Code : assert!(exact_ickb_1152 > 1_000 * CKB as u128);
+
+File : ickb_logic\economic_precision.rs
+Line : 16
+Code : assert!(exact_ickb_1151 < exact_ickb_1152);
+
+File : ickb_logic\economic_precision.rs
+Line : 30
+Code : #[test]
+
+File : ickb_logic\economic_precision.rs
+Line : 31
+Code : fn non_genesis_ar_soft_cap_boundary_preserves_integer_operation_order() {
+
+File : ickb_logic\economic_precision.rs
+Line : 42
+Code : assert_eq!(normalized(shifted_boundary), soft_cap);
+
+File : ickb_logic\economic_precision.rs
+Line : 43
+Code : assert_eq!(normalized(shifted_boundary + 10), soft_cap + 9);
+
+File : ickb_logic\economic_precision.rs
+Line : 44
+Code : assert_eq!(normalized(shifted_boundary + 11), soft_cap + 10);
+
+File : ickb_logic\economic_precision.rs
+Line : 45
+Code : assert_eq!(soft_capped_ickb(shifted_boundary + 10, ar), soft_cap + 9);
+
+File : ickb_logic\economic_precision.rs
+Line : 46
+Code : assert_eq!(soft_capped_ickb(shifted_boundary + 11, ar), soft_cap + 9);
+
+File : ickb_logic\economic_precision.rs
+Line : 55
+Code : assert_script_error(result.unwrap_err(), ERROR_AMOUNT_MISMATCH);
+
+File : ickb_logic\economic_precision.rs
+Line : 66
+Code : #[test]
+
+File : ickb_logic\economic_precision.rs
+Line : 67
+Code : fn reported_rounding_withdrawal_claim_is_blocked_by_actual_shannon_precision() {
+
+File : ickb_logic\economic_precision.rs
+Line : 96
+Code : #[test]
+
+File : ickb_logic\economic_precision.rs
+Line : 97
+Code : fn withdrawal_burn_matches_later_protocol_value_within_one_shannon_across_header_and_soft_cap_cases() {
+
+File : ickb_logic\economic_precision.rs
+Line : 114
+Code : assert!(burned_ickb >= later_ickb_value);
+
+File : ickb_logic\economic_precision.rs
+Line : 115
+Code : assert!(
+
+File : ickb_logic\economic_precision.rs
+Line : 126
+Code : assert!(
+
+File : ickb_logic\economic_precision.rs
+Line : 130
+Code : assert!(
+
+File : ickb_logic\economic_precision.rs
+Line : 138
+Code : fn burn_and_claim(
+
+File : ickb_logic\economic_precision.rs
+Line : 183
+Code : #[test]
+
+File : ickb_logic\economic_precision.rs
+Line : 184
+Code : fn smaller_deposits_return_more_ckb_per_ickb_burned_by_their_occupied_capacity() {
+
+File : ickb_logic\economic_precision.rs
+Line : 206
+Code : assert!(u128::from(small_claim) * standard_burn > u128::from(standard_claim) * small_burn);
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 4
+Code : #[test]
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 5
+Code : fn mixed_flow_cannot_overmint_by_combining_new_deposit_with_phase2_receipt() {
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 24
+Code : #[test]
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 25
+Code : fn mixed_flow_cannot_overmint_when_deposit_phase1_phase2_and_withdrawal_share_one_tx() {
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 54
+Code : #[test]
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 55
+Code : fn all_three_scripts_can_compose_in_one_live_state_transition() {
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 104
+Code : #[test]
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 105
+Code : fn fresh_deposit_cannot_replace_a_withdrawn_deposit_at_its_index() {
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 135
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "The DAO output data at index 1").unwrap_err(), ERROR_DAO_INVALID_WITHDRAWING_CELL);
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 140
+Code : #[test]
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 141
+Code : fn same_block_receipt_and_deposit_mint_nothing_when_spent_together() {
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 166
+Code : assert_script_error(result.unwrap_err(), ERROR_AMOUNT_MISMATCH);
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 176
+Code : #[test]
+
+File : ickb_logic\mixed_flow_composition.rs
+Line : 177
+Code : fn receipt_typed_order_keeps_both_rules_through_a_match() {
+
+File : ickb_logic\multi_quantity_receipts.rs
+Line : 4
+Code : #[test]
+
+File : ickb_logic\multi_quantity_receipts.rs
+Line : 5
+Code : fn repeated_deposit_bucket_can_be_matched_by_one_multi_quantity_receipt() {
+
+File : ickb_logic\multi_quantity_receipts.rs
+Line : 18
+Code : #[test]
+
+File : ickb_logic\multi_quantity_receipts.rs
+Line : 19
+Code : fn multi_quantity_receipt_can_be_converted_in_phase2() {
+
+File : ickb_logic\phase2_headers.rs
+Line : 5
+Code : fn two_receipts(env: &Env) -> (Vec<In>, u128, [HeaderView; 2]) {
+
+File : ickb_logic\phase2_headers.rs
+Line : 16
+Code : #[test]
+
+File : ickb_logic\phase2_headers.rs
+Line : 17
+Code : fn phase2_conversion_without_receipt_header_dep_is_rejected() {
+
+File : ickb_logic\phase2_headers.rs
+Line : 26
+Code : #[test]
+
+File : ickb_logic\phase2_headers.rs
+Line : 27
+Code : fn phase2_conversion_with_two_receipts_from_distinct_headers_passes() {
+
+File : ickb_logic\phase2_headers.rs
+Line : 36
+Code : #[test]
+
+File : ickb_logic\phase2_headers.rs
+Line : 37
+Code : fn phase2_conversion_with_one_missing_receipt_header_dep_is_rejected() {
+
+File : ickb_logic\phase2_headers.rs
+Line : 46
+Code : #[test]
+
+File : ickb_logic\phase2_headers.rs
+Line : 47
+Code : fn phase2_conversion_with_zero_accumulated_rate_header_is_rejected() {
+
+File : ickb_logic\phase2_recipient_binding.rs
+Line : 4
+Code : #[test]
+
+File : ickb_logic\phase2_recipient_binding.rs
+Line : 5
+Code : fn weak_lock_receipt_can_reassign_phase2_mint_recipient() {
+
+File : ickb_logic\phase2_recipient_binding.rs
+Line : 17
+Code : #[test]
+
+File : ickb_logic\phase2_recipient_binding.rs
+Line : 18
+Code : fn sighash_lock_binds_phase2_mint_outputs_to_the_signed_transaction() {
+
+File : ickb_logic\phase2_recipient_binding.rs
+Line : 54
+Code : #[test]
+
+File : ickb_logic\phase2_recipient_binding.rs
+Line : 55
+Code : fn mixed_sighash_and_weak_receipts_bind_all_phase2_outputs_once_signed() {
+
+File : ickb_logic\phase2_recipient_binding.rs
+Line : 99
+Code : #[test]
+
+File : ickb_logic\phase2_recipient_binding.rs
+Line : 100
+Code : fn two_weak_receipts_can_reassign_combined_phase2_mint_recipient() {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 5
+Code : fn mint_beside(context: &mut Context, extra: u64, funded: bool, sibling: impl FnOnce(&mut Context, &Env) -> Cell) -> TxSpec {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 15
+Code : fn locked_by(lock: &Script, capacity: u64, data: Bytes) -> Cell {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 20
+Code : #[test]
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 21
+Code : fn unrelated_non_empty_args_output_lock_poisons_phase2() {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 28
+Code : #[test]
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 29
+Code : fn ickb_xudt_shaped_output_lock_poisons_phase2() {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 36
+Code : #[test]
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 37
+Code : fn dao_deposit_shaped_output_lock_poisons_phase2() {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 44
+Code : #[test]
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 45
+Code : fn foreign_xudt_output_lock_is_ignored() {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 55
+Code : #[test]
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 56
+Code : fn foreign_xudt_type_output_is_ignored() {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 66
+Code : #[test]
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 67
+Code : fn withdrawal_request_shaped_dao_output_lock_is_ignored() {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 74
+Code : #[test]
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 75
+Code : fn deposit_shaped_non_empty_args_output_poisons_phase2() {
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 82
+Code : #[test]
+
+File : ickb_logic\phase2_sibling_classification.rs
+Line : 83
+Code : fn non_empty_args_receipt_sibling_poisons_phase2() {
+
+File : ickb_logic\phase2_xudt_output_data.rs
+Line : 4
+Code : fn mint_holding(context: &mut Context, data: Vec<u8>) -> TxSpec {
+
+File : ickb_logic\phase2_xudt_output_data.rs
+Line : 13
+Code : #[test]
+
+File : ickb_logic\phase2_xudt_output_data.rs
+Line : 14
+Code : fn phase2_mint_accepts_xudt_data_with_trailing_bytes() {
+
+File : ickb_logic\phase2_xudt_output_data.rs
+Line : 23
+Code : #[test]
+
+File : ickb_logic\phase2_xudt_output_data.rs
+Line : 24
+Code : fn phase2_mint_rejects_short_xudt_output_data() {
+
+File : ickb_logic\phase2_xudt_output_data.rs
+Line : 31
+Code : #[test]
+
+File : ickb_logic\phase2_xudt_output_data.rs
+Line : 32
+Code : fn phase2_mint_rejects_zero_length_xudt_output_data() {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 4
+Code : fn create_receiptless(env: &Env, deposit: &Cell) -> TxSpec {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 9
+Code : fn output_of(tx: &TransactionView, index: u32, cell: Cell, header: &HeaderView) -> In {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 14
+Code : #[test]
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 15
+Code : fn receiptless_dao_shaped_output_is_accepted_as_deposit() {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 41
+Code : #[test]
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 42
+Code : fn receiptless_deposits_below_the_minimum_are_created_and_withdrawn_at_value() {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 75
+Code : assert_script_error(result.unwrap_err(), ERROR_AMOUNT_MISMATCH);
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 82
+Code : #[test]
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 83
+Code : fn split_receipt_against_receiptless_aggregate_mints_only_spread() {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 98
+Code : assert_eq!(delta, u128::from(10_000 * CKB));
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 121
+Code : #[test]
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 122
+Code : fn verified_receiptless_creation_spread_and_claim_trajectory() {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 186
+Code : #[test]
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 187
+Code : fn receiptless_aggregate_alone_cannot_mint_spread() {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 206
+Code : #[test]
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 207
+Code : fn oversized_receiptless_aggregate_realizes_larger_spread() {
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 218
+Code : assert_eq!(aggregate_amount, 2_000_000 * CKB);
+
+File : ickb_logic\receiptless_deposit_blind_spot.rs
+Line : 219
+Code : assert_eq!(delta, u128::from(190_000 * CKB));
+
+File : ickb_logic\receipt_encoding.rs
+Line : 4
+Code : fn receipt_holding(env: &Env, data: Bytes) -> Cell {
+
+File : ickb_logic\receipt_encoding.rs
+Line : 9
+Code : fn deposit_with_receipt_data(context: &mut Context, receipt: Bytes) -> TxSpec {
+
+File : ickb_logic\receipt_encoding.rs
+Line : 19
+Code : #[test]
+
+File : ickb_logic\receipt_encoding.rs
+Line : 20
+Code : fn receipt_trailing_bytes_do_not_change_creation_accounting() {
+
+File : ickb_logic\receipt_encoding.rs
+Line : 27
+Code : #[test]
+
+File : ickb_logic\receipt_encoding.rs
+Line : 28
+Code : fn receipt_trailing_bytes_do_not_change_phase2_conversion() {
+
+File : ickb_logic\receipt_encoding.rs
+Line : 37
+Code : #[test]
+
+File : ickb_logic\receipt_encoding.rs
+Line : 38
+Code : fn truncated_receipt_output_with_small_amount_is_rejected() {
+
+File : ickb_logic\receipt_encoding.rs
+Line : 45
+Code : #[test]
+
+File : ickb_logic\receipt_encoding.rs
+Line : 46
+Code : fn truncated_receipt_input_with_small_amount_is_rejected() {
+
+File : ickb_logic\receipt_matching.rs
+Line : 4
+Code : fn deposit_with_receipt(context: &mut Context, quantity: u32, amount: u64) -> TxSpec {
+
+File : ickb_logic\receipt_matching.rs
+Line : 14
+Code : #[test]
+
+File : ickb_logic\receipt_matching.rs
+Line : 15
+Code : fn zero_quantity_receipt_is_rejected() {
+
+File : ickb_logic\receipt_matching.rs
+Line : 21
+Code : #[test]
+
+File : ickb_logic\receipt_matching.rs
+Line : 22
+Code : fn forged_receipt_quantity_without_enough_deposits_is_rejected() {
+
+File : ickb_logic\receipt_matching.rs
+Line : 28
+Code : #[test]
+
+File : ickb_logic\receipt_matching.rs
+Line : 29
+Code : fn receipt_for_unmatched_deposit_amount_is_rejected() {
+
+File : ickb_logic\soft_cap.rs
+Line : 4
+Code : #[test]
+
+File : ickb_logic\soft_cap.rs
+Line : 5
+Code : fn phase2_mint_applies_soft_cap_discount_above_boundary() {
+
+File : ickb_logic\soft_cap.rs
+Line : 18
+Code : #[test]
+
+File : ickb_logic\soft_cap.rs
+Line : 19
+Code : fn phase2_mint_does_not_discount_at_soft_cap_boundary() {
+
+File : ickb_logic\soft_cap.rs
+Line : 24
+Code : assert_eq!(soft_capped_ickb(amount, GENESIS_AR), u128::from(amount));
+
+File : ickb_logic\soft_cap.rs
+Line : 32
+Code : #[test]
+
+File : ickb_logic\soft_cap.rs
+Line : 33
+Code : fn multi_quantity_phase2_mint_applies_soft_cap_per_deposit() {
+
+File : ickb_logic\soft_cap.rs
+Line : 44
+Code : assert!(exact > naive_aggregate);
+
+File : ickb_logic\soft_cap.rs
+Line : 53
+Code : #[test]
+
+File : ickb_logic\soft_cap.rs
+Line : 54
+Code : fn mixed_phase1_phase2_still_apply_soft_cap_per_receipt() {
+
+File : ickb_logic\soft_cap.rs
+Line : 67
+Code : assert!(exact > naive_aggregate);
+
+File : ickb_logic\xudt_amount_limits.rs
+Line : 4
+Code : #[test]
+
+File : ickb_logic\xudt_amount_limits.rs
+Line : 5
+Code : fn oversized_output_udt_amount_is_rejected() {
+
+File : ickb_logic\xudt_amount_limits.rs
+Line : 14
+Code : #[test]
+
+File : ickb_logic\xudt_amount_limits.rs
+Line : 15
+Code : fn xudt_amount_at_u64_max_boundary_is_allowed() {
+
+File : ickb_logic\xudt_amount_limits.rs
+Line : 26
+Code : #[test]
+
+File : ickb_logic\xudt_amount_limits.rs
+Line : 27
+Code : fn output_udt_amount_at_u64_max_is_allowed_while_ickb_logic_runs() {
+
+File : ickb_logic\xudt_owner_witness_fallback.rs
+Line : 4
+Code : #[test]
+
+File : ickb_logic\xudt_owner_witness_fallback.rs
+Line : 5
+Code : fn xudt_owner_script_output_witness_cannot_mint_without_live_owner_mode() {
+
+File : ickb_logic\xudt_owner_witness_fallback.rs
+Line : 18
+Code : #[test]
+
+File : ickb_logic\xudt_owner_witness_fallback.rs
+Line : 19
+Code : fn xudt_owner_script_input_witness_cannot_mint_without_live_owner_mode() {
+
+File : limit_order\crosswire_blockers.rs
+Line : 5
+Code : fn two_real_pairs(context: &mut Context, env: &Env) -> ((In, OutPoint), (In, OutPoint)) {
+
+File : limit_order\crosswire_blockers.rs
+Line : 16
+Code : fn continue_orders(env: &Env, orders: Vec<In>, outputs: Vec<(u64, Bytes)>) -> TxSpec {
+
+File : limit_order\crosswire_blockers.rs
+Line : 25
+Code : fn assert_crosswire_blocked(context: &mut Context, crosswire: &TxSpec) {
+
+File : limit_order\crosswire_blockers.rs
+Line : 27
+Code : assert_script_error_in(err, &[ERROR_LIMIT_ORDER_DECREASING_VALUE, ERROR_LIMIT_ORDER_INVALID_MATCH]);
+
+File : limit_order\crosswire_blockers.rs
+Line : 31
+Code : #[test]
+
+File : limit_order\crosswire_blockers.rs
+Line : 32
+Code : fn distinct_mint_capacities_block_master_crosswire() {
+
+File : limit_order\crosswire_blockers.rs
+Line : 48
+Code : #[test]
+
+File : limit_order\crosswire_blockers.rs
+Line : 49
+Code : fn distinct_match_progress_blocks_master_crosswire() {
+
+File : limit_order\crosswire_blockers.rs
+Line : 73
+Code : #[test]
+
+File : limit_order\crosswire_blockers.rs
+Line : 74
+Code : fn real_mint_and_match_orders_cannot_crosswire_masters() {
+
+File : limit_order\crosswire_blockers.rs
+Line : 95
+Code : #[test]
+
+File : limit_order\crosswire_blockers.rs
+Line : 96
+Code : fn different_info_mainnet_orders_cannot_crosswire_during_match() {
+
+File : limit_order\crosswire_live_match.rs
+Line : 4
+Code : #[test]
+
+File : limit_order\crosswire_live_match.rs
+Line : 5
+Code : fn cloned_live_orders_can_permute_without_stranding_either_master() {
+
+File : limit_order\crosswire_live_match.rs
+Line : 69
+Code : #[test]
+
+File : limit_order\crosswire_live_match.rs
+Line : 70
+Code : fn hybrid_fake_and_real_limit_order_match_keeps_real_master_on_real_metapoint() {
+
+File : limit_order\crosswire_mint_creation.rs
+Line : 4
+Code : #[test]
+
+File : limit_order\crosswire_mint_creation.rs
+Line : 5
+Code : fn mint_crosswire_swaps_order_masters() {
+
+File : limit_order\crosswire_mint_creation.rs
+Line : 40
+Code : #[test]
+
+File : limit_order\crosswire_mint_creation.rs
+Line : 41
+Code : fn sparse_far_distance_limit_order_crosswire_still_rebinds_master_assignment() {
+
+File : limit_order\crosswire_mint_creation.rs
+Line : 80
+Code : #[test]
+
+File : limit_order\crosswire_mint_creation.rs
+Line : 81
+Code : fn mint_pairs_each_order_with_exactly_one_master() {
+
+File : limit_order\fake_match_lineage.rs
+Line : 4
+Code : #[test]
+
+File : limit_order\fake_match_lineage.rs
+Line : 5
+Code : fn fake_match_lineage_can_keep_advancing_without_real_master() {
+
+File : limit_order\fake_match_lineage.rs
+Line : 23
+Code : #[test]
+
+File : limit_order\fake_match_lineage.rs
+Line : 24
+Code : fn foreign_token_fake_order_with_arbitrary_info_can_strand_real_order() {
+
+File : limit_order\fulfilled.rs
+Line : 4
+Code : #[test]
+
+File : limit_order\fulfilled.rs
+Line : 5
+Code : fn fulfilled_ckb_to_udt_shape_fails_as_invalid_match() {
+
+File : limit_order\fulfilled.rs
+Line : 18
+Code : #[test]
+
+File : limit_order\fulfilled.rs
+Line : 19
+Code : fn fulfilled_udt_to_ckb_shape_cannot_reach_guard_and_fails_as_invalid_match() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 4
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 5
+Code : fn non_empty_args_output_lock_can_be_created_but_not_spent() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 28
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 29
+Code : fn cell_using_limit_order_as_both_lock_and_type_is_rejected() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 41
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 42
+Code : fn lock_only_limit_order_with_invalid_data_can_be_created_but_not_spent() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 47
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 48
+Code : fn lock_only_limit_order_invalid_action_can_be_created_but_not_spent() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 56
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 57
+Code : fn lock_only_limit_order_nonzero_padding_can_be_created_but_not_spent() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 65
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 66
+Code : fn lock_only_limit_order_invalid_ratio_can_be_created_but_not_spent() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 74
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 75
+Code : fn lock_only_limit_order_invalid_ckb_min_match_log_can_be_created_but_not_spent() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 83
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 84
+Code : fn lock_only_limit_order_concave_ratio_can_be_created_but_not_spent() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 92
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 93
+Code : fn lock_only_limit_order_with_both_ratios_null_can_be_created_but_not_spent() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 101
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 102
+Code : fn lock_only_limit_order_missing_udt_type_returns_typed_error_at_valid_capacity() {
+
+File : limit_order\lock_only_shapes.rs
+Line : 125
+Code : #[test]
+
+File : limit_order\lock_only_shapes.rs
+Line : 126
+Code : fn lock_only_limit_order_with_trailing_bytes_can_be_created_but_hits_length_check_on_spend() {
+
+File : limit_order\master_admission.rs
+Line : 4
+Code : fn mint_then_melt(context: &mut Context, master_lock: &Script) -> TxSpec {
+
+File : limit_order\master_admission.rs
+Line : 21
+Code : #[test]
+
+File : limit_order\master_admission.rs
+Line : 22
+Code : fn mint_accepts_master_with_unspendable_foreign_lock() {
+
+File : limit_order\master_admission.rs
+Line : 29
+Code : #[test]
+
+File : limit_order\master_admission.rs
+Line : 30
+Code : fn mint_accepts_master_with_empty_args_ickb_logic_lock_and_strands_on_spend() {
+
+File : limit_order\match_progression.rs
+Line : 4
+Code : fn ckb_to_udt(udt: u128, udt_to_ckb: (u64, u64)) -> Bytes {
+
+File : limit_order\match_progression.rs
+Line : 10
+Code : fn match_step(env: &Env, (unused_in, udt_in): (u64, u128), (unused_out, udt_out): (u64, u128)) -> TxSpec {
+
+File : limit_order\match_progression.rs
+Line : 20
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 21
+Code : fn udt_to_ckb_match_passes() {
+
+File : limit_order\match_progression.rs
+Line : 30
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 31
+Code : fn udt_to_ckb_match_accepts_exact_minimum_partial_fill() {
+
+File : limit_order\match_progression.rs
+Line : 40
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 41
+Code : fn valid_match_ignores_foreign_typed_output() {
+
+File : limit_order\match_progression.rs
+Line : 54
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 55
+Code : fn ckb_to_udt_match_passes_with_both_ratios_present() {
+
+File : limit_order\match_progression.rs
+Line : 75
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 76
+Code : fn ckb_to_udt_match_accepts_exact_minimum_partial_fill() {
+
+File : limit_order\match_progression.rs
+Line : 89
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 90
+Code : fn udt_to_ckb_match_rejects_small_udt_delta_under_minimum() {
+
+File : limit_order\match_progression.rs
+Line : 97
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 98
+Code : fn udt_to_ckb_match_rejects_large_minimum_partial_fill() {
+
+File : limit_order\match_progression.rs
+Line : 105
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 106
+Code : fn match_rejects_invalid_direction_change() {
+
+File : limit_order\match_progression.rs
+Line : 114
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 115
+Code : fn match_rejects_unchanged_shape() {
+
+File : limit_order\match_progression.rs
+Line : 123
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 124
+Code : fn match_rejects_decreasing_value() {
+
+File : limit_order\match_progression.rs
+Line : 132
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 133
+Code : fn match_rejects_too_small_partial_fill() {
+
+File : limit_order\match_progression.rs
+Line : 145
+Code : #[test]
+
+File : limit_order\match_progression.rs
+Line : 146
+Code : fn ckb_to_udt_terminal_full_fill_passes_at_occupied_capacity() {
+
+File : limit_order\mint_shape_validation.rs
+Line : 4
+Code : fn mint_with_min_match_log(context: &mut Context, ckb_min_match_log: u8) -> TxSpec {
+
+File : limit_order\mint_shape_validation.rs
+Line : 16
+Code : #[test]
+
+File : limit_order\mint_shape_validation.rs
+Line : 17
+Code : fn mint_accepts_ckb_min_match_log_64() {
+
+File : limit_order\mint_shape_validation.rs
+Line : 25
+Code : #[test]
+
+File : limit_order\mint_shape_validation.rs
+Line : 26
+Code : fn mint_rejects_ckb_min_match_log_65() {
+
+File : limit_order\mint_shape_validation.rs
+Line : 32
+Code : #[test]
+
+File : limit_order\mint_shape_validation.rs
+Line : 33
+Code : fn two_master_outputs_fail_as_invalid_configuration_not_duplicate_master() {
+
+File : limit_order\phantom_lineage.rs
+Line : 4
+Code : fn phantom_order(env: &Env) -> In {
+
+File : limit_order\phantom_lineage.rs
+Line : 9
+Code : #[test]
+
+File : limit_order\phantom_lineage.rs
+Line : 10
+Code : fn phantom_mint_output_can_be_created() {
+
+File : limit_order\phantom_lineage.rs
+Line : 23
+Code : #[test]
+
+File : limit_order\phantom_lineage.rs
+Line : 24
+Code : fn phantom_mint_lineage_can_enter_match_without_real_master() {
+
+File : limit_order\phantom_lineage.rs
+Line : 39
+Code : #[test]
+
+File : limit_order\phantom_lineage.rs
+Line : 40
+Code : fn phantom_mint_lineage_cannot_rebind_to_an_arbitrary_fake_match_master() {
+
+File : limit_order\phantom_lineage.rs
+Line : 53
+Code : #[test]
+
+File : limit_order\phantom_lineage.rs
+Line : 54
+Code : fn phantom_limit_order_match_still_requires_same_order_info() {
+
+File : limit_order\phantom_lineage.rs
+Line : 68
+Code : #[test]
+
+File : limit_order\phantom_lineage.rs
+Line : 69
+Code : fn phantom_limit_order_cannot_be_melted_without_a_master_input() {
+
+File : limit_order\phantom_lineage.rs
+Line : 81
+Code : #[test]
+
+File : limit_order\phantom_lineage.rs
+Line : 82
+Code : fn phantom_limit_order_cannot_be_melted_with_an_unrelated_master() {
+
+File : limit_order\phantom_lineage.rs
+Line : 95
+Code : #[test]
+
+File : limit_order\phantom_lineage.rs
+Line : 96
+Code : fn lock_only_limit_order_output_can_be_created_with_match_order_data() {
+
+File : limit_order\poisoning.rs
+Line : 4
+Code : #[test]
+
+File : limit_order\poisoning.rs
+Line : 5
+Code : fn unrelated_non_empty_args_output_lock_poisons_match() {
+
+File : limit_order\poisoning.rs
+Line : 16
+Code : #[test]
+
+File : limit_order\poisoning.rs
+Line : 17
+Code : fn order_shaped_non_empty_args_output_poisons_match() {
+
+File : limit_order\poisoning.rs
+Line : 30
+Code : #[test]
+
+File : limit_order\poisoning.rs
+Line : 31
+Code : fn non_empty_args_master_sibling_poisons_match() {
+
+File : limit_order\real_lineage.rs
+Line : 5
+Code : fn continue_real_order(env: &Env, real_order: In, continued: u64, master: &OutPoint, ckb_to_udt: (u64, u64)) -> TxSpec {
+
+File : limit_order\real_lineage.rs
+Line : 14
+Code : #[test]
+
+File : limit_order\real_lineage.rs
+Line : 15
+Code : fn real_order_match_cannot_rewrite_master_outpoint_to_an_arbitrary_master() {
+
+File : limit_order\real_lineage.rs
+Line : 29
+Code : #[test]
+
+File : limit_order\real_lineage.rs
+Line : 30
+Code : fn real_limit_order_can_transition_from_mint_to_match_without_consuming_master() {
+
+File : limit_order\real_lineage.rs
+Line : 43
+Code : #[test]
+
+File : limit_order\real_lineage.rs
+Line : 44
+Code : fn real_limit_order_match_rejects_rewriting_order_info() {
+
+File : limit_order\remint.rs
+Line : 4
+Code : #[test]
+
+File : limit_order\remint.rs
+Line : 5
+Code : fn can_atomically_melt_and_remint_with_negative_distance_and_filler() {
+
+File : limit_order\same_master.rs
+Line : 4
+Code : #[test]
+
+File : limit_order\same_master.rs
+Line : 5
+Code : fn match_rejects_two_outputs_sharing_one_master() {
+
+File : limit_order\same_master.rs
+Line : 21
+Code : #[test]
+
+File : limit_order\same_master.rs
+Line : 22
+Code : fn same_master_collision_on_inputs_is_rejected() {
+
+File : limit_order\same_master.rs
+Line : 38
+Code : #[test]
+
+File : limit_order\same_master.rs
+Line : 39
+Code : fn duplicate_master_input_shape_is_blocked_before_script_invariants() {
+
+File : owned_owner\dao_crosswiring.rs
+Line : 5
+Code : fn crosswired(env: &Env, user1_lock: &Script, user2_lock: &Script, amount1: u64, amount2: u64) -> TxSpec {
+
+File : owned_owner\dao_crosswiring.rs
+Line : 15
+Code : #[test]
+
+File : owned_owner\dao_crosswiring.rs
+Line : 16
+Code : fn crosswired_batch_is_blocked_by_dao_index_rules() {
+
+File : owned_owner\dao_crosswiring.rs
+Line : 28
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "The DAO output data at index 2").unwrap_err(), ERROR_DAO_INVALID_WITHDRAWING_CELL);
+
+File : owned_owner\dao_crosswiring.rs
+Line : 32
+Code : #[test]
+
+File : owned_owner\dao_crosswiring.rs
+Line : 33
+Code : fn weak_lock_valid_dao_batch_can_crosswire_claims() {
+
+File : owned_owner\dao_crosswiring.rs
+Line : 44
+Code : #[test]
+
+File : owned_owner\dao_crosswiring.rs
+Line : 45
+Code : fn weak_lock_crosswired_batch_reassigns_phase2_claims() {
+
+File : owned_owner\dao_crosswiring.rs
+Line : 72
+Code : #[test]
+
+File : owned_owner\dao_crosswiring.rs
+Line : 73
+Code : fn weak_lock_three_way_crosswire_rotates_claims() {
+
+File : owned_owner\foreign_dao_wrapping.rs
+Line : 5
+Code : #[test]
+
+File : owned_owner\foreign_dao_wrapping.rs
+Line : 6
+Code : fn foreign_dao_withdrawal_can_be_wrapped_and_claimed() {
+
+File : owned_owner\foreign_owner_lock_boundaries.rs
+Line : 5
+Code : fn claim_through_foreign_owner(context: &mut Context, env: &Env, owner_lock: &Script, foreign_lock: &Script, expect: &str) -> TxSpec {
+
+File : owned_owner\foreign_owner_lock_boundaries.rs
+Line : 19
+Code : #[test]
+
+File : owned_owner\foreign_owner_lock_boundaries.rs
+Line : 20
+Code : fn phase1_accepts_unspendable_foreign_owner_lock() {
+
+File : owned_owner\foreign_owner_lock_boundaries.rs
+Line : 30
+Code : #[test]
+
+File : owned_owner\foreign_owner_lock_boundaries.rs
+Line : 31
+Code : fn phase1_accepts_limit_order_owner_lock_but_claim_strands() {
+
+File : owned_owner\foreign_owner_lock_boundaries.rs
+Line : 43
+Code : #[test]
+
+File : owned_owner\foreign_owner_lock_boundaries.rs
+Line : 44
+Code : fn limit_order_backed_owner_hands_the_claim_to_the_master_holder() {
+
+File : owned_owner\live_claim_rotation.rs
+Line : 5
+Code : #[test]
+
+File : owned_owner\live_claim_rotation.rs
+Line : 6
+Code : fn live_claim_cannot_roll_into_fresh_pair() {
+
+File : owned_owner\live_claim_rotation.rs
+Line : 15
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "The DAO output data at index 0").unwrap_err(), ERROR_DAO_NEWLY_CREATED_CELL);
+
+File : owned_owner\live_claim_rotation.rs
+Line : 19
+Code : #[test]
+
+File : owned_owner\live_claim_rotation.rs
+Line : 20
+Code : fn live_claims_cannot_rotate_into_new_pairs() {
+
+File : owned_owner\live_claim_rotation.rs
+Line : 51
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "The DAO output data at index 0").unwrap_err(), ERROR_DAO_NEWLY_CREATED_CELL);
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 5
+Code : #[test]
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 6
+Code : fn melt_accepts_owner_distance_trailing_bytes_on_input() {
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 19
+Code : #[test]
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 20
+Code : fn valid_melt_pair_passes() {
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 31
+Code : #[test]
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 32
+Code : fn melt_rejects_misbound_deposit_header_index() {
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 41
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "InvalidOutPoint").unwrap_err(), ERROR_DAO_INVALID_WITHDRAW_BLOCK);
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 46
+Code : #[test]
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 47
+Code : fn melt_rejects_short_header_dep_index_witness() {
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 56
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "InvalidDaoFormat").unwrap_err(), -11);
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 61
+Code : #[test]
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 62
+Code : fn melt_rejects_header_dep_index_witness_in_output_type() {
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 71
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "InvalidDaoFormat").unwrap_err(), -11);
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 76
+Code : #[test]
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 77
+Code : fn melt_rejects_truncated_owner_distance_on_input() {
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 90
+Code : #[test]
+
+File : owned_owner\melt_pairing_and_witness.rs
+Line : 91
+Code : fn pairs_cannot_be_swapped_during_melt() {
+
+File : owned_owner\mixed_asset_crosswiring.rs
+Line : 4
+Code : #[test]
+
+File : owned_owner\mixed_asset_crosswiring.rs
+Line : 5
+Code : fn weak_lock_mixed_foreign_and_ickb_batch_can_crosswire_claims() {
+
+File : owned_owner\owner_distance_encoding.rs
+Line : 6
+Code : fn owner_first_withdrawal(env: &Env, owner_lock: &Script, owner_data: &[u8]) -> TxSpec {
+
+File : owned_owner\owner_distance_encoding.rs
+Line : 16
+Code : #[test]
+
+File : owned_owner\owner_distance_encoding.rs
+Line : 17
+Code : fn truncated_owner_distance_output_is_rejected() {
+
+File : owned_owner\owner_distance_encoding.rs
+Line : 26
+Code : #[test]
+
+File : owned_owner\owner_distance_encoding.rs
+Line : 27
+Code : fn zero_length_owner_distance_output_is_rejected_as_encoding() {
+
+File : owned_owner\owner_distance_encoding.rs
+Line : 36
+Code : #[test]
+
+File : owned_owner\owner_distance_encoding.rs
+Line : 37
+Code : fn owner_distance_trailing_bytes_are_ignored() {
+
+File : owned_owner\pair_formation.rs
+Line : 5
+Code : #[test]
+
+File : owned_owner\pair_formation.rs
+Line : 6
+Code : fn valid_output_pair_passes() {
+
+File : owned_owner\pair_formation.rs
+Line : 17
+Code : #[test]
+
+File : owned_owner\pair_formation.rs
+Line : 18
+Code : fn withdrawal_shape_cannot_be_created_without_any_dao_input() {
+
+File : owned_owner\pair_formation.rs
+Line : 31
+Code : assert_script_error(context.verify_where_node_also_rejects(&tx, MAX_CYCLES, "The DAO output data at index 0").unwrap_err(), ERROR_DAO_NEWLY_CREATED_CELL);
+
+File : owned_owner\pair_formation.rs
+Line : 36
+Code : #[test]
+
+File : owned_owner\pair_formation.rs
+Line : 37
+Code : fn two_owner_cells_for_one_owned_output_are_rejected() {
+
+File : owned_owner\pair_formation.rs
+Line : 49
+Code : #[test]
+
+File : owned_owner\pair_formation.rs
+Line : 50
+Code : fn two_owned_outputs_for_one_owner_cell_are_rejected() {
+
+File : owned_owner\pair_formation.rs
+Line : 74
+Code : #[test]
+
+File : owned_owner\pair_formation.rs
+Line : 75
+Code : fn orphan_withdrawal_request_can_be_created_but_not_claimed() {
+
+File : owned_owner\pair_formation.rs
+Line : 93
+Code : #[test]
+
+File : owned_owner\pair_formation.rs
+Line : 94
+Code : fn orphan_owner_output_is_rejected() {
+
+File : owned_owner\phase1_poisoning.rs
+Line : 5
+Code : #[test]
+
+File : owned_owner\phase1_poisoning.rs
+Line : 6
+Code : fn unrelated_non_empty_args_output_lock_poisons_withdrawal() {
+
+File : owned_owner\phase1_poisoning.rs
+Line : 19
+Code : #[test]
+
+File : owned_owner\phase1_poisoning.rs
+Line : 20
+Code : fn foreign_typed_output_is_ignored() {
+
+File : owned_owner\phase1_poisoning.rs
+Line : 35
+Code : #[test]
+
+File : owned_owner\phase1_poisoning.rs
+Line : 36
+Code : fn owned_shaped_non_empty_args_output_poisons_withdrawal() {
+
+File : owned_owner\phase1_poisoning.rs
+Line : 56
+Code : #[test]
+
+File : owned_owner\phase1_poisoning.rs
+Line : 57
+Code : fn non_empty_args_owner_sibling_poisons_withdrawal() {
+
+File : owned_owner\positive_distance_claims.rs
+Line : 5
+Code : fn create(env: &Env, funding_input: In, owner_lock: &Script, outputs: Vec<Out>) -> TxSpec {
+
+File : owned_owner\positive_distance_claims.rs
+Line : 19
+Code : fn exact_claim(owner_lock: &Script, owner: In, request: In) -> TxSpec {
+
+File : owned_owner\positive_distance_claims.rs
+Line : 31
+Code : #[test]
+
+File : owned_owner\positive_distance_claims.rs
+Line : 32
+Code : fn adjacent_positive_distance_pair_can_complete_phase2_claim() {
+
+File : owned_owner\positive_distance_claims.rs
+Line : 53
+Code : #[test]
+
+File : owned_owner\positive_distance_claims.rs
+Line : 54
+Code : fn sparse_positive_distance_pair_can_complete_phase2_claim_at_exact_capacity() {
+
+File : owned_owner\positive_distance_claims.rs
+Line : 76
+Code : #[test]
+
+File : owned_owner\positive_distance_claims.rs
+Line : 77
+Code : fn secp_protected_sparse_pair_can_complete_signed_phase2_claim() {
+
+File : owned_owner\script_misuse.rs
+Line : 5
+Code : #[test]
+
+File : owned_owner\script_misuse.rs
+Line : 6
+Code : fn zero_distance_owner_output_is_rejected() {
+
+File : owned_owner\script_misuse.rs
+Line : 17
+Code : #[test]
+
+File : owned_owner\script_misuse.rs
+Line : 18
+Code : fn zero_distance_owner_input_is_rejected() {
+
+File : owned_owner\script_misuse.rs
+Line : 29
+Code : #[test]
+
+File : owned_owner\script_misuse.rs
+Line : 30
+Code : fn non_withdrawal_owned_cell_is_rejected() {
+
+File : owned_owner\script_misuse.rs
+Line : 45
+Code : #[test]
+
+File : owned_owner\script_misuse.rs
+Line : 46
+Code : fn lock_only_owned_owner_non_dao_output_can_be_created_but_not_spent() {
+
+File : owned_owner\script_misuse.rs
+Line : 68
+Code : #[test]
+
+File : owned_owner\script_misuse.rs
+Line : 69
+Code : fn lock_only_owned_owner_dao_deposit_output_can_be_created_but_not_spent() {
+
+File : owned_owner\script_misuse.rs
+Line : 92
+Code : #[test]
+
+File : owned_owner\script_misuse.rs
+Line : 93
+Code : fn cell_using_owned_owner_as_both_lock_and_type_is_rejected() {
+
+File : owned_owner\script_misuse.rs
+Line : 109
+Code : #[test]
+
+File : owned_owner\script_misuse.rs
+Line : 110
+Code : fn request_shaped_owned_cell_without_dao_type_is_rejected() {
+
+File : owned_owner\weak_lock_output_rebinding.rs
+Line : 5
+Code : #[test]
+
+File : owned_owner\weak_lock_output_rebinding.rs
+Line : 6
+Code : fn weak_lock_can_reassign_withdrawal_owner_output() {
+
+File : owned_owner\weak_lock_output_rebinding.rs
+Line : 18
+Code : #[test]
+
+File : owned_owner\weak_lock_output_rebinding.rs
+Line : 19
+Code : fn sighash_lock_binds_withdrawal_owner_output_to_the_signed_transaction() {
+
+File : owned_owner\weak_lock_output_rebinding.rs
+Line : 67
+Code : #[test]
+
+File : owned_owner\weak_lock_output_rebinding.rs
+Line : 68
+Code : fn mixed_sighash_and_weak_udts_bind_all_withdrawal_outputs_once_signed() {
+
+File : owned_owner\weak_lock_output_rebinding.rs
+Line : 136
+Code : #[test]
+
+File : owned_owner\weak_lock_output_rebinding.rs
+Line : 137
+Code : fn two_weak_udts_can_reassign_combined_withdrawal_owner_outputs() {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 6
+Code : fn withdrawal_with_udt_data(env: &Env, user_lock: &Script, udt_data: Vec<u8>) -> TxSpec {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 15
+Code : fn two_deposit_withdrawal(env: &Env, user_lock: &Script) -> TxSpec {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 25
+Code : #[test]
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 26
+Code : fn withdrawal_accepts_xudt_input_with_trailing_bytes() {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 39
+Code : #[test]
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 40
+Code : fn withdrawal_rejects_short_xudt_input_data() {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 50
+Code : #[test]
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 51
+Code : fn withdrawal_rejects_zero_length_xudt_input_data() {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 60
+Code : #[test]
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 61
+Code : fn withdrawal_without_deposit_header_dep_is_rejected() {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 72
+Code : #[test]
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 73
+Code : fn withdrawal_with_two_deposits_from_distinct_headers_passes() {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 84
+Code : #[test]
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 85
+Code : fn withdrawal_with_one_missing_deposit_header_dep_is_rejected() {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 97
+Code : #[test]
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 98
+Code : fn withdrawal_with_zero_accumulated_rate_deposit_header_is_rejected() {
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 111
+Code : #[test]
+
+File : owned_owner\withdrawal_amount_and_headers.rs
+Line : 112
+Code : fn withdrawal_applies_soft_cap_discount_above_boundary() {
+
+File : replay\family_attacker_limit_order.rs
+Line : 4
+Code : #[test]
+
+File : replay\family_attacker_limit_order.rs
+Line : 5
+Code : fn weak_lock_derived_five_claim_live_batch_can_flow_into_later_attacker_owned_limit_order_state() {
+
+File : replay\family_attacker_limit_order.rs
+Line : 113
+Code : #[test]
+
+File : replay\family_attacker_limit_order.rs
+Line : 114
+Code : fn weak_lock_derived_eight_claim_batch_can_flow_into_later_attacker_owned_limit_order_state() {
+
+File : replay\family_mainnet_eight_claim.rs
+Line : 5
+Code : fn eight_claim_batch(
+
+File : replay\family_mainnet_eight_claim.rs
+Line : 77
+Code : #[test]
+
+File : replay\family_mainnet_eight_claim.rs
+Line : 78
+Code : fn weak_mainnet_eight_claim_batch_can_reassign_later_phase2_claimants() {
+
+File : replay\family_mainnet_eight_claim.rs
+Line : 126
+Code : #[test]
+
+File : replay\family_mainnet_eight_claim.rs
+Line : 127
+Code : fn sighash_mainnet_eight_claim_batch_binds_fresh_owner_outputs() {
+
+File : replay\family_mixed_restake.rs
+Line : 5
+Code : fn mixed_restake(
+
+File : replay\family_mixed_restake.rs
+Line : 76
+Code : #[test]
+
+File : replay\family_mixed_restake.rs
+Line : 77
+Code : fn weak_live_mixed_restake_can_reassign_later_phase2_claimants() {
+
+File : replay\family_mixed_restake.rs
+Line : 157
+Code : #[test]
+
+File : replay\family_mixed_restake.rs
+Line : 158
+Code : fn sighash_live_mixed_restake_binds_fresh_owner_output() {
+
+File : replay\family_two_claim_restake.rs
+Line : 5
+Code : fn two_claim_restake(
+
+File : replay\family_two_claim_restake.rs
+Line : 78
+Code : #[test]
+
+File : replay\family_two_claim_restake.rs
+Line : 79
+Code : fn weak_two_claim_live_restake_can_reassign_later_phase2_claimants() {
+
+File : replay\family_two_claim_restake.rs
+Line : 146
+Code : #[test]
+
+File : replay\family_two_claim_restake.rs
+Line : 147
+Code : fn sighash_two_claim_live_restake_binds_fresh_owner_output() {
+
+File : replay\lineage_21ccbca0.rs
+Line : 4
+Code : #[test]
+
+File : replay\lineage_21ccbca0.rs
+Line : 5
+Code : fn testnet_tx_21ccbca0_phase1_and_limit_order_creation_shape() {
+
+File : replay\lineage_21ccbca0.rs
+Line : 51
+Code : #[test]
+
+File : replay\lineage_21ccbca0.rs
+Line : 52
+Code : fn testnet_tx_a4a8dc3d_mixed_phase2_and_limit_order_shape() {
+
+File : replay\lineage_21ccbca0.rs
+Line : 117
+Code : #[test]
+
+File : replay\lineage_21ccbca0.rs
+Line : 118
+Code : fn testnet_tx_088a1019_batched_withdrawal_and_limit_order_shape() {
+
+File : replay\lineage_30f8ed8a.rs
+Line : 4
+Code : #[test]
+
+File : replay\lineage_30f8ed8a.rs
+Line : 5
+Code : fn mainnet_tx_30f8ed8a_phase1_and_limit_order_shape() {
+
+File : replay\lineage_30f8ed8a.rs
+Line : 49
+Code : #[test]
+
+File : replay\lineage_30f8ed8a.rs
+Line : 50
+Code : fn mainnet_tx_f9404724_mixed_phase2_and_limit_order_shape() {
+
+File : replay\lineage_86d442e2.rs
+Line : 4
+Code : #[test]
+
+File : replay\lineage_86d442e2.rs
+Line : 5
+Code : fn mainnet_tx_8aaf4923_deposit_and_limit_order_match_shape() {
+
+File : replay\lineage_86d442e2.rs
+Line : 56
+Code : #[test]
+
+File : replay\lineage_86d442e2.rs
+Line : 57
+Code : fn mainnet_tx_42fe6a4c_phase2_and_limit_order_match_shape() {
+
+File : replay\lineage_86d442e2.rs
+Line : 114
+Code : #[test]
+
+File : replay\lineage_86d442e2.rs
+Line : 115
+Code : fn mainnet_tx_86d442e2_claim_and_restake_shape() {
+
+File : replay\lineage_86d442e2.rs
+Line : 184
+Code : #[test]
+
+File : replay\lineage_86d442e2.rs
+Line : 185
+Code : fn mainnet_live_claims_cannot_rotate_into_new_owned_owner_pairs() {
+
+File : replay\lineage_86d442e2.rs
+Line : 236
+Code : assert_script_error(context.verify_where_node_also_rejects(&rotate_tx, MAX_CYCLES, "The DAO output data at index 1").unwrap_err(), ERROR_DAO_NEWLY_CREATED_CELL);
+
+File : replay\lineage_b866945c.rs
+Line : 4
+Code : #[test]
+
+File : replay\lineage_b866945c.rs
+Line : 5
+Code : fn mainnet_tx_b866945c_claim_and_limit_order_match_shape() {
+
+File : replay\lineage_b866945c.rs
+Line : 68
+Code : #[test]
+
+File : replay\lineage_b866945c.rs
+Line : 69
+Code : fn mainnet_tx_b866945c_is_input_poisoned_by_non_empty_args_owned_owner_sibling() {
+
+File : replay\lineage_b866945c.rs
+Line : 140
+Code : #[test]
+
+File : replay\lineage_b866945c.rs
+Line : 141
+Code : fn mainnet_tx_dc92e6a3_mixed_deposit_phase2_and_limit_order_shape() {
+
+File : replay\lineage_b923f354.rs
+Line : 4
+Code : #[test]
+
+File : replay\lineage_b923f354.rs
+Line : 5
+Code : fn mainnet_tx_b923f354_live_limit_order_match_shape() {
+
+File : replay\lineage_b923f354.rs
+Line : 56
+Code : #[test]
+
+File : replay\lineage_b923f354.rs
+Line : 57
+Code : fn mainnet_tx_3d26da3b_limit_order_melt_shape() {
+
+File : replay\tx_5f6d0d5b.rs
+Line : 4
+Code : #[test]
+
+File : replay\tx_5f6d0d5b.rs
+Line : 5
+Code : fn mainnet_tx_5f6d0d5b_claim_deposit_and_limit_order_shape() {
+
+File : replay\tx_9df44c51.rs
+Line : 4
+Code : #[test]
+
+File : replay\tx_9df44c51.rs
+Line : 5
+Code : fn mainnet_tx_9df44c51_withdrawal_and_owned_owner_shape() {
+
+
+
